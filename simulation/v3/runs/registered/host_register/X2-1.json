@@ -2,10 +2,10 @@
   "schema": "lineage-a17-sealed-host-entry-v1",
   "payload": {
     "schema": "lineage-a17-host-payload-v1",
-    "record_date": "2026-12-01",
+    "record_date": "2026-12-03",
     "unit_name": "X2-1",
     "host_class": "X2",
-    "record_status": "Revision 32, approved by the operator, Matt Yotko, 2026-12-01 (\"approve c435ecf6, go on the commit\"); recorded in a19_2026-11-04/DECISIONS_2026-12-01.md section 1. Post-update fixed-code requalification accepted (2026-10-30/31). Launch-identity qualification at 93a453b2: table (revision 8, evidence 8522d594; its crowding kernel path by the supplement of revision 17, evidence 9781b893; its variant calibration path for sigma0^2 x10 by the supplement of revision 23, evidence 0e32c388, and for sigma0^2 x0.1 by the supplement of revision 29, evidence ed1d4591), a4_fit, a4_validate and a4_census (revision 10, evidence d829ff1a; their crowding kernel path by the supplement of revision 19, evidence a76196f3; their variant calibration path for sigma0^2 x10 by the supplement of revision 25, evidence e8abb4fa, and for sigma0^2 x0.1 by the supplement of revision 31, evidence f604cf87), a5_fvplain (revision 12, evidence 25f905dc) and rerun (revision 14, evidence 8d919541; its crowding kernel path by the supplement of revision 21, evidence 04d4bc7f; its total crowding mode and variant calibration path for sigma0^2 x10 by the supplement of revision 27, evidence 60ed572d). approved_workload_kinds lists all six. The sqrt original estimation (revision 9), the sqrt original validation (revision 11), the sqrt A5 labels (revision 13), the sqrt runs (revision 16), the crowding original estimation (revision 18), the crowding original validation (revision 20), the crowding runs (revision 22), the sigma0^2 x10 original estimation (revision 24), the sigma0^2 x10 original validation (revision 26), the sigma0^2 x10 runs (revision 28), the sigma0^2 x0.1 original estimation (revision 30) and the sigma0^2 x0.1 original validation (revision 32) completed; their join-time configuration and rate segments are bound in rates.approved_rate_segments. Load sheet version 12 revision 2 remains bound. dispatch_admissible false: no launch is bound. Service entry and bound host fields as revision 7.",
+    "record_status": "Revision 33, approved by the operator, Matt Yotko, 2026-12-03 (\"approve 38c40190, go on the commit\"); recorded in a19_2026-11-04/DECISIONS_2026-12-03.md section 1. dispatch_admissible true for the sigma0^2 x0.1 runs launch only. Post-update fixed-code requalification accepted (2026-10-30/31). Launch-identity qualification at 93a453b2: table (revision 8, evidence 8522d594; its crowding kernel path by the supplement of revision 17, evidence 9781b893; its variant calibration path for sigma0^2 x10 by the supplement of revision 23, evidence 0e32c388, and for sigma0^2 x0.1 by the supplement of revision 29, evidence ed1d4591), a4_fit, a4_validate and a4_census (revision 10, evidence d829ff1a; their crowding kernel path by the supplement of revision 19, evidence a76196f3; their variant calibration path for sigma0^2 x10 by the supplement of revision 25, evidence e8abb4fa, and for sigma0^2 x0.1 by the supplement of revision 31, evidence f604cf87), a5_fvplain (revision 12, evidence 25f905dc) and rerun (revision 14, evidence 8d919541; its crowding kernel path by the supplement of revision 21, evidence 04d4bc7f; its total crowding mode and variant calibration path for sigma0^2 x10 by the supplement of revision 27, evidence 60ed572d, and for sigma0^2 x0.1 by the supplement of revision 33, evidence 95b58e73). approved_workload_kinds lists all six. The sqrt original estimation (revision 9), the sqrt original validation (revision 11), the sqrt A5 labels (revision 13), the sqrt runs (revision 16), the crowding original estimation (revision 18), the crowding original validation (revision 20), the crowding runs (revision 22), the sigma0^2 x10 original estimation (revision 24), the sigma0^2 x10 original validation (revision 26), the sigma0^2 x10 runs (revision 28), the sigma0^2 x0.1 original estimation (revision 30) and the sigma0^2 x0.1 original validation (revision 32) completed; their join-time configuration and rate segments are bound in rates.approved_rate_segments. Load sheet version 13 bound for the sigma0^2 x0.1 runs. Service entry and bound host fields as revision 7.",
     "scope": "A17 initial register; option C campaign remains X2-1 only",
     "cpu": {
       "available_cpu_budget": 32,
@@ -74,183 +74,42 @@
       },
       "approved_load_sheet": {
         "value": {
-          "document": "stage2_x01_val_2026-11-28/launch_package/LOAD_SHEET_v12r2_x01_validation.md (version 12 revision 2: the round X01V executor's version 12, db62c5bc, with the second evidence's columns beside the first's, one row of section 7 dropped, the cap as built and the charge; no new measurement; built by make_load_sheet_v12r2.py)",
-          "sha256": "ddbe0e6ef2b710673aa7020bf2ea0e0b78a71df1425a71088e09edb1041bea10",
+          "document": "stage2_x01_runs_2026-12-02/x2_x01_r/stage2_prep/x01_r/LOAD_SHEET_v13_x01_runs.md (round X01R, written after Part B, with Part B's three bounds as booleans; on X2-1 stage2_prep/x01_r/)",
+          "sha256": "33f598310a707f5265b46ea20cfe0bd6e55ca149218abfedb1601aa9cba30d00",
           "data": {
-            "document": "stage2_x01_val_2026-11-28/launch_package/LOAD_SHEET_v12r2_data.json",
-            "sha256": "e23d21e31dfaf0e3029bc2354157920c242335d7e7e4f37f02f62b83346a2d07",
-            "writer_sha256": "26b74eb2b0c5183428625ddd1179ef632326d3a27a9dc71a51d07208e3bd1ef0"
+            "document": "stage2_x01_runs_2026-12-02/x2_x01_r/stage2_prep/x01_r/LOAD_SHEET_v13_data.json",
+            "sha256": "903f1bcb01c7f2c57d0d091694d9f2799267c0fec8fcf0d0fdf4c6aa4c18b72e",
+            "writer_sha256": "340d1e09a3e39c136c124a23fcd4ee76f2253374c92f3b3506977872691ccb03"
           },
-          "version": "version 12 revision 2, 2026-11-28",
-          "revises": {
-            "document": "stage2_x01_val_2026-11-28/LOAD_SHEET_v12_x01_validation.md",
-            "sha256": "db62c5bcea524731455f5927e750821cd439039384c01eb08e68d19ad78d2fd4",
-            "data_sha256": "4f462ab44e6b304247d6efc1a9d6f1b25d13e5664b6e583d19e625fd9548e50d",
-            "why": "version 12, the round's sheet, modelled 124.964 GB only and left the evidence, the cap and the charge to the launch package; it also carried one figure the package's sealing rule does not repeat (round X01V's carry list, item 1)"
-          },
-          "scope": "the sigma0^2 x0.1 original validation: 2,141 A4 jobs in five phases (fit 277, validate_plain 831, validate_fv_primary 362, validate_fv_double_population 16, census 655), pull route on X2-1 alone, code identity 93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da, commit 35c789da6d2be977aed6b95260c8e10a5768f46d",
+          "version": "version 13, 2026-12-03 UTC",
+          "scope": "the sigma0^2 x0.1 runs: 500 rerun jobs in one phase (a6_sigma_squared_x0.1, 500 steps, crowding total, the family's variant calibration), pull route on this unit alone, code identity 93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da, commit 33816e9ea16f17e69747319b540743dd9ab65876",
           "worker_ceiling": 31,
           "numerical_threads_per_worker": 1,
           "memory_headroom": 0.8,
           "memory_gb_per_worker": {
-            "route_independent_cost_bounds_heaviest_and_lightest": {
-              "fit": [
-                3.773,
-                1.886
-              ],
-              "validate_plain": [
-                3.773,
-                1.886
-              ],
-              "validate_fv_primary": [
-                7.54,
-                7.54
-              ],
-              "validate_fv_double_population": [
-                15.079,
-                15.077
-              ],
-              "census": [
-                15.079,
-                7.54
-              ]
+            "frozen_class": 2.0,
+            "plan_reservation": 2.0,
+            "plan_allowance": 4.0,
+            "earlier_run_launches_measured": {
+              "sigma_squared_x10_runs_launch": 0.238,
+              "crowding_runs_launch": 0.33,
+              "sqrt_runs_launch": 0.342
             },
-            "sigma_squared_x10_validation_measured_maxima": {
-              "fit": 2.77,
-              "validate_plain": 2.919,
-              "validate_fv_primary": 5.749,
-              "validate_fv_double_population": 11.306,
-              "census": 0.252
-            },
-            "basis": "no full sigma0^2 x0.1 validation job has run. The bounds are the largest and smallest memory the phase's cost kind can take in the cost document; census at its frozen maximum and minimum. The sigma0^2 x10 validation's measured peaks are the working reference, inferred for sigma0^2 x0.1: the two estimations agreed over all 655 jobs (largest peak 2.907 GB against 2.901 GB)"
+            "part_B": "as bounds only: 1.2 times the largest Part B job peak stays below the 2.0 GB class, and the largest Part B job peak is at most the largest earlier run launch peak (0.342 GB); both true (the sheet's booleans). No Part B memory figure leaves X2-1"
           },
-          "admission": "the pull coordinator charges each lease min(max(class, observed), weight), observed 1.2 x the class's largest recorded peak, weight the mean of the heaviest quarter of the host's unfinished reservations across the remaining phases with its own active leases counted once (multihost_a11.py 886 to 902, worker_control.py 267). No observed peak is applied in the sheet's model",
-          "admission_rule_r3": "the opening concurrency of a phase is set by three things: the registered term, 0.8 x the approving evidence's recorded memory less the charges of the leases the host already holds; the configuration test's chosen workers for the phase (profile_slots, multihost_a11.py 922); and the overall worker target (control.max_workers, multihost_a11.py 920). The 0.8 x MemAvailable term (multihost_a11.py 926) limits one claim batch and is read afresh on the next, so it binds in steady state only",
-          "registered_memory_gb": {
-            "by_evidence": {
-              "d829ff1a": {
-                "evidence": "d829ff1a40d98708614528bb237a35ffd4f5d7a2e65073661324c645bb022078",
-                "registered_memory_gb": 124.964,
-                "memory_gb_recorded": 124.964409344,
-                "budget_at_0.8": 99.97
-              },
-              "f604cf87": {
-                "evidence": "f604cf874b04a0bf6b410242043598bb4baffd8cbd8067ab9ca86b4d047d6a25",
-                "registered_memory_gb": 115.965,
-                "memory_gb_recorded": 115.964768256,
-                "budget_at_0.8": 92.77
-              }
-            },
-            "approved_from": "d829ff1a",
-            "why": "the operator approved the launch's machine register from evidence d829ff1a (a19_2026-11-04/DECISIONS_2026-11-28.md section 7)"
-          },
-          "concurrency_at_open": {
-            "by_evidence": {
-              "d829ff1a": {
-                "fit": 16,
-                "validate_plain": 16,
-                "validate_fv_primary": 13,
-                "validate_fv_double_population": 10,
-                "census": 11
-              },
-              "f604cf87": {
-                "fit": 16,
-                "validate_plain": 16,
-                "validate_fv_primary": 12,
-                "validate_fv_double_population": 9,
-                "census": 10
-              }
-            },
-            "with_the_cap_by_evidence": {
-              "d829ff1a": {
-                "fit": 16,
-                "validate_plain": 16,
-                "validate_fv_primary": 13,
-                "validate_fv_double_population": 8,
-                "census": 8
-              },
-              "f604cf87": {
-                "fit": 16,
-                "validate_plain": 16,
-                "validate_fv_primary": 12,
-                "validate_fv_double_population": 8,
-                "census": 8
-              }
-            },
-            "basis": "computed by make_load_sheet_v12r2.py with an independent model of the rule that reproduces round X01V's ADMISSION_MODEL.json at 124.964 GB in every weight and count. The two route-independent bound cases give the same counts. Assumed chosen workers 16, 16, 16, 16 and 24; no observed peaks. fit and validate_plain are set by that choice under either evidence up to 24 chosen workers; at 31 they would differ by evidence (26 under d829ff1a, 24 under f604cf87). The actual case is computed in process at the prelaunch step under the approved evidence"
-          },
-          "real_use_at_sigma_squared_x10_largest_peaks_gb": {
-            "validate_fv_double_population": {
-              "at_10": 113.1,
-              "at_9": 101.8,
-              "at_8": 90.4
-            },
-            "kind": "computed upper readings: every running job at the phase's largest measured sigma0^2 x10 peak (11.306 GB) at once; inferred for sigma0^2 x0.1. The sigma0^2 x10 validation measured 73.0 GB of summed worker RSS under its target of 8"
-          },
-          "fv_double_population_cap": {
-            "decision": "approved by the operator with revision 31, 2026-11-28 (\"accepted go on all\"); recorded in a19_2026-11-04/DECISIONS_2026-11-28.md section 7. The overall worker target is set to 8 once at most 8 FV primary jobs are unfinished, and held through census, by the sigma0^2 x0.1 watcher",
-            "case": "under evidence d829ff1a (124.964 GB; 99.97 GB at 0.8) the FV double-population phase opens at 10 without the cap, and the every-job-at-peak reading at the sigma0^2 x10 validation's largest measured peak of 11.306 GB is 113.1 GB, past the 110 GB term. Under evidence f604cf87 (115.964768256 GB; 92.77 GB at 0.8) 9 are admitted throughout, 101.8 GB, under the term, so the cap is a margin there. With 8 the reading is 90.4 GB under either. These are the two route-independent bound cases at the open, with assumed chosen workers (16, 16, 16, 16, 24) and no observed peaks; the actual case is computed in process at the launch's prelaunch step under the approved evidence",
-            "mechanism": "fvd_cap_watch.py, started on X2-1 before the launch and polling each minute: when it sees the coordinator in phase index 2 (validate_fv_primary) with at most 8 of the 362 FV primary jobs unfinished (354 or more records in validate_fv_primary/records), it runs production_runner control ROOT --workers 8, the overall worker target (multihost_a11.py line 920, enforced on every lease including the phase recheck). At that point no FV primary job is waiting to be dispatched, so the cap costs that phase nothing. It retries the control until pull_state.json reads a target at or below 8, and never raises a lower target",
-            "trigger": "the coordinator in phase index 2 (validate_fv_primary) with at most 8 of the 362 FV primary jobs unfinished (354 or more records in validate_fv_primary/records)",
-            "built_for_this_spec": "REGISTERED_SPEC is the launch's frozen spec file hash 8045963ad01a7710bac086e96ed9df34dd91813836a02659d3a58f34e8a34c69 (which --test-apply is refused on) and the --fvp-jobs default is 362, the frozen spec's FV primary count. The logic is the sigma0^2 x10 validation's watcher (c3a97b78, revision 25), unchanged: the diff is the docstring, that constant and that default",
-            "liveness": "the watcher rewrites a one-line state file (fvd_cap_watch.log.state) every poll and once more at exit with the reason, and survives an error in a poll. It runs under fvd_cap_watch_loop.sh (sha256 d64b6be5556296fa62023abfdd4a9353e5422363a8c7d7376aa5da469d6c9d04), which restarts it 60 s after a crash and ends on its intended exits (0) or a failed start precondition (2). The memory watch records its process and the state line's age",
-            "script_sha256": "608a0db9e4941f09afa8344fd2a37b8d7cf074579224e37ab14d3771bed31df2",
-            "loop_sha256": "d64b6be5556296fa62023abfdd4a9353e5422363a8c7d7376aa5da469d6c9d04",
-            "tests": "test_fvd_cap_watch.py (sha256 f723903b6d0f082c16e31b1a381cb308c1f2e3154e377ba7a3bcad7ddccf4a7b): 25 branch tests against fake roots with a stub control, 25 of 25 passed on WS-1 (output sha256 e9a290841c066f62b74d9fb51289a3345480a280abe3237a26c6b6d885d1cb7e): the sigma0^2 x10 watcher's 19, rebuilt at 354, 358 and 362 records, and six added for a small or empty FV primary phase. test_fvd_cap_watch_loop.sh: 4 of 4 (output sha256 4446ebd10aac9dca4e4f784546401d9bd2ab385286dca7a802b0a45bfa6a4f09)",
-            "small_or_empty_fv_primary_phase": "measured in the tests; neither arises here, since Fp is 362. With a count below the trigger the watcher sets the target at the first poll that sees phase index 2, so the whole FV primary phase runs at 8. With a count of 0 it does the same if a poll sees phase index 2: it sets the target at once, before the FV double-population phase opens (test t22). The cap comes late only if the phase index passes 2 between two polls, for any count (tests t23 and t24): the target is then set after the FV double-population phase has opened, and its first wave runs uncapped",
-            "dry_run": {
-              "script": "stage2_x01_val_2026-11-28/launch_package/control_dry_run_x01v.sh",
-              "sha256": "56bfceec9e8bc34a2708ccf7fc77d2980ad11a3dc6a6ba2f7ec7f63d7a90d2a2",
-              "what": "the real control through the loop wrapper, in --test-apply mode and then in watch mode, on a copy of round X01V's finished toy V1 root (v3/_stage2_prep/rehearsal_x01v/sigma_squared_x0.1_validation/validation_run, manifest c8485e1c) at v3/_stage2_prep/control_test_x01v, with the toy original and the registered root's pull_state (7a76ec78) and five entries checked unchanged",
-              "status": "not run when revision 31 was built: it runs on X2-1 at the revision 31 checkout, after the checkout move, so its result cannot be in the record it follows. A dry run that does not apply and read back its target is a stop-and-ask. It exercises the control at phase index 5, not the trigger in a live phase 2; that path rests on the branch tests and the code"
-            },
-            "margin": "8 x 11.306 = 90.4 GB crosses the 110 GB term only if sigma0^2 x0.1 FV double-population peaks run about 21.6 percent above the sigma0^2 x10 validation's largest; that peak is inferred for sigma0^2 x0.1",
-            "not_covered": "the five configuration tests run at the host's join, before the cap, and their trials are unleased",
-            "operating_rule": "the watcher stops once it sees a target at or below 8 and treats the cap as in place. If the overall target is set to 8 or lower before the FV double-population phase and later raised above 8, the watcher loop must be restarted straight after the raise, or that phase opens uncapped",
-            "cost_hours_inferred_by_evidence": {
-              "d829ff1a": [
-                0.1,
-                1.0
-              ],
-              "f604cf87": [
-                0.1,
-                0.6
-              ]
-            },
-            "guppi_envelope_gb": 110,
-            "if_late": "a job already admitted runs to completion; the interpreter reports it to the operator"
-          },
-          "projection": "validation specs face the coordinator's pre-dispatch projection (multihost_a11.py check_projection), which may refuse only before the first scientific dispatch and is advisory after it (A19). For sigma0^2 x0.1 it is estimated at about 74.8 h against about 159.7 h, inferred: the sigma0^2 x10 validation's recorded 74.9 h shared among the phases by its measured walls and scaled by cells",
+          "admission": "the pull coordinator charges each lease min(max(class, 1.2 x observed peak), weight); with one 2.0 GB class the charge is 2.0 GB per lease while 1.2 x the observed peak stays below it: 62 GB at 31 workers, 48 GB at 24, against a budget of 95.31 GB (0.8 x 119.14 GB MemAvailable at the sheet), which admits 47 workers at that charge, so memory does not bind (load sheet version 13, section 1). The 4.0 GB plan allowance at 31 workers (124 GB) fits neither the budget nor the 110 GB envelope; it is a planning figure, not what the runner charges",
+          "guppi_envelope_gb": 110,
+          "workers": "the join's configuration test chooses within 31 from the sealed candidates 8, 12, 16, 24 and 32, the last run at the 31 cap (the sqrt, crowding and sigma0^2 x10 runs each chose 24; round X01R's toy chose 24, a toy choice); the runner's own sheet plans 31 with its binding cap 'mode/request (configuration pending)' (on X2-1 only, 3b2ec6f7). There is no measured basis at 31 workers for a run launch. The sheet makes no recommendation on the worker cap",
           "eta_hours": {
-            "projection_from_sigma_squared_x10_measured_rates": 47.87,
-            "the_cap_is_already_in_that_projection": true,
-            "cap_cost_by_evidence": {
-              "d829ff1a": [
-                0.1,
-                1.0
-              ],
-              "f604cf87": [
-                0.1,
-                0.6
-              ]
-            },
-            "budget_estimate_plan_method_range": [
-              88.3,
-              88.4
-            ],
-            "pre_dispatch_projection_estimate": 74.8,
-            "ceiling": 160,
-            "kind": "estimates, none a deadline. 47.87 h assumes sigma0^2 x0.1 job times per phase equal the sigma0^2 x10 validation's measured ones and the same chosen workers. The plan's own method gives 88.3 to 88.4 h over every division of Fd. Time budgets never fail a run: the 160 h deadline stops dispatch only, and running jobs finish"
+            "inferred_if_the_jobs_take_as_long_as_sigma_squared_x10_jobs": 0.36,
+            "part_B_upper_bound_inferred": 0.72,
+            "reference_sigma_squared_x10_runs_launch_wall": 0.358,
+            "ceiling": 2,
+            "kind": "estimates, none a deadline. 0.36 h takes the sigma0^2 x10 runs launch's measured 0.358 h of launch wall at 24 workers for sigma0^2 x0.1, on the assumption that its jobs take as long (inferred). Part B's one time bound, a mean job time at most twice round X10R's, puts the launch wall at most at about 0.72 h, inside the 2 h ceiling. The plan's own estimate is cited by line only (STAGE2_PLAN.public_v2.md line 295), and no plan-method hours are written, under round X01R's rule. A projection from this family's measured job time would return that time, so none is given. A rate ETA from the launch's own records by count replaces these once it exists"
           },
-          "charge": {
-            "round_charge_hours": 0.13,
-            "component_remainder_hours": 159.87,
-            "reservation_hours": 160,
-            "note": "the 160 h reservation is the sealed wall and the operator's own approval; it would exceed the component's remaining 159.87 h by round X01V's 0.13 h charge, the same overlap earlier launch reservations recorded"
-          },
-          "thermal_reference": "the sigma0^2 x10 validation ran hottest in census (Tctl median 98.9 C, maximum 99.4 C) and validate_plain (median 96.9 C, maximum 98.2 C), and finished with no halt; fit 96.4 C median, FV primary 93.1 C, FV double population 87.9 C. An observation, not a limit (stage2_x01_val_2026-11-28/THERMAL_REFERENCE.json)",
-          "census_reservation_artifact": "freeze prices a census job at the larger of its two cost kinds; the census charge is the weight (8.919 GB at the census open) against a measured need of 0.252 GB at most on the sigma0^2 x10 validation; accepted as for the earlier validations",
-          "approved": "operator, 2026-11-28, in session (\"accepted go on all\"); recorded in a19_2026-11-04/DECISIONS_2026-11-28.md section 7. A resource approval only: not a launch go and not dispatch admission.",
+          "projection": "run specs (v3-registered-1) face no pre-dispatch projection gate; multihost_a11.py line 507 applies the configuration-readiness gate to the v3-A4-validation-1 and v3-A5-labels-1 schemas only. The only time limit is the 2 h dispatch deadline, 6,900 s after the coordinator starts (the 7,200 s wall less the 300 s cleanup reserve), at which dispatch stops and running jobs finish and are recorded (A19). A time budget never fails the run",
+          "thermal_reference": "the sigma0^2 x10 runs at 24 workers held Tctl at a median 98.1 C and at most 98.5 C over the 39 samples with 1 to 499 records done, 32 of them at or above 98 C and none at or above 99 C, with no fault (poll log 7c7e853f; round X01R THERMAL_REFERENCE.json, 003ad267). Whether the sigma0^2 x0.1 runs run the same at 24 workers is inferred, not measured. An observation, not a limit",
+          "approved": "operator, 2026-12-03, in session (\"approve 38c40190, go on the commit\"); recorded in a19_2026-11-04/DECISIONS_2026-12-03.md section 1. A resource approval only: not a launch go and not dispatch admission.",
           "scope_limit": "a resource approval only: not a launch go, not dispatch admission, not reasons approval"
         }
       },
@@ -1115,6 +974,188 @@
             "projection": "none: estimation specs (schema v3-A10-estimation-1) face no pre-dispatch projection refusal; multihost_a11.py lines 507 and 706 apply it to the v3-A4-validation-1 and v3-A5-labels-1 schemas only. The clock starts when the coordinator starts, so the configuration test spends launch wall; the dispatch deadline is start plus 32,100 s, the 32,400 s wall less the 300 s cleanup reserve (multihost_a11.py lines 545 to 548). At the deadline dispatch stops and running jobs finish and are recorded (A19). A time budget never fails the run. A run that reached the deadline would be left incomplete, and its charge would pass the component's 9 h, the A15 maximum, so completing it would need A15 section 6's choice after the launch",
             "thermal_reference": "Tctl over the sigma0^2 x10 estimation launch's poll log with the coordinator up, at the same fixed 31 workers: median 96.0 C and at most 99.1 C over 721 samples, 56 at or above 98 C and 2 at or above 99 C, no fault (rates.approved_rate_segments[7].thermal_note). Part D at three workers: at most 83.9 C in 10 s samples, median 76.9 C while jobs ran, none at or above 93.5 C. That sigma0^2 x0.1 at 31 workers runs at the sigma0^2 x10 launch's temperature is inferred. An observation, not a limit",
             "approved": "operator, 2026-11-27, in session (\"Go ahead through the full launch, unless there is some explicit reason to hold. I won't be here at 5 but I want it to go\"); recorded in a19_2026-11-04/DECISIONS_2026-11-27.md section 7. A resource approval only: not a launch go and not dispatch admission.",
+            "scope_limit": "a resource approval only: not a launch go, not dispatch admission, not reasons approval"
+          }
+        },
+        {
+          "value": {
+            "document": "stage2_x01_val_2026-11-28/launch_package/LOAD_SHEET_v12r2_x01_validation.md (version 12 revision 2: the round X01V executor's version 12, db62c5bc, with the second evidence's columns beside the first's, one row of section 7 dropped, the cap as built and the charge; no new measurement; built by make_load_sheet_v12r2.py)",
+            "sha256": "ddbe0e6ef2b710673aa7020bf2ea0e0b78a71df1425a71088e09edb1041bea10",
+            "data": {
+              "document": "stage2_x01_val_2026-11-28/launch_package/LOAD_SHEET_v12r2_data.json",
+              "sha256": "e23d21e31dfaf0e3029bc2354157920c242335d7e7e4f37f02f62b83346a2d07",
+              "writer_sha256": "26b74eb2b0c5183428625ddd1179ef632326d3a27a9dc71a51d07208e3bd1ef0"
+            },
+            "version": "version 12 revision 2, 2026-11-28",
+            "revises": {
+              "document": "stage2_x01_val_2026-11-28/LOAD_SHEET_v12_x01_validation.md",
+              "sha256": "db62c5bcea524731455f5927e750821cd439039384c01eb08e68d19ad78d2fd4",
+              "data_sha256": "4f462ab44e6b304247d6efc1a9d6f1b25d13e5664b6e583d19e625fd9548e50d",
+              "why": "version 12, the round's sheet, modelled 124.964 GB only and left the evidence, the cap and the charge to the launch package; it also carried one figure the package's sealing rule does not repeat (round X01V's carry list, item 1)"
+            },
+            "scope": "the sigma0^2 x0.1 original validation: 2,141 A4 jobs in five phases (fit 277, validate_plain 831, validate_fv_primary 362, validate_fv_double_population 16, census 655), pull route on X2-1 alone, code identity 93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da, commit 35c789da6d2be977aed6b95260c8e10a5768f46d",
+            "worker_ceiling": 31,
+            "numerical_threads_per_worker": 1,
+            "memory_headroom": 0.8,
+            "memory_gb_per_worker": {
+              "route_independent_cost_bounds_heaviest_and_lightest": {
+                "fit": [
+                  3.773,
+                  1.886
+                ],
+                "validate_plain": [
+                  3.773,
+                  1.886
+                ],
+                "validate_fv_primary": [
+                  7.54,
+                  7.54
+                ],
+                "validate_fv_double_population": [
+                  15.079,
+                  15.077
+                ],
+                "census": [
+                  15.079,
+                  7.54
+                ]
+              },
+              "sigma_squared_x10_validation_measured_maxima": {
+                "fit": 2.77,
+                "validate_plain": 2.919,
+                "validate_fv_primary": 5.749,
+                "validate_fv_double_population": 11.306,
+                "census": 0.252
+              },
+              "basis": "no full sigma0^2 x0.1 validation job has run. The bounds are the largest and smallest memory the phase's cost kind can take in the cost document; census at its frozen maximum and minimum. The sigma0^2 x10 validation's measured peaks are the working reference, inferred for sigma0^2 x0.1: the two estimations agreed over all 655 jobs (largest peak 2.907 GB against 2.901 GB)"
+            },
+            "admission": "the pull coordinator charges each lease min(max(class, observed), weight), observed 1.2 x the class's largest recorded peak, weight the mean of the heaviest quarter of the host's unfinished reservations across the remaining phases with its own active leases counted once (multihost_a11.py 886 to 902, worker_control.py 267). No observed peak is applied in the sheet's model",
+            "admission_rule_r3": "the opening concurrency of a phase is set by three things: the registered term, 0.8 x the approving evidence's recorded memory less the charges of the leases the host already holds; the configuration test's chosen workers for the phase (profile_slots, multihost_a11.py 922); and the overall worker target (control.max_workers, multihost_a11.py 920). The 0.8 x MemAvailable term (multihost_a11.py 926) limits one claim batch and is read afresh on the next, so it binds in steady state only",
+            "registered_memory_gb": {
+              "by_evidence": {
+                "d829ff1a": {
+                  "evidence": "d829ff1a40d98708614528bb237a35ffd4f5d7a2e65073661324c645bb022078",
+                  "registered_memory_gb": 124.964,
+                  "memory_gb_recorded": 124.964409344,
+                  "budget_at_0.8": 99.97
+                },
+                "f604cf87": {
+                  "evidence": "f604cf874b04a0bf6b410242043598bb4baffd8cbd8067ab9ca86b4d047d6a25",
+                  "registered_memory_gb": 115.965,
+                  "memory_gb_recorded": 115.964768256,
+                  "budget_at_0.8": 92.77
+                }
+              },
+              "approved_from": "d829ff1a",
+              "why": "the operator approved the launch's machine register from evidence d829ff1a (a19_2026-11-04/DECISIONS_2026-11-28.md section 7)"
+            },
+            "concurrency_at_open": {
+              "by_evidence": {
+                "d829ff1a": {
+                  "fit": 16,
+                  "validate_plain": 16,
+                  "validate_fv_primary": 13,
+                  "validate_fv_double_population": 10,
+                  "census": 11
+                },
+                "f604cf87": {
+                  "fit": 16,
+                  "validate_plain": 16,
+                  "validate_fv_primary": 12,
+                  "validate_fv_double_population": 9,
+                  "census": 10
+                }
+              },
+              "with_the_cap_by_evidence": {
+                "d829ff1a": {
+                  "fit": 16,
+                  "validate_plain": 16,
+                  "validate_fv_primary": 13,
+                  "validate_fv_double_population": 8,
+                  "census": 8
+                },
+                "f604cf87": {
+                  "fit": 16,
+                  "validate_plain": 16,
+                  "validate_fv_primary": 12,
+                  "validate_fv_double_population": 8,
+                  "census": 8
+                }
+              },
+              "basis": "computed by make_load_sheet_v12r2.py with an independent model of the rule that reproduces round X01V's ADMISSION_MODEL.json at 124.964 GB in every weight and count. The two route-independent bound cases give the same counts. Assumed chosen workers 16, 16, 16, 16 and 24; no observed peaks. fit and validate_plain are set by that choice under either evidence up to 24 chosen workers; at 31 they would differ by evidence (26 under d829ff1a, 24 under f604cf87). The actual case is computed in process at the prelaunch step under the approved evidence"
+            },
+            "real_use_at_sigma_squared_x10_largest_peaks_gb": {
+              "validate_fv_double_population": {
+                "at_10": 113.1,
+                "at_9": 101.8,
+                "at_8": 90.4
+              },
+              "kind": "computed upper readings: every running job at the phase's largest measured sigma0^2 x10 peak (11.306 GB) at once; inferred for sigma0^2 x0.1. The sigma0^2 x10 validation measured 73.0 GB of summed worker RSS under its target of 8"
+            },
+            "fv_double_population_cap": {
+              "decision": "approved by the operator with revision 31, 2026-11-28 (\"accepted go on all\"); recorded in a19_2026-11-04/DECISIONS_2026-11-28.md section 7. The overall worker target is set to 8 once at most 8 FV primary jobs are unfinished, and held through census, by the sigma0^2 x0.1 watcher",
+              "case": "under evidence d829ff1a (124.964 GB; 99.97 GB at 0.8) the FV double-population phase opens at 10 without the cap, and the every-job-at-peak reading at the sigma0^2 x10 validation's largest measured peak of 11.306 GB is 113.1 GB, past the 110 GB term. Under evidence f604cf87 (115.964768256 GB; 92.77 GB at 0.8) 9 are admitted throughout, 101.8 GB, under the term, so the cap is a margin there. With 8 the reading is 90.4 GB under either. These are the two route-independent bound cases at the open, with assumed chosen workers (16, 16, 16, 16, 24) and no observed peaks; the actual case is computed in process at the launch's prelaunch step under the approved evidence",
+              "mechanism": "fvd_cap_watch.py, started on X2-1 before the launch and polling each minute: when it sees the coordinator in phase index 2 (validate_fv_primary) with at most 8 of the 362 FV primary jobs unfinished (354 or more records in validate_fv_primary/records), it runs production_runner control ROOT --workers 8, the overall worker target (multihost_a11.py line 920, enforced on every lease including the phase recheck). At that point no FV primary job is waiting to be dispatched, so the cap costs that phase nothing. It retries the control until pull_state.json reads a target at or below 8, and never raises a lower target",
+              "trigger": "the coordinator in phase index 2 (validate_fv_primary) with at most 8 of the 362 FV primary jobs unfinished (354 or more records in validate_fv_primary/records)",
+              "built_for_this_spec": "REGISTERED_SPEC is the launch's frozen spec file hash 8045963ad01a7710bac086e96ed9df34dd91813836a02659d3a58f34e8a34c69 (which --test-apply is refused on) and the --fvp-jobs default is 362, the frozen spec's FV primary count. The logic is the sigma0^2 x10 validation's watcher (c3a97b78, revision 25), unchanged: the diff is the docstring, that constant and that default",
+              "liveness": "the watcher rewrites a one-line state file (fvd_cap_watch.log.state) every poll and once more at exit with the reason, and survives an error in a poll. It runs under fvd_cap_watch_loop.sh (sha256 d64b6be5556296fa62023abfdd4a9353e5422363a8c7d7376aa5da469d6c9d04), which restarts it 60 s after a crash and ends on its intended exits (0) or a failed start precondition (2). The memory watch records its process and the state line's age",
+              "script_sha256": "608a0db9e4941f09afa8344fd2a37b8d7cf074579224e37ab14d3771bed31df2",
+              "loop_sha256": "d64b6be5556296fa62023abfdd4a9353e5422363a8c7d7376aa5da469d6c9d04",
+              "tests": "test_fvd_cap_watch.py (sha256 f723903b6d0f082c16e31b1a381cb308c1f2e3154e377ba7a3bcad7ddccf4a7b): 25 branch tests against fake roots with a stub control, 25 of 25 passed on WS-1 (output sha256 e9a290841c066f62b74d9fb51289a3345480a280abe3237a26c6b6d885d1cb7e): the sigma0^2 x10 watcher's 19, rebuilt at 354, 358 and 362 records, and six added for a small or empty FV primary phase. test_fvd_cap_watch_loop.sh: 4 of 4 (output sha256 4446ebd10aac9dca4e4f784546401d9bd2ab385286dca7a802b0a45bfa6a4f09)",
+              "small_or_empty_fv_primary_phase": "measured in the tests; neither arises here, since Fp is 362. With a count below the trigger the watcher sets the target at the first poll that sees phase index 2, so the whole FV primary phase runs at 8. With a count of 0 it does the same if a poll sees phase index 2: it sets the target at once, before the FV double-population phase opens (test t22). The cap comes late only if the phase index passes 2 between two polls, for any count (tests t23 and t24): the target is then set after the FV double-population phase has opened, and its first wave runs uncapped",
+              "dry_run": {
+                "script": "stage2_x01_val_2026-11-28/launch_package/control_dry_run_x01v.sh",
+                "sha256": "56bfceec9e8bc34a2708ccf7fc77d2980ad11a3dc6a6ba2f7ec7f63d7a90d2a2",
+                "what": "the real control through the loop wrapper, in --test-apply mode and then in watch mode, on a copy of round X01V's finished toy V1 root (v3/_stage2_prep/rehearsal_x01v/sigma_squared_x0.1_validation/validation_run, manifest c8485e1c) at v3/_stage2_prep/control_test_x01v, with the toy original and the registered root's pull_state (7a76ec78) and five entries checked unchanged",
+                "status": "not run when revision 31 was built: it runs on X2-1 at the revision 31 checkout, after the checkout move, so its result cannot be in the record it follows. A dry run that does not apply and read back its target is a stop-and-ask. It exercises the control at phase index 5, not the trigger in a live phase 2; that path rests on the branch tests and the code"
+              },
+              "margin": "8 x 11.306 = 90.4 GB crosses the 110 GB term only if sigma0^2 x0.1 FV double-population peaks run about 21.6 percent above the sigma0^2 x10 validation's largest; that peak is inferred for sigma0^2 x0.1",
+              "not_covered": "the five configuration tests run at the host's join, before the cap, and their trials are unleased",
+              "operating_rule": "the watcher stops once it sees a target at or below 8 and treats the cap as in place. If the overall target is set to 8 or lower before the FV double-population phase and later raised above 8, the watcher loop must be restarted straight after the raise, or that phase opens uncapped",
+              "cost_hours_inferred_by_evidence": {
+                "d829ff1a": [
+                  0.1,
+                  1.0
+                ],
+                "f604cf87": [
+                  0.1,
+                  0.6
+                ]
+              },
+              "guppi_envelope_gb": 110,
+              "if_late": "a job already admitted runs to completion; the interpreter reports it to the operator"
+            },
+            "projection": "validation specs face the coordinator's pre-dispatch projection (multihost_a11.py check_projection), which may refuse only before the first scientific dispatch and is advisory after it (A19). For sigma0^2 x0.1 it is estimated at about 74.8 h against about 159.7 h, inferred: the sigma0^2 x10 validation's recorded 74.9 h shared among the phases by its measured walls and scaled by cells",
+            "eta_hours": {
+              "projection_from_sigma_squared_x10_measured_rates": 47.87,
+              "the_cap_is_already_in_that_projection": true,
+              "cap_cost_by_evidence": {
+                "d829ff1a": [
+                  0.1,
+                  1.0
+                ],
+                "f604cf87": [
+                  0.1,
+                  0.6
+                ]
+              },
+              "budget_estimate_plan_method_range": [
+                88.3,
+                88.4
+              ],
+              "pre_dispatch_projection_estimate": 74.8,
+              "ceiling": 160,
+              "kind": "estimates, none a deadline. 47.87 h assumes sigma0^2 x0.1 job times per phase equal the sigma0^2 x10 validation's measured ones and the same chosen workers. The plan's own method gives 88.3 to 88.4 h over every division of Fd. Time budgets never fail a run: the 160 h deadline stops dispatch only, and running jobs finish"
+            },
+            "charge": {
+              "round_charge_hours": 0.13,
+              "component_remainder_hours": 159.87,
+              "reservation_hours": 160,
+              "note": "the 160 h reservation is the sealed wall and the operator's own approval; it would exceed the component's remaining 159.87 h by round X01V's 0.13 h charge, the same overlap earlier launch reservations recorded"
+            },
+            "thermal_reference": "the sigma0^2 x10 validation ran hottest in census (Tctl median 98.9 C, maximum 99.4 C) and validate_plain (median 96.9 C, maximum 98.2 C), and finished with no halt; fit 96.4 C median, FV primary 93.1 C, FV double population 87.9 C. An observation, not a limit (stage2_x01_val_2026-11-28/THERMAL_REFERENCE.json)",
+            "census_reservation_artifact": "freeze prices a census job at the larger of its two cost kinds; the census charge is the weight (8.919 GB at the census open) against a measured need of 0.252 GB at most on the sigma0^2 x10 validation; accepted as for the earlier validations",
+            "approved": "operator, 2026-11-28, in session (\"accepted go on all\"); recorded in a19_2026-11-04/DECISIONS_2026-11-28.md section 7. A resource approval only: not a launch go and not dispatch admission.",
             "scope_limit": "a resource approval only: not a launch go, not dispatch admission, not reasons approval"
           }
         }
@@ -2425,6 +2466,99 @@
               "date": "2026-11-28",
               "words": "accepted go on all",
               "record": "a19_2026-11-04/DECISIONS_2026-11-28.md section 7"
+            }
+          }
+        }
+      },
+      "launch_identity_rerun_kind_sigma_squared_x0.1_supplement": {
+        "value": {
+          "code_identity": "93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da",
+          "commit": "33816e9ea16f17e69747319b540743dd9ab65876",
+          "date": "2026-12-03 UTC",
+          "kinds": [
+            "rerun"
+          ],
+          "supplements": "qualification_records.launch_identity_rerun_kind (evidence 8d919541, revision 14), whose 44 jobs were built from the sqrt run spec; its crowding supplement (evidence 04d4bc7f, revision 21) ran 44 crowding jobs with the kernel's reproductive crowding mode; and its sigma0^2 x10 supplement (evidence 60ed572d, revision 27) ran 20 sigma0^2 x10 jobs with the total crowding mode and that family's variant alias. All of them read the shared frozen parent calibration",
+          "purpose": "the sigma0^2 x0.1 runs set the kernel's crowding mode to total (kappa 8, theta 0.5, phase a6_sigma_squared_x0.1) and read the family's own pinned variant calibration alias (93c35a47, seal d9cde18f), which a rerun job loads through load_calibration (production_runner.py lines 246 to 265). The total crowding mode had run in the rerun kind for sigma0^2 x10 only (revision 27), and this alias had run in the table kind (revision 29) and the A4 kinds (revision 31) only, never in the rerun kind at this identity. Under A11 and A17 section 2(b) qualification is keyed to host, launch identity and kind, so the rerun kind was already qualified; this record tests the sigma0^2 x0.1 kernel and calibration path in that kind directly, as revision 27's supplement tested sigma0^2 x10's. The launch ends with a nondeterminism recheck, and a failed record is final, so a nondeterminism peculiar to this kernel or calibration had to be found before the launch",
+          "host_role": "X2-1 is both reference and candidate; relative_throughput 1.0 and scheduling rate 1.0 by same-host identity",
+          "plan": {
+            "file_sha256": "4a50ede7b32179d1b5df8ef19b361d35f73556ba0a4e126c6c79f03a136abc8e",
+            "payload_sha256": "719b63c819d0b8df9d327d3268dc8cda6f78296e6a415a8e74f7b303042b22be",
+            "jobs": 20,
+            "cells": 5,
+            "jobs_in_each_cell": 4,
+            "built_from": "the frozen registered sigma0^2 x0.1 run spec (543d211f): four jobs in each of the 5 cells, each the cell's exact 500-step config rebuilt with stable_job('rerun', config, 'validation', i) for i in 0 to 3, as round X10R built sigma0^2 x10's; every job phase a6_sigma_squared_x0.1 with crowding total, tables_path the registered sigma0^2 x0.1 family and calibration_path the variant alias (QUAL_RERUN_X01_RESULT.json: every job's kernel, phase and calibration are this family's)",
+            "seeds": "20 non-registered seeds, absent from the registry, the seed history, addenda 1 to 12, the four run specs, the frozen sigma0^2 x0.1 run spec, the round R, CR and X10R qualification plans, the A13 and A14 inventories and every reserved range (the executor's check on X2-1); entered in seed history addendum 13 (qualification category)",
+            "sealing": "the plan's job configs are sealed. The plan stays on X2-1 in a mode 700 folder and is bound here by hash; nothing of a job config is copied"
+          },
+          "reference": {
+            "file_sha256": "7edf5be8625585e9c6351c5cceb5da07af053283f1138ca003a9d77688718662",
+            "elapsed_seconds": 66.63,
+            "workers": 16,
+            "passed": true,
+            "model_service": "none"
+          },
+          "candidate": {
+            "file_sha256": "6279ae08ecaa9b659f3be5a9240db1cb8ab6a9f752c1d11d6fb3a399f5f98ce4",
+            "elapsed_seconds": 67.38,
+            "workers": 16,
+            "passed": true,
+            "model_service": "none"
+          },
+          "evidence": {
+            "file_sha256": "95b58e73dd8f367efdc2a20cac0a8f812d30be9daffdbfebb48e46a3bc28c03d",
+            "payload_sha256": "64a7fceadc39e50fa62fe49ee847bf5db772c1f2f244395344e422038f4b79cc",
+            "schema": "v3-A11-qualification-1",
+            "passed": true,
+            "proofs": 20,
+            "bit_identical": 20,
+            "distinct_canonical_hashes": 20,
+            "relative_throughput": 1.0,
+            "validate_evidence": "passed at this identity for kind rerun (20 distinct jobs, A17 section 2(b))",
+            "threads": "configured 1, verified effective 1",
+            "candidate_memory_gb": 119.376551936,
+            "restarts": 0,
+            "note": "the launch's machine register is approved from this evidence (the revision 33 admission's machine_register_approval), as the sigma0^2 x10 runs' was from that family's rerun supplement (revision 27)"
+          },
+          "part_B_bounds": {
+            "one_point_two_times_the_largest_job_peak_stays_below_the_frozen_class": true,
+            "largest_job_peak_at_most_the_largest_earlier_run_launch_peak": true,
+            "mean_job_time_at_most_twice_round_X10R": true,
+            "note": "three booleans, each computed on X2-1 by load sheet version 13's writer; each gives one bit and is not to be sharpened"
+          },
+          "withheld": {
+            "what": "the qualification's per-job and per-pass job times and memory, which revision 27 copied for sigma0^2 x10 as worker-time means, ranges and a peak: under round X01R's rule they stay on X2-1",
+            "records": {
+              "result": {
+                "record": "v3/_stage2_prep/qual_rerun_x01/RESULT.json (on X2-1, mode 700 folder, never fetched)",
+                "sha256": "a3ac5292284f83fdaae0791e4e24e8060c73494ffe6d0297f912a195416f1b7c"
+              },
+              "evidence_notes": {
+                "record": "v3/_stage2_prep/qual_rerun_x01/EVIDENCE_NOTES.json (on X2-1, mode 700 folder, never fetched)",
+                "sha256": "1772cef12d6ff1b5b977fcb22b56087ee4c7c7867b84c79bc74fd1a88b0f7a1b"
+              }
+            },
+            "bound_by": "their file hashes, as written in round X01R's X2-1 sums (dca06fc0) and re-checked equal by the interpreter's verification; the round's SHA256SUMS.txt binds the rest of the folder"
+          },
+          "not_covered": {
+            "what": "the qualification runs execute non-registered: qualification_a11._run_one calls host_a11.execute_scratch with registered False (qualification_a11.py line 134, read again on WS-1 for revision 33). So no qualification job called require_a10 or read the no-label receipt in the run path",
+            "what_each_job_did_do": "each of the 40 executions loaded the variant alias through load_calibration, which takes the pinned-variant branch of the validator, and loaded the registered family table at the alias seal",
+            "measured_instead": "the registered load with the receipt and require_a10 at the alias seal was measured in round X01R Part A steps 1, 4 and 5: directly (625 rows); inside an input view carrying the derived protected list; and in validate_spec's context preflight (5 contexts checked, 0 failed)",
+            "remaining": "the full registered worker path under a real received snapshot first runs at the join's configuration trials, before any registered job. The crowding and sigma0^2 x10 runs had the same gap and completed (inferred to carry over; not measured for sigma0^2 x0.1)",
+            "source": "stage2_x01_runs_2026-12-02/INTERPRETER_VERIFICATION.md point 6 (sha256 0ef9624449193810c176f961490169b5d5955cb2994353d43a9c8cb1b51f27cc)"
+          },
+          "evidence_notes": {
+            "record": "stage2_x01_runs_2026-12-02/x2_x01_r/stage2_prep/x01_r/QUAL_RERUN_X01_RESULT.json, written on X2-1 through round X01R's allowlisted writer (the evidence itself stays on X2-1 at v3/_stage2_prep/qual_rerun_x01/x2_evidence.json, mode 700, bound by hash)",
+            "sha256": "90a81a26deac7d378b5dbbb170e9b35481195dcd6d8a5a1b8ca4462aa062d8ce"
+          },
+          "service_state": "llm-server inactive and disabled at the round's preconditions and audit; --model-service none on both runs",
+          "operator_approval": {
+            "value": {
+              "approved": true,
+              "operator": "Matt Yotko",
+              "date": "2026-12-03",
+              "words": "approve 38c40190, go on the commit",
+              "record": "a19_2026-11-04/DECISIONS_2026-12-03.md section 1"
             }
           }
         }
@@ -6214,14 +6348,14 @@
     },
     "per_class_capacities": {
       "value": null,
-      "reason": "Not bound at register level. Each launch's capacities are carried by its own approved load sheet (version 1 for the sqrt estimation, version 2 for the sqrt validation, version 3 for the sqrt A5 labels, version 4 for the sqrt runs, version 5 for the crowding estimation, version 6 revision 2 for the crowding validation, version 7 for the crowding runs, version 8 revision 2 for the sigma0^2 x10 estimation, version 9 revision 2 for the sigma0^2 x10 validation, version 10 for the sigma0^2 x10 runs, version 11 revision 2 for the sigma0^2 x0.1 estimation, version 12 revision 2 for the sigma0^2 x0.1 validation); the measured peaks are in approved_rate_segments and the qualification records. A register-level capacity would need its own measured and approved record."
+      "reason": "Not bound at register level. Each launch's capacities are carried by its own approved load sheet (version 1 for the sqrt estimation, version 2 for the sqrt validation, version 3 for the sqrt A5 labels, version 4 for the sqrt runs, version 5 for the crowding estimation, version 6 revision 2 for the crowding validation, version 7 for the crowding runs, version 8 revision 2 for the sigma0^2 x10 estimation, version 9 revision 2 for the sigma0^2 x10 validation, version 10 for the sigma0^2 x10 runs, version 11 revision 2 for the sigma0^2 x0.1 estimation, version 12 revision 2 for the sigma0^2 x0.1 validation, version 13 for the sigma0^2 x0.1 runs); the measured peaks are in approved_rate_segments and the qualification records. A register-level capacity would need its own measured and approved record."
     },
     "private_transport_mapping": {
       "value": null,
       "reason": "No private endpoint mapping is supplied for public staging; resolve privately without changing public unit identity."
     },
-    "dispatch_admissible": false,
-    "admission_reason": "Not admissible: no launch is bound. The revision 31 admission (prior_dispatch_admissions[11]) was for the sigma0^2 x0.1 original validation only, and that launch completed at 2026-12-01T02:52:23Z, 21:52 EST on 2026-11-30.",
+    "dispatch_admissible": true,
+    "admission_reason": "Admissible for the launch bound in revision 33's admission only: the sigma0^2 x0.1 runs at 93a453b2 on the pull route, X2-1 alone, root v3/runs/a10_stage2/runs/sigma_squared_x0.1, wall 2 h, machine register from evidence 95b58e73. (a), (b) and (d) are bound and approved; (c) is measured at the host's join, the phase's configuration test before any registered job, under the operator-approved reading of A17 section 2(c) of 2026-11-06. Not an admission for any other launch, family, kind, root or identity.",
     "evidence": {
       "preparation_report": {
         "record": "X2-1 requalification preparation report, 2026-10-30",
@@ -7281,18 +7415,346 @@
         "sha256": "688b5c1fb72ded3e112adca13fc81cad5d968270b520187e9b5091f17a7ceade",
         "seal": "1b5656f41af0f612bb2888bf9002a4240fa211d31ebdac39f1d4ed025bd02666",
         "use": "the 509 seeds round X01V introduced (qualification 120, rehearsal 48, configuration 341); one toy probe seed reused, listed apart; the inline fit-seed reuse disclosed by count. Built on WS-1 from the executor's list; its A13 and A14 inventory results are carried from the executor's X2-1 check"
+      },
+      "qualification_plan_rerun_x01_93a453b2": {
+        "record": "v3/_stage2_prep/qual_rerun_x01/plan.json, 2026-12-03 UTC (on X2-1, mode 700 folder, not copied)",
+        "sha256": "4a50ede7b32179d1b5df8ef19b361d35f73556ba0a4e126c6c79f03a136abc8e",
+        "use": "the 20 sigma0^2 x0.1 rerun qualification jobs and seeds; its job configs are sealed, bound by hash only"
+      },
+      "qualification_evidence_rerun_x01_93a453b2": {
+        "record": "v3/_stage2_prep/qual_rerun_x01/x2_evidence.json, 2026-12-03 UTC (on X2-1)",
+        "sha256": "95b58e73dd8f367efdc2a20cac0a8f812d30be9daffdbfebb48e46a3bc28c03d",
+        "seal": "64a7fceadc39e50fa62fe49ee847bf5db772c1f2f244395344e422038f4b79cc",
+        "use": "pass verdict, counts, hashes, throughput, fingerprint, candidate memory; the root's machine-register approval"
+      },
+      "qualification_result_rerun_x01": {
+        "record": "stage2_x01_runs_2026-12-02/x2_x01_r/stage2_prep/x01_r/QUAL_RERUN_X01_RESULT.json",
+        "sha256": "90a81a26deac7d378b5dbbb170e9b35481195dcd6d8a5a1b8ca4462aa062d8ce",
+        "use": "the match result, counts, each pass's elapsed wall, the evidence's hashes and recorded host memory, written on X2-1 through round X01R's allowlisted writer"
+      },
+      "qualification_job_records_rerun_x01": {
+        "record": "v3/_stage2_prep/qual_rerun_x01/RESULT.json (on X2-1, mode 700 folder, never fetched)",
+        "sha256": "a3ac5292284f83fdaae0791e4e24e8060c73494ffe6d0297f912a195416f1b7c",
+        "evidence_notes_sha256": "1772cef12d6ff1b5b977fcb22b56087ee4c7c7867b84c79bc74fd1a88b0f7a1b",
+        "use": "the qualification's per-job times and peaks, which stay on X2-1 under round X01R's rule; bound by hash only"
+      },
+      "load_sheet_x01_runs_v13": {
+        "record": "stage2_x01_runs_2026-12-02/x2_x01_r/stage2_prep/x01_r/LOAD_SHEET_v13_x01_runs.md",
+        "sha256": "33f598310a707f5265b46ea20cfe0bd6e55ca149218abfedb1601aa9cba30d00",
+        "data_sha256": "903f1bcb01c7f2c57d0d091694d9f2799267c0fec8fcf0d0fdf4c6aa4c18b72e",
+        "use": "workers, memory admission, Part B's three bounds, run time, thermal reference"
+      },
+      "run_spec_x01_frozen": {
+        "record": "v3/runs/a10_stage2/sigma_squared_x0.1/runs_plan.json (frozen pull spec)",
+        "sha256": "543d211f0b217e15e73d7c53154b3af833e7d32848654bf3cbeab22996db020e",
+        "use": "the launch's sealed manifest; job counts, phase and ceiling only"
+      },
+      "run_spec_inventory_x01": {
+        "record": "stage2_prep/x01_r/RUN_SPEC_INVENTORY.json",
+        "sha256": "f3be5ef83c1174a31bb055085649bf460cf13bebbb60b6fb6f7bed0f00620696",
+        "use": "the inventory checks of the built sigma0^2 x0.1 run spec; read through an allowlist"
+      },
+      "check_spec_summary_x01_runs": {
+        "record": "stage2_prep/x01_r/CHECK_SPEC_SUMMARY.json",
+        "sha256": "d29045b497de905aa2e58b64e2fa5670a88f9c0ee0a68e02d0afb3353aab1f0b",
+        "use": "freeze, validation, context preflight and root preparation; read through an allowlist"
+      },
+      "run_seed_check_x01": {
+        "record": "stage2_prep/x01_r/SEED_CHECK.json, 2026-12-03 UTC",
+        "sha256": "db1f295f85b0f861341c64a85cda116496e5f2e60206e5d31a7a84cf92654a1c",
+        "use": "registry membership and no-collision results for the 500 run seeds, 76 groups"
+      },
+      "root_placement_x01_runs": {
+        "record": "stage2_prep/x01_r/ROOT_PLACEMENT.json",
+        "sha256": "c3c7c4dea2404c0a9bd215543812136540c3e661bbee3c3e3b47e1eb09670b7b",
+        "use": "the root against the input snapshot's protected folders, checked before the root existed"
+      },
+      "before_gates_x01_runs": {
+        "record": "stage2_prep/x01_r/BEFORE_GATES_SUMMARY.json",
+        "sha256": "7291fadfb023bb4099c7e747f1c2882a6548c8bd0d82490f6f5ddd3327e1ff75",
+        "use": "the before gates for the sigma0^2 x0.1 instrument and alias"
+      },
+      "rehearsal_x01_runs_supplement": {
+        "record": "stage2_prep/x01_r/REHEARSAL_X01R_CHECK.json",
+        "sha256": "74077cb546a30cb2f0dbe544583d26e2332fcc7fca1227df9e7c00f65eaf2e06",
+        "use": "the sigma0^2 x0.1 toy run pull-route rehearsal, a supplement to the signed runs rehearsal record (adeabeac)"
+      },
+      "rehearsal_x01_runs_seed_records": {
+        "record": "v3/_stage2_prep/rehearsal_x01r/TOY_SEEDS.json and CONFIGURATION_TRIAL_SEEDS.json (on X2-1, never fetched)",
+        "sha256": "da1640427c804cc2abe8aca16d5cff490aaa6dcae3048d653cb653b068d05cbc",
+        "configuration_trial_seeds_sha256": "17052bac6caa05f8e564d6c7d468d37b4387e46f69b361191a744510a1391526",
+        "use": "the toy's job and configuration trial seed records, which stay on X2-1; bound by hash only"
+      },
+      "thermal_reference_x01_runs": {
+        "record": "stage2_prep/x01_r/THERMAL_REFERENCE.json",
+        "sha256": "003ad26781f4ea73264e0639d34b7c38a1ffabfa091e654fd741ace3e83e9917",
+        "use": "the sigma0^2 x10 runs' Tctl from their poll log"
+      },
+      "completion_check_x01_runs": {
+        "record": "stage2_prep/scripts/check_done_runs_x01.py",
+        "sha256": "c84741bce5c44c63d9b7499cce0f8c4b8c090bfd6ed09bc50682763e3fbc1199",
+        "use": "the completion check after the run"
+      },
+      "tooling_grep_x01_runs": {
+        "record": "stage2_prep/x01_r/TOOLING_GREP.txt",
+        "sha256": "6f30944dce6cc1fef5948265e05c620cd88289a3e00dcfa2a1b46093565dd827",
+        "use": "the phase-name grep of the launch tooling, a report for the launch scripts"
+      },
+      "round_x01r_report": {
+        "record": "stage2_x01_runs_2026-12-02/EXECUTOR_REPORT.md",
+        "sha256": "650555bcc8f16c7f2496fa77d7b8a6e73736706df07c1ed3eacc47dd2f99ea2c",
+        "use": "round X01R's executor report"
+      },
+      "round_x01r_interpreter_verification": {
+        "record": "stage2_x01_runs_2026-12-02/INTERPRETER_VERIFICATION.md",
+        "sha256": "0ef9624449193810c176f961490169b5d5955cb2994353d43a9c8cb1b51f27cc",
+        "use": "the interpreter's verification of round X01R, its dispositions and the second check of the completion script"
+      },
+      "round_x01r_sums": {
+        "record": "stage2_x01_runs_2026-12-02/x2_x01_r/stage2_prep/x01_r/SHA256SUMS.txt (taken on X2-1, 121 entries)",
+        "sha256": "dca06fc09a8cfebd26738779acd9495617b5dbc6a1703328eda271ce468096e8",
+        "use": "binds the round's originals, the files that stay on X2-1 included, as written"
+      },
+      "stage2_seed_history_addendum_13": {
+        "record": "v3/runs/registered/A10_stage2_seed_history_addendum_13.json",
+        "sha256": "7639b2182d7c0066e94b3febb37b70f7a21b194bb957bd02dbf89bc26b58da8a",
+        "seal": "c4ba441b64d250eed03f7620c563921f610febdf82d3fd72c5acd373bcfa6707",
+        "use": "the 150 seeds round X01R introduced (qualification 20, rehearsal 6, configuration 124); none reused. Built on WS-1 from the executor's list; its A13 and A14 inventory results are the executor's X2-1 check"
+      },
+      "family_identity_sigma_squared_x0.1": {
+        "record": "simulation/v3/runs/a10_stage2/sigma_squared_x0.1/family_identity.json, committed record-only as 33816e9e",
+        "sha256": "872e58ab327acf5ae038c617c3caed2b3ecd62c909559f8324d3ef7c5fcfe772",
+        "use": "the sigma0^2 x0.1 family identity record (A16 family-path clause item 5), listed in the sigma0^2 x0.1 runs admission as A11 asks"
       }
     },
     "revision": {
-      "number": 32,
-      "supersedes_payload_sha256": "92615cf031e4c321be197a019e3cf73581d811fd50e9284c448ba6fd6cdeed49",
-      "supersedes_commit": "f4918d4e",
-      "reason": "Approved by the operator on 2026-12-01 (\"approve c435ecf6, go on the commit\"). Binds the join-time configuration and rate segment of the sigma0^2 x0.1 original validation (A17 section 2(c), the operator-approved join-time reading; five per-phase configuration tests at the join, all before the first registered job), records that launch's outcome (2,141 of 2,141, no drain, one live control: the FV double-population cap of 8 as bound in revision 31, 47.82 X2-equivalent hours charged) and closes its admission (dispatch_admissible false; no launch bound). Under the X01-V package's telemetry ruling the segment and the outcome carry counts, statuses, hosts, the phases' first and last completion times, the chosen configuration, the whole-run projection, the launch record's own fields and the whole-run charge; measured job telemetry stays on X2-1 (rates.approved_rate_segments[11].telemetry_note). One pointer made explicit outside the moved admission: the sigma0^2 x0.1 A4-kind supplement's evidence note, which said the approving evidence is recorded with the revision 31 admission, now names prior_dispatch_admissions[11].machine_register_approval. No text of the moved admission changed. Qualification evidence, approved_workload_kinds, the load sheet binding, service entry and host fields otherwise unchanged."
+      "number": 33,
+      "supersedes_payload_sha256": "e8cbc77041c6ec45dddd628cf006db1fb1fc8e2aa15afcdff4abfb52d4f051c0",
+      "supersedes_commit": "de1aa3e4",
+      "reason": "Approved by the operator on 2026-12-03 (\"approve 38c40190, go on the commit\"). Binds the sigma0^2 x0.1 rerun qualification (evidence 95b58e73, 20 of 20) as a supplement to the revision 14 rerun record, binds load sheet version 13, records seed history addendum 13, and admits the sigma0^2 x0.1 runs (spec sigma_squared_x0.1/runs_plan.json 543d211f, seal 62de17d0, root runs/sigma_squared_x0.1, 500 rerun jobs in phase a6_sigma_squared_x0.1, wall 2 h, machine register from evidence 95b58e73), with the signed runs rehearsal record of 2026-11-13 and round CR's crowding, round X10R's sigma0^2 x10 and round X01R's sigma0^2 x0.1 rehearsal checks as its rehearsal basis. It lists the sigma0^2 x0.1 family identity record (872e58ab, commit 33816e9e) in the admission's family entry. Under round X01R's telemetry rule it carries no worker time, no job peak, no run cell value and no plan-method hours: the qualification's job times and peaks and the toy's seed records stay on X2-1, bound by hash (qualification_records.launch_identity_rerun_kind_sigma_squared_x0.1_supplement.withheld). approved_workload_kinds, the rate segments, the prior admissions, the service entry and the host fields are unchanged."
     },
-    "approved_workload_kinds_note": "table at code identity 93a453b2 on the launch-identity qualification approved in revision 8 (evidence 8522d594), with its crowding kernel path further qualified by the supplement approved in revision 17 (evidence 9781b893), and its variant calibration path for sigma0^2 x10 by the supplement approved in revision 23 (evidence 0e32c388), and for sigma0^2 x0.1 by the supplement approved in revision 29 (evidence ed1d4591); a4_fit, a4_validate and a4_census at the same identity on the qualification approved in revision 10 (evidence d829ff1a), with their crowding kernel path further qualified by the supplement approved in revision 19 (evidence a76196f3), and their variant calibration path for sigma0^2 x10 by the supplement approved in revision 25 (evidence e8abb4fa), and for sigma0^2 x0.1 by the supplement approved in revision 31 (evidence f604cf87); a5_fvplain at the same identity on the qualification approved in revision 12 (evidence 25f905dc); rerun at the same identity on the qualification approved in revision 14 (evidence 8d919541), with its crowding kernel path further qualified by the supplement approved in revision 21 (evidence 04d4bc7f), and its total crowding mode and variant calibration path for sigma0^2 x10 by the supplement approved in revision 27 (evidence 60ed572d). Other kinds are added only by their own launches' qualification records.",
+    "approved_workload_kinds_note": "table at code identity 93a453b2 on the launch-identity qualification approved in revision 8 (evidence 8522d594), with its crowding kernel path further qualified by the supplement approved in revision 17 (evidence 9781b893), and its variant calibration path for sigma0^2 x10 by the supplement approved in revision 23 (evidence 0e32c388), and for sigma0^2 x0.1 by the supplement approved in revision 29 (evidence ed1d4591); a4_fit, a4_validate and a4_census at the same identity on the qualification approved in revision 10 (evidence d829ff1a), with their crowding kernel path further qualified by the supplement approved in revision 19 (evidence a76196f3), and their variant calibration path for sigma0^2 x10 by the supplement approved in revision 25 (evidence e8abb4fa), and for sigma0^2 x0.1 by the supplement approved in revision 31 (evidence f604cf87); a5_fvplain at the same identity on the qualification approved in revision 12 (evidence 25f905dc); rerun at the same identity on the qualification approved in revision 14 (evidence 8d919541), with its crowding kernel path further qualified by the supplement approved in revision 21 (evidence 04d4bc7f), and its total crowding mode and variant calibration path for sigma0^2 x10 by the supplement approved in revision 27 (evidence 60ed572d), and for sigma0^2 x0.1 by the supplement approved in revision 33 (evidence 95b58e73). Other kinds are added only by their own launches' qualification records.",
     "dispatch_admission": {
-      "launch": null,
-      "reason": "No launch is bound. The revision 31 admission covered only the sigma0^2 x0.1 original validation on root v3/runs/a10_stage2/sigma_squared_x0.1_validation/validation_run, which completed at 2026-12-01T02:52:23Z, 21:52 EST on 2026-11-30 (prior_dispatch_admissions[11]). A further launch on this unit, including the sigma0^2 x0.1 validation's publication if it needs a dispatch and the sigma0^2 x0.1 runs, needs its own dispatch binding, load sheet and go in a later revision."
+      "launch": "the sigma0^2 x0.1 runs (approvals item 41, X01-R; STAGE2_PLAN.public_v2.md line 295, after the sigma0^2 x0.1 family's publication, no-label receipt and identity record), pull route on X2-1 alone (A17 coordinator plus one host), normal mode, --model-service none",
+      "code_identity": "93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da",
+      "commit": "33816e9ea16f17e69747319b540743dd9ab65876",
+      "checkout": {
+        "spec_commit": "33816e9ea16f17e69747319b540743dd9ab65876",
+        "note": "the frozen spec's pull_dispatch.code_commit is 33816e9e, round X01R's checkout: revision 32's commit de1aa3e4 plus the record-only sigma0^2 x0.1 family identity record. The revision 33 commit sits on f69e02ca, which adds A20's record-only document (simulation/diagnostics/a20/A20_READING_AND_CLAIMS.md) to 33816e9e, so the X2-1 checkout move spans two commits and three record files: A20's document (added), the host register (modified) and seed history addendum 13 (added). None is in the code identity's scope. The host joins under the spec's commit: host_a11 checks every source-manifest file at that commit against the running source (host_a11.py lines 140 to 147 and 270 to 272), so record-only commits after it do not change the join. The identity is measured again on X2-1 after the move (move_co_rev33.sh)"
+      },
+      "spec": {
+        "path": "v3/runs/a10_stage2/sigma_squared_x0.1/runs_plan.json",
+        "file_sha256": "543d211f0b217e15e73d7c53154b3af833e7d32848654bf3cbeab22996db020e",
+        "payload_sha256": "62de17d01d3cd652a37c0b944b928f55c00a7de666b657503323c93fa1b6825b",
+        "bytes": 645639,
+        "schema": "v3-registered-1",
+        "jobs": 500,
+        "kind": "rerun",
+        "phase": "a6_sigma_squared_x0.1",
+        "steps": 500,
+        "cells": 5,
+        "jobs_in_every_cell": 100,
+        "cells_note": "the five cells are the builder's cells, each holding indices 0 to 99, with one alpha and one first-successor value across them (RUN_SPEC_INVENTORY.json). The cells' values stay in the frozen spec on X2-1 under round X01R's rule; revision 27 listed the sigma0^2 x10 cells' values",
+        "kernel": {
+          "crowding": "total",
+          "kappa": 8.0,
+          "theta": 0.5
+        },
+        "wall_seconds": 7200,
+        "x2_equivalent_hours": 2,
+        "configuration_seconds": 900,
+        "cleanup_reserve_seconds": 300,
+        "instrument": {
+          "g": "linear",
+          "k_star": 1.8,
+          "mapping": "A10"
+        },
+        "a10_family": "sigma_squared_x0.1",
+        "a10_stage": 2,
+        "a10_labels_policy": "no_a5_labels_a16",
+        "registration_pin": {
+          "commit": "3b8d8261c47b436a95fe831bd7192ede08460d1e",
+          "note_sha256": "a99f228c770f01092e6c84978a4f6a73397a746c83df36b3c13de756f2500554"
+        },
+        "seed_registry_sha256": "4ca71f1dbffddd5b47551143d8d66f989b7665bf436dc3be3a3b759606fc82d8",
+        "jobs_digest": "bddae3baa261d109d2e76430ca7f1689e9d455b33fbe38fca730e22c7318992d",
+        "configuration_profile": {
+          "kind": "rerun",
+          "candidates_x2": [
+            8,
+            12,
+            16,
+            24,
+            32
+          ],
+          "rounds": 2,
+          "jobs_per_worker": 2,
+          "steps": 5,
+          "threads": [
+            1
+          ],
+          "note": "the profile's cell is the first builder cell; the candidates are sealed in the spec, and the host's 31-worker cap runs the last of them at 31"
+        },
+        "builder_spec": {
+          "path": "v3/runs/a10_stage2/run_specs/sigma_squared_x0.1.json",
+          "file_sha256": "aefda89c57d9f15eea2cd085d6672a5e7c29cef05bc52a33bc6f161a2017e781",
+          "payload_sha256": "781a626a2dc3bf5192cebad9ae949c7fae45c4b2a4c82991d121cbad52472ec0",
+          "relation": "built and sealed with the four stage 2 run manifests on 2026-11-13 (DECISIONS_2026-11-13 section 3); runs_plan.json began as its byte copy; the frozen spec minus pull_dispatch equals it (asserted); the builder file is unchanged. Its jobs equal correct_runs(build_sigma_jobs(...)) job for job and in the same order"
+        },
+        "pull_dispatch": {
+          "frozen_class_count": 1,
+          "frozen_class_jobs": 500,
+          "frozen_class_memory_gb": 2.0,
+          "memory_basis": "registered-stratum",
+          "code_commit": "33816e9ea16f17e69747319b540743dd9ab65876",
+          "lease_seconds": 120,
+          "extra_inputs": [],
+          "historical_roots": null,
+          "projection_sha256": "5ca5225967cf08ad5636f98f12d57fa6ccd753a7ae126bff0edcc09f0af3d8a3",
+          "cost_document_sha256": "78a1d3ac253048c7e077b0e4eb12dd3150fa178cf3e63a24c6f0d87f02a8ad8d",
+          "schema": "v3-A11-pull-1",
+          "note": "the frozen class is a P2 ordering class and memory estimate, not a timing. freeze() reads no calibration; the variant alias enters at validate_spec and passed there. The class's worker time and its cost-key string stay in the frozen spec on X2-1, unwritten under round X01R's rule; round X01R asserted on X2-1 that the key is the one cost_keys builds for this phase at linear 1.8, where revision 27 wrote sigma0^2 x10's"
+        },
+        "family": {
+          "path": "v3/runs/a10_stage2/sigma_squared_x0.1/v3_rerun_tables_A10.json",
+          "file_sha256": "36aa4683f27c3b7ff6ea762040ec67795fa49cba6ef076330ab1ddcadd82ca6b",
+          "table_seal_sha256": "ea0adb67be1b11268abea1ad680cb7370ba8f5753fc1f2e138dcb06cd0267981",
+          "a10_receipt": {
+            "path": "v3/runs/a10_stage2/sigma_squared_x0.1/v3_rerun_tables_A10.a10_receipt.json",
+            "file_sha256": "8c083649119aa4a04d8854c49a5fe1321643c47154a091df1833f8e615ba6931",
+            "seal": "1d246749cb60a5a343c88bf9eed7f7515def89d4b475eea593a74a60f867137c",
+            "kind": "the authenticated no-label receipt (A16, labels policy no_a5_labels_a16), written 2026-12-02 UTC (DECISIONS_2026-12-02 section 4)"
+          },
+          "compatibility": {
+            "path": "v3/runs/a10_stage2/sigma_squared_x0.1/v3_rerun_tables_A10.compatibility.json",
+            "file_sha256": "c57eaa75b271fc0d793b466f03ac2a157b6d92ab4816229eb213aef678f78ba2"
+          },
+          "cell_results": {
+            "path": "v3/runs/a10_stage2/sigma_squared_x0.1/v3_rerun_tables_A10.cell_results.json",
+            "file_sha256": "4165dc072d55b234c12a1796f148870eccf6d244a9e0a38ddd0cef6c8d7375e7"
+          },
+          "identity_record": {
+            "path": "simulation/v3/runs/a10_stage2/sigma_squared_x0.1/family_identity.json",
+            "file_sha256": "872e58ab327acf5ae038c617c3caed2b3ecd62c909559f8324d3ef7c5fcfe772",
+            "commit": "33816e9e",
+            "note": "listed here as A11 asks (\"the execution record lists it\"): committed record-only under A16 family-path clause item 5 (DECISIONS_2026-12-02 section 5). It binds the table, its seal, the compatibility file and the cell results by hash, with producing commit de1aa3e4. It is not a job input: it is outside the launch's six-file input closure, and a worker's input view refuses it (ROOT_PLACEMENT.json)"
+          },
+          "labels": null,
+          "calibration": {
+            "path": "v3/runs/a10_stage2/sigma_squared_x0.1/v3_rerun_calibration.json",
+            "file_sha256": "93c35a47e9aed3bd904fdc79ae24feb4015b75eb33bd42aa3a5220ae2ce88394",
+            "payload_sha256": "d9cde18fd08d6eabe171115a3b9cbc1807e14380286e185290916a07f81e2aa4",
+            "parent": {
+              "path": "v3/runs/registered/v3_rerun_calibration.json",
+              "file_sha256": "fd86358a39e3b643fb9adc4e81a2372915ca50a1866e9b0e330a874b41746e01"
+            },
+            "note": "the family's own pinned variant alias, which every job's calibration_path names; the table loads at the alias seal (round X01R Part A: load_calibration took the pinned-variant branch at seal d9cde18f and require_a10 passed). The validator reads the frozen parent from its fixed path, so the snapshot ships both. The alias is untracked on X2-1 by design; the parent is tracked"
+          }
+        }
+      },
+      "launch_root": "v3/runs/a10_stage2/runs/sigma_squared_x0.1",
+      "root_identity": {
+        "spec_hash": "62de17d01d3cd652a37c0b944b928f55c00a7de666b657503323c93fa1b6825b",
+        "code_hash": "93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da",
+        "prepared_utc": "2026-12-03T01:21:59Z",
+        "identity_file_sha256": "716f4e534ca85a8131a4fd88305c7da8e9b04d9e5631c519c98d679fc719f7fc",
+        "entries_sha256": {
+          "context_preflight.json": "21d54b7d89c87a8e006516c3e564d2c9e95e207fe1b55e619f5c1f57a57ae889",
+          "identity.json": "716f4e534ca85a8131a4fd88305c7da8e9b04d9e5631c519c98d679fc719f7fc",
+          "manifest.json": "543d211f0b217e15e73d7c53154b3af833e7d32848654bf3cbeab22996db020e",
+          "pull_state.json": "7a76ec78b6f3849fc9a1a9d28d3db18181937c541b645c9677274ec7b943a57f",
+          "runner.lock": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "contents": "five entries and nothing else: identity (716f4e53), manifest (bytes equal to the frozen spec, 543d211f), context_preflight (5 contexts checked, 0 failed; 21d54b7d), pull_state (7a76ec78, the prepared and not started state, which changes at the launch) and an empty runner.lock; no outputs, no records, no machine register entry, no launch record, no phase folder. Unchanged after Parts B and C (the round's before and after hash lists) and at the interpreter's reads of 2026-12-03T01:48Z and 01:51Z",
+        "placement": "outside every folder the launch's input snapshot protects: derived with snapshot_a11.dependencies and the parent rule before the root existed. The protected folders are v3/runs/a10_stage2/sigma_squared_x0.1 and v3/runs/registered, from six input files (the variant alias, the table and its three siblings, and the frozen parent calibration); the root and the 15 other paths the coordinator and host write under it (16 entries in all) lie under neither, by Path.is_relative_to and by the real artifacts.input_path under a view carrying the derived list. Control roots inside the family folder, and in the failed sqrt form sigma_squared_x0.1/runs_run, are refused by the same test. The relative paths from the root to the table, the calibration and the spec equal the sigma0^2 x10 runs' form. The spec's own folder is the protected family folder, as it was for the crowding and sigma0^2 x10 runs; protection acts through input_path in workers only, and the coordinator reads the spec with no view. The registered load (the alias through the variant validator, the table with its receipt, require_a10) passed inside a view carrying the derived list. Round X01R's toy root, laid out like this one, joined, and its host's protected list equalled the prediction and mirrored the registered derivation (ROOT_PLACEMENT.json, sha256 c3c7c4dea2404c0a9bd215543812136540c3e661bbee3c3e3b47e1eb09670b7b)"
+      },
+      "seed_check": "all 500 seeds in the committed registry's runs sigma_squared_x0.1 entry (500; faa4273a) and set-equal to it, pairwise distinct; none in the 75 other record groups (776,329 seeds on record across all 76): the 12 other registry groups, the seed history (ec40a9ec), addenda 1 to 12, the A13 and A14 global inventories and plan forbidden sets; none in a reserved range (A13, A14, A16, A5, the registry's three) (stage2_prep/x01_r/SEED_CHECK.json, sha256 db1f295f85b0f861341c64a85cda116496e5f2e60206e5d31a7a84cf92654a1c)",
+      "before_gates": {
+        "instrument": {
+          "g": "linear",
+          "k_star": 1.8,
+          "mapping": "A10"
+        },
+        "outcome": "passed: G1.1 to G1.5 and G3.1.scenarios; 7 after gates not_run, 5 not_applicable; no --fixtures or --validation",
+        "calibration": "run with the family alias and its file hash (93c35a47); gates.py verifies the calibration by file hash and did not ask for the parent",
+        "summary_sha256": "7291fadfb023bb4099c7e747f1c2882a6548c8bd0d82490f6f5ddd3327e1ff75",
+        "report_sha256": "95fcdf82d5854b7c605e8a37e01776ecace7d2309b66bda42c716252b94fcedb",
+        "report_md_sha256": "31e7d1fe241a8a4f1716d2f18b1c05611805ee5dadff202b004d0a3665c467ce",
+        "output_dir": "v3/runs/a10_stage2/checks/before_sigma_squared_x0.1_runs"
+      },
+      "machine_register_approval": {
+        "evidence": "95b58e73dd8f367efdc2a20cac0a8f812d30be9daffdbfebb48e46a3bc28c03d",
+        "evidence_seal": "64a7fceadc39e50fa62fe49ee847bf5db772c1f2f244395344e422038f4b79cc",
+        "path": "v3/_stage2_prep/qual_rerun_x01/x2_evidence.json",
+        "candidate_memory_gb": 119.376551936,
+        "expected_entry": {
+          "qualification_sha256": "64a7fceadc39e50fa62fe49ee847bf5db772c1f2f244395344e422038f4b79cc",
+          "kinds": [
+            "rerun"
+          ],
+          "memory_gb": 119.376551936,
+          "note": "approve_host writes the evidence document's seal, not its file hash, as qualification_sha256, and refuses an evidence whose kinds are not within the spec's (multihost_a11.py lines 192 and 196 to 198)",
+          "memory_gb_derivation": "the evidence's candidate memory_gb, the MemAvailable the candidate run met, as revisions 21 and 27 took the crowding and sigma0^2 x10 evidences' (121.996582912 and 120.44244992 GB). Read here from QUAL_RERUN_X01_RESULT.json's evidence_memory_gb, which round X01R's Part B script copies from the evidence's candidate.memory_gb (x01r_partB.sh line 228; asserted by the builder). The evidence file itself stays on X2-1 and was not opened for revision 33"
+        },
+        "reason": "the sigma0^2 x0.1 rerun supplement is the qualification of the kind, kernel and calibration this launch runs, as the sigma0^2 x10 runs' root was approved from that family's rerun supplement (revision 27). Memory does not bind: at 119.377 GB the 0.8 budget is 95.5 GB against 62 GB at 31 workers",
+        "fingerprint": "the coordinator refuses a join whose fingerprint, code hash or code commit differs from the approved entry's and the spec's (multihost_a11.py line 612)",
+        "command": "python3.13 -B -m v3.multihost_a11 approve v3/runs/a10_stage2/runs/sigma_squared_x0.1 v3/_stage2_prep/qual_rerun_x01/x2_evidence.json --operator 'Matt Yotko' --when <the go's UTC time>",
+        "command_note": "the registered root has no machine register entry yet; if approve refuses 95b58e73 the launch stops, with no fallback to another evidence"
+      },
+      "all_four_records_condition": "A17 section 2: bind (a) post-update fixed-code requalification, (b) bit identity at the launch identity for every kind the host will run, (c) join-time configuration and rates, (d) its own load sheet",
+      "records": {
+        "a_post_update_fixed_code": "accepted and operator-approved 2026-10-31 (qualification_records.post_update_fixed_code)",
+        "b_launch_identity_qualification": "kind rerun bound and approved in revision 14 (evidence 8d919541); its total crowding mode and variant calibration path for sigma0^2 x0.1 qualified by qualification_records.launch_identity_rerun_kind_sigma_squared_x0.1_supplement (evidence 95b58e73); approved by the operator with revision 33",
+        "c_join_time_configuration_and_rates": "at join: the launch records the phase's configuration test and its rate segment at the host's join (A17 section 2(c)); rate 1.0 against the X2-1 reference by same-host identity. Under round X01R's telemetry rule the segment carries the configuration choice and whole-run figures and binds the trial records by hash, as revision 32 did for the sigma0^2 x0.1 validation",
+        "d_load_sheet": "version 13 bound as the approved load sheet (sha256 33f598310a707f5265b46ea20cfe0bd6e55ca149218abfedb1601aa9cba30d00); approved by the operator with revision 33"
+      },
+      "dress_rehearsal": {
+        "passed": true,
+        "record": "v3/runs/a10_stage2/checks/A11_rehearsal_approved_runs.json, the run pull-route rehearsal at 93a453b2 (six toy sqrt rerun jobs, configuration test, recheck, completion check), signed in the operator's name at the sqrt runs go of 2026-11-13",
+        "record_sha256": "adeabeac77a0d0e6cd659821e90d12bc65264d453fefce88188eae8a1b1f09be",
+        "crowding_supplement": {
+          "record": "stage2_prep/crowding_r/REHEARSAL_CR_CHECK.json (round CR, non-registered)",
+          "sha256": "36ed46751833af5c55d899417fb23ecdc80b237a1faf1d845d375971213d332c",
+          "criteria_passed": "32 of 32",
+          "bound_in": "revision 21, for the crowding runs; carried here as the first supplement"
+        },
+        "x10_supplement": {
+          "record": "stage2_x10_runs_2026-11-26/REHEARSAL_X10R_CHECK.json (round X10R Part C, non-registered; on X2-1 stage2_prep/x10_r/REHEARSAL_X10R_CHECK.json)",
+          "sha256": "e7bdc7c71e70eaf50ffeef11c354451b4a8c5d6d0e822fefb42b3dbf8ac25ec7",
+          "criteria_passed": "35 of 35",
+          "bound_in": "revision 27, for the sigma0^2 x10 runs; carried here as the second supplement"
+        },
+        "x01_supplement": {
+          "record": "stage2_x01_runs_2026-12-02/x2_x01_r/stage2_prep/x01_r/REHEARSAL_X01R_CHECK.json (round X01R Part C, non-registered; on X2-1 stage2_prep/x01_r/REHEARSAL_X01R_CHECK.json)",
+          "sha256": "74077cb546a30cb2f0dbe544583d26e2332fcc7fca1227df9e7c00f65eaf2e06",
+          "criteria_passed": "36 of 36",
+          "note": "six 20-step toy rerun jobs in phase a6_sigma_squared_x0.1 with crowding total at 64 agents, on a byte copy of round X01V's toy sigma0^2 x0.1 table (2bd9dd61) and a byte copy of the pinned variant alias (93c35a47) under the real calibration file name, through the coordinator and host_a11 --local --model-service none, with the configuration test (10 valid trials at 8, 12, 16, 24 and 31 workers, 24 chosen, a toy choice; 27.5 s), the recheck (matched) and check_done_runs_x01.py (passed; the unchanged check_done_runs_x10.py refused the root, as designed), in 34.4 s of wall, on a toy layout mirroring this launch (the toy table and the alias copy in a toy family folder on the real dotted name, the toy root at runs/sigma_squared_x0.1 beside it, all three relative paths equal to the real ones); the host's protected list equalled the prediction. The toy loaded the alias through the variant path: every record and trial names the toy copy, the host's snapshot maps the copy and the frozen parent at their pinned hashes, and the toy table binds the variant seal. The drains were not repeated: the drain functions of multihost_a11 name neither the crowding flag nor the calibration",
+          "register_entry_made_by_the_executor": "the toy root's one machine register entry (25179340) was made by the executor with approve, from the Part B evidence, under the operator string \"round X01R executor (toy rehearsal root entry, not an operator approval)\". The operator string names the executor: it is a toy-root entry and not an operator approval. It is the only approve round X01R made, it is confined to v3/_stage2_prep/rehearsal_x01r, and the registered root has no machine register",
+          "limitation": "both rows of the toy table are not_estimable (measured, from the row status counts), so the toy exercised dispatch, snapshot, layout, the variant calibration load and completion, but only the not-estimable lookup. The estimated-row lookup under this kernel and calibration is covered by Part B's 40 full-length executions on the registered family (inferred: lookups are not recorded per job), as for the crowding and sigma0^2 x10 runs",
+          "snapshot_difference": "the toy snapshot shipped 3 files (the toy table, the alias copy and the frozen parent) where the registered one ships 6: the toy family folder has no receipt, compatibility or cell-results sibling, because a non-registered rerun job needs none. So the three siblings' place in a received snapshot is not rehearsed by the toy; the six-file closure was derived and loaded under a view in Part A",
+          "seed_records": "the toy's job seeds and configuration trial seeds stay on X2-1 (TOY_SEEDS.json da164042, CONFIGURATION_TRIAL_SEEDS.json 17052bac), bound by hash; the seeds themselves are in seed history addendum 13"
+        },
+        "registered_path_cover": "no registered sigma0^2 x0.1 rerun job has run. The qualification and the toy both ran non-registered; the registered load with the receipt and require_a10 was measured in Part A, not in a worker. The registered launch's configuration trials at the join are the first run of the full registered worker path under a received snapshot (qualification_records.launch_identity_rerun_kind_sigma_squared_x0.1_supplement.not_covered)",
+        "precedent": "the crowding estimation (revision 17), validation (revision 19) and runs (revision 21), the sigma0^2 x10 estimation (revision 23), validation (revision 25) and runs (revision 27), and the sigma0^2 x0.1 estimation (revision 29) and validation (revision 31) each reused their route's signed rehearsal record with a supplement; this is the ninth such reuse and the third for the run route",
+        "basis": "the operator approved with revision 33 the existing signed record plus the three supplements in place of a new signed record",
+        "completion_check": {
+          "script": "stage2_prep/scripts/check_done_runs_x01.py",
+          "sha256": "c84741bce5c44c63d9b7499cce0f8c4b8c090bfd6ed09bc50682763e3fbc1199",
+          "diff_sha256": "00174b982178013e33e020f286fa19e7b93cc3cc6bcc2dedb68f0b10437d038d",
+          "usage": "check_done_runs_x01.py SPEC ROOT --expected-jobs 500",
+          "second_check": "the interpreter's second check (stage2_x01_runs_2026-12-02/INTERPRETER_VERIFICATION.md, sha256 0ef9624449193810c176f961490169b5d5955cb2994353d43a9c8cb1b51f27cc): passed, before any registered use",
+          "note": "a copy of check_done_runs_x10.py (8d2332b8, revision 27) with seven edits: the phase constant set to a6_sigma_squared_x0.1, its one phase-naming refusal message, the docstring's title, usage line, example command and provenance sentence, and the printed recheck entry (matched and a boolean in place of the rechecked job's id). It reads no calibration and no family name. The package's diff (9c666bc8) differs from this fetched one only in its two header lines"
+        }
+      },
+      "satisfied_at_go": [
+        "operator approval of the sigma0^2 x0.1 rerun qualification supplement, load sheet version 13 and the rehearsal basis (revision 33)",
+        "the A15 ledger reservation: 2 h of the sigma0^2 x0.1 runs allowance",
+        "seed history addendum 13 for the round X01R qualification, rehearsal and configuration seeds, committed record-only with revision 33",
+        "the X2-1 checkout move to the revision 33 commit, across A20's record-only commit f69e02ca, the root's machine-register approval from evidence 95b58e73 and the launch go"
+      ],
+      "remaining_at_join": [
+        "(c) the phase's configuration test and the rate segment, measured at the host's join before any registered job and copied into revision 34"
+      ]
     },
     "prior_dispatch_admissions": [
       {
@@ -9572,10 +10034,10 @@
   "seal": {
     "algorithm": "sha256",
     "serialization": "UTF-8 JSON, sorted keys, separators comma and colon without whitespace, ensure_ascii=true, no NaN, no trailing newline; hash the payload object only",
-    "payload_sha256": "e8cbc77041c6ec45dddd628cf006db1fb1fc8e2aa15afcdff4abfb52d4f051c0"
+    "payload_sha256": "7ea6c2374eed6c54acc724de987fbda810811e3abbab1619083402137c07f4c3"
   },
   "operator_approval": {
-    "reference": "Lineage v3 records, a19_2026-11-04/DECISIONS_2026-12-01.md section 1: the operator's approval of 2026-12-01 (\"approve c435ecf6, go on the commit\") of this register revision 32 (approved as draft payload c435ecf628a394f00510787e024422b90866998873a3f84007e9e37b28282973), payload digest e8cbc77041c6ec45dddd628cf006db1fb1fc8e2aa15afcdff4abfb52d4f051c0: the sigma0^2 x0.1 validation's join-time configuration and rate segment (A17 section 2(c)), the launch outcome with the FV double-population cap, and the closed admission. Prior approvals in force: revisions 8 to 31 and the 2026-10-31 fixed-code requalification.",
-    "reason": "A record revision: it closes the completed launch's admission and admits nothing; no launch or resource change."
+    "reference": "Lineage v3 records, a19_2026-11-04/DECISIONS_2026-12-03.md section 1: the operator's approval of 2026-12-03 (\"approve 38c40190, go on the commit\") of this register revision 33 (approved as draft payload 38c4019089d32f38d4ab4ecaf3a59b5dd357ac7524efdf47c257a61a0c3b6061), payload digest 7ea6c2374eed6c54acc724de987fbda810811e3abbab1619083402137c07f4c3: the sigma0^2 x0.1 rerun qualification supplement (evidence 95b58e73dd8f367efdc2a20cac0a8f812d30be9daffdbfebb48e46a3bc28c03d), load sheet version 13 (33f598310a707f5265b46ea20cfe0bd6e55ca149218abfedb1601aa9cba30d00), the rehearsal basis and dispatch admission for the bound sigma0^2 x0.1 runs launch. Prior approvals in force: revisions 8 to 32 and the 2026-10-31 fixed-code requalification.",
+    "reason": "Register approval, the ledger reservation, the checkout move, the launch go and the root's machine-register approval remain distinct records."
   }
 }
