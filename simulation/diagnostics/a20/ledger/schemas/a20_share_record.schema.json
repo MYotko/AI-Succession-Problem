@@ -1,0 +1,331 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a20-ledger:a20-share-record:1",
+  "title": "A20 item 4 descriptive route-share record",
+  "description": "The family primary-source FV share and the configured-row FV share, per side, never pooled (A20 lines 68 to 76). Descriptive provenance metadata; no verdict, no error bound. Computed only at or after the go that opens the stage 2 reading.",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "a20-share-record-1"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "record_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_version"
+        },
+        "previous_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "created_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "schema_binding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/schema_binding"
+        },
+        "a20": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_binding"
+        },
+        "a20_1": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_1_binding"
+        },
+        "external_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+          },
+          "minItems": 1
+        },
+        "opening_go_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "computed_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "definitions": {
+          "const": {
+            "family_primary_source_fv_share": "A20 line 70",
+            "configured_row_fv_share": "A20 line 72"
+          }
+        },
+        "procedure": {
+          "type": "object",
+          "properties": {
+            "code": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/evidence_binding"
+            },
+            "changes_no_frozen_file": {
+              "const": true
+            },
+            "uses_only": {
+              "const": "immutable run configurations and final published tables' metadata"
+            }
+          },
+          "required": [
+            "code",
+            "changes_no_frozen_file",
+            "uses_only"
+          ],
+          "additionalProperties": false
+        },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/evidence_binding"
+          },
+          "minItems": 1
+        },
+        "family_shares": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "family": {
+                "enum": [
+                  "crowding",
+                  "sigma_squared_x10",
+                  "sigma_squared_x0.1",
+                  "nominal"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "available",
+                  "unavailable",
+                  "not applicable"
+                ]
+              },
+              "numerator": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              },
+              "denominator": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "reason": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                  }
+                ]
+              },
+              "primary_source_jobs_sha256": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                  }
+                ]
+              },
+              "sensitivity_jobs_excluded": {
+                "const": true
+              }
+            },
+            "required": [
+              "family",
+              "state",
+              "numerator",
+              "denominator",
+              "value",
+              "reason",
+              "primary_source_jobs_sha256",
+              "sensitivity_jobs_excluded"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "row_shares": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quantity": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "side": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/side"
+              },
+              "family": {
+                "enum": [
+                  "crowding",
+                  "sigma_squared_x10",
+                  "sigma_squared_x0.1",
+                  "nominal"
+                ]
+              },
+              "state": {
+                "enum": [
+                  "available",
+                  "unavailable",
+                  "not applicable"
+                ]
+              },
+              "numerator": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              },
+              "denominator": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              },
+              "unavailable_configured_rows": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "integer",
+                    "minimum": 0
+                  }
+                ]
+              },
+              "value": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                ]
+              },
+              "reason": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                  }
+                ]
+              },
+              "lookup_set_id": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                  }
+                ]
+              },
+              "configured_row_keys_sha256": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "quantity",
+              "side",
+              "family",
+              "state",
+              "numerator",
+              "denominator",
+              "unavailable_configured_rows",
+              "value",
+              "reason",
+              "lookup_set_id",
+              "configured_row_keys_sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema",
+        "fixture",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "created_by",
+        "schema_binding",
+        "a20",
+        "a20_1",
+        "external_records",
+        "opening_go_utc",
+        "computed_utc",
+        "definitions",
+        "procedure",
+        "inputs",
+        "family_shares",
+        "row_shares"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

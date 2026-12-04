@@ -1,0 +1,671 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a20-ledger:class-claims-ledger:1",
+  "title": "Comparison-class claims ledger (coherence decision F-11)",
+  "description": "Versioned, sealed ledger of comparison-class claims (A20 line 123 as ruled in Q0), each mapped to its class and governing rules by the committed mapping procedure, with F-13 limitations and A20.1 placements.",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "a20-class-claims-ledger-1"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "record_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_version"
+        },
+        "previous_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "created_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "schema_binding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/schema_binding"
+        },
+        "a20": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_binding"
+        },
+        "a20_1": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_1_binding"
+        },
+        "external_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+          },
+          "minItems": 1
+        },
+        "bindings": {
+          "type": "object",
+          "properties": {
+            "class_side_status_record": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_ref"
+                }
+              ]
+            },
+            "field_verification_record": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_ref"
+                }
+              ]
+            },
+            "register_versions": {
+              "type": "array",
+              "items": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/register_version"
+              }
+            },
+            "coherence_decisions": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+            },
+            "treatment_rules": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/repo_binding"
+            },
+            "mapping_procedure": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/repo_binding"
+            }
+          },
+          "required": [
+            "class_side_status_record",
+            "field_verification_record",
+            "register_versions",
+            "coherence_decisions",
+            "treatment_rules",
+            "mapping_procedure"
+          ],
+          "additionalProperties": false
+        },
+        "chronology": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/chronology"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "result_id": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "class": {
+                "enum": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4a",
+                  "C4b",
+                  "C4c",
+                  "C5",
+                  "C6a",
+                  "C6b",
+                  "C7a",
+                  "C7b",
+                  "EXP-A10"
+                ]
+              },
+              "reported": {
+                "type": "boolean"
+              },
+              "per_side_entry_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^CS-[0-9]{4,}$"
+                },
+                "uniqueItems": true
+              },
+              "required_statements": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/required_statement"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/limitation"
+                }
+              },
+              "plain_words": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/plain_words"
+                  }
+                ]
+              },
+              "placements": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/placement"
+                }
+              }
+            },
+            "required": [
+              "result_id",
+              "class",
+              "reported",
+              "per_side_entry_ids",
+              "required_statements",
+              "limitations",
+              "plain_words",
+              "placements"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "claims": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^LC-[0-9]{4,}$"
+              },
+              "class": {
+                "enum": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4a",
+                  "C4b",
+                  "C4c",
+                  "C5",
+                  "C6a",
+                  "C6b",
+                  "C7a",
+                  "C7b",
+                  "EXP-A10"
+                ]
+              },
+              "rests_on": {
+                "type": "object",
+                "properties": {
+                  "results": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "result_id": {
+                          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                        },
+                        "source": {
+                          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                        }
+                      },
+                      "required": [
+                        "result_id",
+                        "source"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "uniqueItems": true
+                  },
+                  "claims": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^LC-[0-9]{4,}$"
+                    },
+                    "uniqueItems": true
+                  },
+                  "via": {
+                    "type": "array",
+                    "items": {
+                      "enum": [
+                        "evidence",
+                        "scope",
+                        "robustness qualification"
+                      ]
+                    },
+                    "minItems": 1,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "results",
+                  "claims",
+                  "via"
+                ],
+                "additionalProperties": false
+              },
+              "mapping": {
+                "type": "object",
+                "properties": {
+                  "procedure_sha256": {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                  },
+                  "answers": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "step": {
+                          "type": "string",
+                          "pattern": "^M[0-9]+$"
+                        },
+                        "answer": {
+                          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                        },
+                        "reason": {
+                          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                        }
+                      },
+                      "required": [
+                        "step",
+                        "answer",
+                        "reason"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "minItems": 1
+                  },
+                  "mapped_by": {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+                  },
+                  "mapped_utc": {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+                  },
+                  "verified_by": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+                      }
+                    ]
+                  },
+                  "verified_utc": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "procedure_sha256",
+                  "answers",
+                  "mapped_by",
+                  "mapped_utc",
+                  "verified_by",
+                  "verified_utc"
+                ],
+                "additionalProperties": false
+              },
+              "governing_rules": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "rule": {
+                      "enum": [
+                        "Q0",
+                        "F-01",
+                        "F-02",
+                        "F-03",
+                        "F-04",
+                        "F-05",
+                        "F-06",
+                        "F-07",
+                        "F-08",
+                        "F-09",
+                        "F-10",
+                        "F-11",
+                        "F-12",
+                        "F-13",
+                        "F-14",
+                        "A20-L52",
+                        "Q1",
+                        "Q2",
+                        "Q3",
+                        "Q4",
+                        "A20.1"
+                      ]
+                    },
+                    "applies": {
+                      "type": "boolean"
+                    },
+                    "inapplicable_reason": {
+                      "oneOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "rule",
+                    "applies",
+                    "inapplicable_reason"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "existing_register_status": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/register_status"
+                  }
+                ]
+              },
+              "interim_flag": {
+                "type": "boolean"
+              },
+              "f03_conditions": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "c1_register_prerequisites": {
+                        "type": "boolean"
+                      },
+                      "c1_not_design_requirement": {
+                        "type": "boolean"
+                      },
+                      "c2_truth_independent_of_outputs": {
+                        "type": "boolean"
+                      },
+                      "c3_text_states_only_proved_proposition": {
+                        "type": "boolean"
+                      },
+                      "c4_unproved_premises_written_or_carried": {
+                        "type": "boolean"
+                      },
+                      "c4_carried_as_conditions": {
+                        "type": "integer",
+                        "minimum": 0
+                      },
+                      "c5_independent_verification": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "verifier_session": {
+                                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                              },
+                              "verifier_model_family": {
+                                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                              },
+                              "drafter_model_family": {
+                                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                              },
+                              "blind_to_all_results": {
+                                "type": "boolean"
+                              },
+                              "verified_utc": {
+                                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+                              },
+                              "report_sha256": {
+                                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                              }
+                            },
+                            "required": [
+                              "verifier_session",
+                              "verifier_model_family",
+                              "drafter_model_family",
+                              "blind_to_all_results",
+                              "verified_utc",
+                              "report_sha256"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      },
+                      "c6_operator_approval": {
+                        "oneOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "approval_list_sha256": {
+                                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                              },
+                              "utc": {
+                                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+                              }
+                            },
+                            "required": [
+                              "approval_list_sha256",
+                              "utc"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "c1_register_prerequisites",
+                      "c1_not_design_requirement",
+                      "c2_truth_independent_of_outputs",
+                      "c3_text_states_only_proved_proposition",
+                      "c4_unproved_premises_written_or_carried",
+                      "c4_carried_as_conditions",
+                      "c5_independent_verification",
+                      "c6_operator_approval"
+                    ],
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "per_side_entry_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^CS-[0-9]{4,}$"
+                },
+                "uniqueItems": true
+              },
+              "register_id": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^C-[0-9]{4,}$"
+                  }
+                ]
+              },
+              "recorded_utc": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+              },
+              "text": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "scope": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "kind": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/register_kind"
+              },
+              "evidence_types": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/evidence_type"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "evidence": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/evidence_binding"
+                }
+              },
+              "proposed_status": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/register_status"
+                  }
+                ]
+              },
+              "status_proposal": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/status_proposal"
+                  }
+                ]
+              },
+              "certification_support": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/certification_support"
+                  }
+                ]
+              },
+              "conditions": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/condition"
+                }
+              },
+              "limitations": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/limitation"
+                }
+              },
+              "required_statements": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/required_statement"
+                }
+              },
+              "plain_words": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/plain_words"
+              },
+              "placements": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/placement"
+                }
+              },
+              "frozen_field_uses": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/frozen_field_use"
+                }
+              },
+              "exploratory": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/exploratory"
+              }
+            },
+            "required": [
+              "claim_id",
+              "class",
+              "rests_on",
+              "mapping",
+              "governing_rules",
+              "existing_register_status",
+              "interim_flag",
+              "f03_conditions",
+              "per_side_entry_ids",
+              "register_id",
+              "recorded_utc",
+              "text",
+              "scope",
+              "kind",
+              "evidence_types",
+              "evidence",
+              "proposed_status",
+              "status_proposal",
+              "certification_support",
+              "conditions",
+              "limitations",
+              "required_statements",
+              "plain_words",
+              "placements",
+              "frozen_field_uses",
+              "exploratory"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "checks_log": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/check_log_item"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "fixture",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "created_by",
+        "schema_binding",
+        "a20",
+        "a20_1",
+        "external_records",
+        "bindings",
+        "chronology",
+        "results",
+        "claims",
+        "checks_log"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

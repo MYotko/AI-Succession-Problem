@@ -1,0 +1,150 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a20-ledger:class-side-status-record:1",
+  "title": "Comparison-class per-side status record (coherence decision F-05)",
+  "description": "Per-side availability and assessment status for cited comparison-class results in C1, C2, C3, C4a, C4b, C7a and C7b, keyed to accepted A5 records through a shared family record and an exact quantity-to-lookup-set map (F-05; F-04 for C7a).",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "a20-class-side-status-record-1"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "record_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_version"
+        },
+        "previous_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "created_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "schema_binding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/schema_binding"
+        },
+        "a20": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_binding"
+        },
+        "a20_1": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_1_binding"
+        },
+        "external_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+          },
+          "minItems": 1
+        },
+        "regime": {
+          "const": "comparison_class"
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "result_id": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "class": {
+                "enum": [
+                  "C1",
+                  "C2",
+                  "C3",
+                  "C4a",
+                  "C4b",
+                  "C4c",
+                  "C5",
+                  "C6a",
+                  "C6b",
+                  "C7a",
+                  "C7b",
+                  "EXP-A10"
+                ]
+              },
+              "two_sided": {
+                "type": "boolean"
+              },
+              "source": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              }
+            },
+            "required": [
+              "result_id",
+              "class",
+              "two_sided",
+              "source"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/family_record"
+          },
+          "minItems": 1
+        },
+        "lookup_sets": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/lookup_set"
+          }
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/side_assessment"
+          },
+          "minItems": 1
+        },
+        "comparisons": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/comparison_headline"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "fixture",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "created_by",
+        "schema_binding",
+        "a20",
+        "a20_1",
+        "external_records",
+        "regime",
+        "results",
+        "families",
+        "lookup_sets",
+        "entries",
+        "comparisons"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

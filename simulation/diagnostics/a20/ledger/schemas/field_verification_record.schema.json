@@ -1,0 +1,248 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a20-ledger:field-verification-record:1",
+  "title": "Frozen reader field verification record (coherence decision F-12)",
+  "description": "One entry per frozen reader field verified before it is used: its schema, scope and lookup joins, verified independently from frozen source and specifications. Unverified fields are not used.",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "a20-field-verification-record-1"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "record_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_version"
+        },
+        "previous_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "created_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "schema_binding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/schema_binding"
+        },
+        "a20": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_binding"
+        },
+        "a20_1": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_1_binding"
+        },
+        "external_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+          },
+          "minItems": 1
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "verification_id": {
+                "type": "string",
+                "pattern": "^FV-[0-9]{4,}$"
+              },
+              "reader": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                  },
+                  "package_path": {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/repo_path"
+                  },
+                  "identity_sha256": {
+                    "oneOf": [
+                      {
+                        "type": "null"
+                      },
+                      {
+                        "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                      }
+                    ]
+                  },
+                  "source_commit": {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+                  }
+                },
+                "required": [
+                  "name",
+                  "package_path",
+                  "identity_sha256",
+                  "source_commit"
+                ],
+                "additionalProperties": false
+              },
+              "field_pattern": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "quantities": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "sides": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "arm",
+                    "nominal",
+                    "both",
+                    "none"
+                  ]
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              },
+              "semantics": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "sources": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "path": {
+                      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/repo_path"
+                    },
+                    "commit": {
+                      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+                    },
+                    "sha256": {
+                      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                    },
+                    "lines": {
+                      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                    }
+                  },
+                  "required": [
+                    "path",
+                    "commit",
+                    "sha256",
+                    "lines"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1
+              },
+              "lookup_joins": {
+                "type": "array",
+                "items": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                }
+              },
+              "method": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "verifier": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+              },
+              "independent_of": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "executor",
+                    "interpreter",
+                    "operator",
+                    "release_reviewer",
+                    "field_verifier",
+                    "correction_reviewer",
+                    "proof_verifier",
+                    "claim_proposer"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "verified_utc": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+              },
+              "result": {
+                "enum": [
+                  "verified",
+                  "not verifiable",
+                  "misreadable"
+                ]
+              },
+              "permitted_uses": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "nominal-side A5 disclosure",
+                    "labelled-side A5 disclosure",
+                    "availability",
+                    "frozen input policy",
+                    "plain-tier error statement",
+                    "A13/A16 availability and admission",
+                    "registered verdict",
+                    "frozen value",
+                    "nominal level",
+                    "comparator provenance label",
+                    "family size"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "verification_id",
+              "reader",
+              "field_pattern",
+              "quantities",
+              "sides",
+              "semantics",
+              "sources",
+              "lookup_joins",
+              "method",
+              "verifier",
+              "independent_of",
+              "verified_utc",
+              "result",
+              "permitted_uses"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "schema",
+        "fixture",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "created_by",
+        "schema_binding",
+        "a20",
+        "a20_1",
+        "external_records",
+        "entries"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

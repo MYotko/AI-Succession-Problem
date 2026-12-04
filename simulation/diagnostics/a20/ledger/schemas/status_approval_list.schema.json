@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a20-ledger:status-approval-list:1",
+  "title": "Hash-bound final status approval list (F-13 and question 4)",
+  "description": "A named, hash-bound list of final register statuses approved by the operator in one recorded act at release sign-off, with entry-specific exceptions and reasons.",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "a20-status-approval-list-1"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "record_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_version"
+        },
+        "previous_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "created_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "schema_binding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/schema_binding"
+        },
+        "a20": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_binding"
+        },
+        "a20_1": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_1_binding"
+        },
+        "external_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+          },
+          "minItems": 1
+        },
+        "name": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "release_id": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "ledgers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "schema": {
+                "enum": [
+                  "a20-claims-ledger-1",
+                  "a20-class-claims-ledger-1"
+                ]
+              },
+              "record_version": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "sha256": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+              }
+            },
+            "required": [
+              "schema",
+              "record_version",
+              "sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^L[VC]-[0-9]{4,}$"
+              },
+              "ledger_sha256": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+              },
+              "register_id": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^C-[0-9]{4,}$"
+                  }
+                ]
+              },
+              "final_status": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/register_status"
+              },
+              "entry_sha256": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+              }
+            },
+            "required": [
+              "claim_id",
+              "ledger_sha256",
+              "register_id",
+              "final_status",
+              "entry_sha256"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "items_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "exceptions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "claim_id": {
+                "type": "string",
+                "pattern": "^L[VC]-[0-9]{4,}$"
+              },
+              "reason": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "disposition": {
+                "enum": [
+                  "excluded from this approval",
+                  "approved with stated difference"
+                ]
+              }
+            },
+            "required": [
+              "claim_id",
+              "reason",
+              "disposition"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "release_check": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            },
+            "passed_utc": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+            }
+          },
+          "required": [
+            "sha256",
+            "passed_utc"
+          ],
+          "additionalProperties": false
+        },
+        "register_validator_guard": {
+          "type": "object",
+          "properties": {
+            "present": {
+              "type": "boolean"
+            },
+            "commit": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+                }
+              ]
+            },
+            "validator_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                }
+              ]
+            }
+          },
+          "required": [
+            "present",
+            "commit",
+            "validator_sha256"
+          ],
+          "additionalProperties": false
+        },
+        "approval_act": {
+          "type": "object",
+          "properties": {
+            "by": {
+              "const": "operator"
+            },
+            "utc": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+            },
+            "words": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            },
+            "knowledge_statement": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          },
+          "required": [
+            "by",
+            "utc",
+            "words",
+            "knowledge_statement"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "fixture",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "created_by",
+        "schema_binding",
+        "a20",
+        "a20_1",
+        "external_records",
+        "name",
+        "release_id",
+        "ledgers",
+        "items",
+        "items_sha256",
+        "exceptions",
+        "release_check",
+        "register_validator_guard",
+        "approval_act"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

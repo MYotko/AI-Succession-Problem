@@ -1,0 +1,1578 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a20-ledger:common:1",
+  "title": "A20 ledger: shared definitions",
+  "description": "Definitions shared by every A20 ledger record. Hashes are SHA-256 in lower-case hex. A record file holds exactly canonical(envelope) + LF, where canonical is v3.artifacts.canonical (sorted keys, separators ',' and ':', ASCII, no NaN), and the envelope's sha256 is the SHA-256 of canonical(payload).",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "git_object": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "utc": {
+      "type": "string",
+      "format": "utc-seconds",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "repo_path": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^(?![/.])(?!.*\\.\\.)(?!.*\\\\)[^:]+$"
+    },
+    "record_version": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "previous_version": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "sha256": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            },
+            "file_sha256": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          },
+          "required": [
+            "record_version",
+            "sha256",
+            "file_sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "record_ref": {
+      "type": "object",
+      "properties": {
+        "record_version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "file_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        }
+      },
+      "required": [
+        "record_version",
+        "sha256",
+        "file_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "actor": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "enum": [
+            "executor",
+            "interpreter",
+            "operator",
+            "release_reviewer",
+            "field_verifier",
+            "correction_reviewer",
+            "proof_verifier",
+            "claim_proposer"
+          ]
+        },
+        "session": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        }
+      },
+      "required": [
+        "role",
+        "session"
+      ],
+      "additionalProperties": false
+    },
+    "repo_binding": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "enum": [
+            "AI-Succession-Problem",
+            "lineage_v3_cert"
+          ]
+        },
+        "commit": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+        },
+        "path": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/repo_path"
+        },
+        "sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        }
+      },
+      "required": [
+        "repository",
+        "commit",
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "schema_binding": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/repo_path"
+        },
+        "commit": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+        },
+        "sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        }
+      },
+      "required": [
+        "path",
+        "commit",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "a20_binding": {
+      "const": {
+        "commit": "f69e02ca040d30634c3a9686ccbc0272b9e463d2",
+        "path": "simulation/diagnostics/a20/A20_READING_AND_CLAIMS.md",
+        "sha256": "c77f509e056fa874d60ad0ee0a1ef9ba64f4006e34255213eb37fcbcd68589f2"
+      }
+    },
+    "a20_1_binding": {
+      "const": {
+        "commit": "161b88c9384930d5880f222b7105a2aaa592868a",
+        "path": "simulation/diagnostics/a20/A20_1_PLACEMENT.md",
+        "sha256": "41c9a654d965279464c3e0a4b29751f3741aca191330f1db87d700ad1746edac"
+      }
+    },
+    "external_record": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "location": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        }
+      },
+      "required": [
+        "label",
+        "location",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "register_status": {
+      "enum": [
+        "proven",
+        "proven_conditional",
+        "argued",
+        "empirical_measured",
+        "empirical_unmeasured",
+        "design_requirement",
+        "conjectured",
+        "withdrawn"
+      ]
+    },
+    "register_kind": {
+      "enum": [
+        "theorem",
+        "calculation",
+        "empirical",
+        "design_requirement",
+        "definition",
+        "conjecture",
+        "framing"
+      ]
+    },
+    "evidence_type": {
+      "enum": [
+        "simulation_run",
+        "registered_reading",
+        "comparison_verdict",
+        "prediction_outcome",
+        "descriptive_controller_diagnostic",
+        "realized_table_validation_count",
+        "exploratory_run_output",
+        "derivation_independent_of_outputs"
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "robust",
+        "moves_materially_lower",
+        "moves_materially_higher",
+        "inconclusive",
+        "undetermined"
+      ]
+    },
+    "side": {
+      "enum": [
+        "arm",
+        "nominal"
+      ]
+    },
+    "assessment_status": {
+      "enum": [
+        "assessed, violation disclosed",
+        "assessed, no violation in looked-up rows",
+        "incomplete or failed",
+        "not assessed"
+      ]
+    },
+    "not_assessed_reason": {
+      "enum": [
+        "exempt under A16",
+        "no assessment commissioned",
+        "commissioned, with preparation not yet begun",
+        "inputs not retained",
+        "kernel certification found that A5 does not carry",
+        "kernel certification could not decide"
+      ]
+    },
+    "phase_state": {
+      "enum": [
+        "preparation halt: seed collision",
+        "preparation halt: hash mismatch",
+        "preparation halt: out-of-range value",
+        "in progress",
+        "awaiting verification",
+        "halt during execution",
+        "exceeded its declared ceiling",
+        "failed its recheck",
+        "invalid evidence",
+        "publication refused",
+        "cancelled under item 7",
+        "demoted to exploratory under item 7"
+      ]
+    },
+    "annotation": {
+      "enum": [
+        "no tested cells in family",
+        "no tested cells in this quantity's configured lookup rows",
+        "no certified cells in this quantity's configured lookup rows"
+      ]
+    },
+    "headline": {
+      "enum": [
+        "violation disclosed",
+        "incomplete or failed",
+        "not assessed",
+        "no violation in looked-up rows"
+      ]
+    },
+    "availability": {
+      "type": "object",
+      "properties": {
+        "state": {
+          "enum": [
+            "run",
+            "not run"
+          ]
+        },
+        "registered_reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        },
+        "evidence_sha256": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "state",
+        "registered_reason",
+        "evidence_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "accepted_record": {
+      "type": "object",
+      "properties": {
+        "record_id": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "covers_whole_tested_set": {
+          "const": true
+        },
+        "bound_table_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "bound_kernel_hash": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "bound_calibration_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "protocol_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "completion_checks_passed": {
+          "const": true
+        },
+        "publication_checks_passed": {
+          "const": true
+        },
+        "item7_confirmatory": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "kernel_certification_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "accepted_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "accepted_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        }
+      },
+      "required": [
+        "record_id",
+        "sha256",
+        "covers_whole_tested_set",
+        "bound_table_sha256",
+        "bound_kernel_hash",
+        "bound_calibration_sha256",
+        "protocol_sha256",
+        "completion_checks_passed",
+        "publication_checks_passed",
+        "item7_confirmatory",
+        "kernel_certification_sha256",
+        "accepted_utc",
+        "accepted_by"
+      ],
+      "additionalProperties": false
+    },
+    "phase": {
+      "type": "object",
+      "properties": {
+        "phase_id": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "commissioning_record_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "state": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/phase_state"
+            }
+          ]
+        },
+        "failure_evidence_sha256": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "phase_id",
+        "commissioning_record_sha256",
+        "state",
+        "failure_evidence_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "violation": {
+      "type": "object",
+      "properties": {
+        "row": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "violated_cells": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "total_exposure": {
+          "type": "number",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "row",
+        "violated_cells",
+        "total_exposure"
+      ],
+      "additionalProperties": false
+    },
+    "adverse_evidence": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "state": {
+          "enum": [
+            "verified",
+            "verified, from partial or exploratory work",
+            "pending verification"
+          ]
+        },
+        "evidence_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "summary_ref": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        }
+      },
+      "required": [
+        "id",
+        "state",
+        "evidence_sha256",
+        "summary_ref"
+      ],
+      "additionalProperties": false
+    },
+    "completeness_check": {
+      "type": "object",
+      "properties": {
+        "check": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "result": {
+          "enum": [
+            "pass",
+            "fail"
+          ]
+        },
+        "evidence_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        }
+      },
+      "required": [
+        "check",
+        "result",
+        "evidence_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "status_history_item": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/assessment_status"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/not_assessed_reason"
+            }
+          ]
+        },
+        "phase_state": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/phase_state"
+            }
+          ]
+        },
+        "from_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "phase_state",
+        "from_utc"
+      ],
+      "additionalProperties": false
+    },
+    "side_assessment": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^(AS|CS)-[0-9]{4,}$"
+        },
+        "quantity": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "side": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/side"
+        },
+        "family": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "availability": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/availability"
+        },
+        "bindings": {
+          "type": "object",
+          "properties": {
+            "table_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                }
+              ]
+            },
+            "table_seal": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                }
+              ]
+            },
+            "calibration_sha256": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                }
+              ]
+            },
+            "calibration_seal": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                }
+              ]
+            },
+            "kernel_hash": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                }
+              ]
+            },
+            "lookup_set_id": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                }
+              ]
+            }
+          },
+          "required": [
+            "table_sha256",
+            "table_seal",
+            "calibration_sha256",
+            "calibration_seal",
+            "kernel_hash",
+            "lookup_set_id"
+          ],
+          "additionalProperties": false
+        },
+        "status": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/assessment_status"
+            }
+          ]
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/not_assessed_reason"
+            }
+          ]
+        },
+        "policy_note": {
+          "enum": [
+            null,
+            "A16 no-label exemption",
+            "historical A6 no-label policy",
+            "A5 labels required"
+          ]
+        },
+        "phase": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/phase"
+            }
+          ]
+        },
+        "accepted_record": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/accepted_record"
+            }
+          ]
+        },
+        "annotations": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/annotation"
+          },
+          "uniqueItems": true,
+          "maxItems": 1
+        },
+        "unresolved_cells_present": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "violations": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/violation"
+          }
+        },
+        "adverse_evidence": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/adverse_evidence"
+          }
+        },
+        "completeness_checks": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/completeness_check"
+          }
+        },
+        "status_history": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/status_history_item"
+          }
+        }
+      },
+      "required": [
+        "entry_id",
+        "quantity",
+        "side",
+        "family",
+        "availability",
+        "bindings",
+        "status",
+        "reason",
+        "policy_note",
+        "phase",
+        "accepted_record",
+        "annotations",
+        "unresolved_cells_present",
+        "violations",
+        "adverse_evidence",
+        "completeness_checks",
+        "status_history"
+      ],
+      "additionalProperties": false
+    },
+    "comparison_headline": {
+      "type": "object",
+      "properties": {
+        "quantity": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "arm_entry_id": {
+          "type": "string",
+          "pattern": "^(AS|CS)-[0-9]{4,}$"
+        },
+        "nominal_entry_id": {
+          "type": "string",
+          "pattern": "^(AS|CS)-[0-9]{4,}$"
+        },
+        "headline": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/headline"
+            }
+          ]
+        }
+      },
+      "required": [
+        "quantity",
+        "arm_entry_id",
+        "nominal_entry_id",
+        "headline"
+      ],
+      "additionalProperties": false
+    },
+    "lookup_set": {
+      "type": "object",
+      "properties": {
+        "lookup_set_id": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "family": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "quantity": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "side": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/side"
+        },
+        "row_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "row_keys_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "derivation": {
+          "type": "object",
+          "properties": {
+            "method": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            },
+            "inputs_sha256": {
+              "type": "array",
+              "items": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "method",
+            "inputs_sha256"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "lookup_set_id",
+        "family",
+        "quantity",
+        "side",
+        "row_count",
+        "row_keys_sha256",
+        "derivation"
+      ],
+      "additionalProperties": false
+    },
+    "family_record": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "availability": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/availability"
+        },
+        "table_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "table_seal": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "calibration_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "calibration_seal": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "identity_record_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "accepted_a5_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/accepted_record"
+          }
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/phase"
+          }
+        },
+        "policy_note": {
+          "enum": [
+            null,
+            "A16 no-label exemption",
+            "historical A6 no-label policy",
+            "A5 labels required"
+          ]
+        }
+      },
+      "required": [
+        "family",
+        "availability",
+        "table_sha256",
+        "table_seal",
+        "calibration_sha256",
+        "calibration_seal",
+        "identity_record_sha256",
+        "accepted_a5_records",
+        "phases",
+        "policy_note"
+      ],
+      "additionalProperties": false
+    },
+    "limitation": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^(A20-L[1-6]|F01-B[2-6]|F01-B3-INTERVAL|F04-[A-Z0-9-]+|F07-ERRATUM-18|A20-ERRATUM-[12]|X-[A-Z0-9-]+)$"
+        },
+        "source": {
+          "type": "object",
+          "properties": {
+            "document": {
+              "enum": [
+                "A20",
+                "A20.1",
+                "COHERENCE_DECISIONS"
+              ]
+            },
+            "ref": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          },
+          "required": [
+            "document",
+            "ref"
+          ],
+          "additionalProperties": false
+        },
+        "applies": {
+          "type": "boolean"
+        },
+        "text": {
+          "type": "string"
+        },
+        "inapplicable_reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        },
+        "concerns": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "id",
+        "source",
+        "applies",
+        "text",
+        "inapplicable_reason",
+        "concerns"
+      ],
+      "additionalProperties": false
+    },
+    "placement": {
+      "type": "object",
+      "properties": {
+        "release_id": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "unit": {
+          "enum": [
+            "main text",
+            "table",
+            "figure with caption",
+            "abstract",
+            "summary",
+            "README",
+            "site summary",
+            "derivative summary",
+            "separately released excerpt",
+            "appendix",
+            "front limitations section"
+          ]
+        },
+        "locator": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "standalone": {
+          "type": "boolean"
+        },
+        "form": {
+          "enum": [
+            "local qualification and reference",
+            "full local list",
+            "front limitations section"
+          ]
+        },
+        "front_section_anchor": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        },
+        "limitation_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "plain_words": {
+          "type": "boolean"
+        },
+        "group": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "group_id": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                  },
+                  "minItems": 2,
+                  "uniqueItems": true
+                },
+                "unambiguous": {
+                  "const": true
+                }
+              },
+              "required": [
+                "group_id",
+                "members",
+                "unambiguous"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "release_id",
+        "unit",
+        "locator",
+        "standalone",
+        "form",
+        "front_section_anchor",
+        "limitation_ids",
+        "plain_words",
+        "group"
+      ],
+      "additionalProperties": false
+    },
+    "condition": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "substantive premise",
+            "A5 violation"
+          ]
+        },
+        "text": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "met": {
+          "enum": [
+            "yes",
+            "no",
+            "unknown"
+          ]
+        },
+        "row": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        },
+        "violated_cells": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "integer",
+              "minimum": 1
+            }
+          ]
+        },
+        "total_exposure": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "number",
+              "minimum": 0
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "met",
+        "row",
+        "violated_cells",
+        "total_exposure"
+      ],
+      "additionalProperties": false
+    },
+    "required_statement": {
+      "type": "object",
+      "properties": {
+        "rule": {
+          "enum": [
+            "RW-ROBUST-SCOPE",
+            "RW-MOVES-SENSITIVITY",
+            "RW-UNRESOLVED",
+            "RW-CROWDING",
+            "RW-NOT-RUN",
+            "RW-R4-NO-LABELS",
+            "RW-R4-EMPTY-DISCLOSURE",
+            "RW-R4-MAPPING",
+            "RW-R4-HISTORICAL-SCOPE",
+            "RW-PROVENANCE-LABEL"
+          ]
+        },
+        "quantity": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        },
+        "text": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        }
+      },
+      "required": [
+        "rule",
+        "quantity",
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "frozen_field_use": {
+      "type": "object",
+      "properties": {
+        "field": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "reader": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "side": {
+          "enum": [
+            "arm",
+            "nominal",
+            "both",
+            "none"
+          ]
+        },
+        "use": {
+          "enum": [
+            "nominal-side A5 disclosure",
+            "labelled-side A5 disclosure",
+            "availability",
+            "frozen input policy",
+            "plain-tier error statement",
+            "A13/A16 availability and admission",
+            "registered verdict",
+            "frozen value",
+            "nominal level",
+            "comparator provenance label",
+            "family size"
+          ]
+        },
+        "verification_id": {
+          "type": "string",
+          "pattern": "^FV-[0-9]{4,}$"
+        },
+        "used_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        }
+      },
+      "required": [
+        "field",
+        "reader",
+        "side",
+        "use",
+        "verification_id",
+        "used_utc"
+      ],
+      "additionalProperties": false
+    },
+    "register_version": {
+      "type": "object",
+      "properties": {
+        "register_version_id": {
+          "type": "string",
+          "pattern": "^RV-[0-9]{4,}$"
+        },
+        "repository": {
+          "const": "lineage_v3_cert"
+        },
+        "commit": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+        },
+        "schema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "const": "claims/schema.md"
+            },
+            "blob": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+            },
+            "sha256": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          },
+          "required": [
+            "path",
+            "blob",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "validator": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "const": "claims/validate_claims.py"
+            },
+            "blob": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+            },
+            "sha256": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          },
+          "required": [
+            "path",
+            "blob",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "hash_basis": {
+          "const": "committed blob bytes"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        }
+      },
+      "required": [
+        "register_version_id",
+        "repository",
+        "commit",
+        "schema",
+        "validator",
+        "hash_basis",
+        "recorded_utc"
+      ],
+      "additionalProperties": false
+    },
+    "status_proposal": {
+      "type": "object",
+      "properties": {
+        "register_version_id": {
+          "type": "string",
+          "pattern": "^RV-[0-9]{4,}$"
+        },
+        "proposed_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "proposed_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "checked_against_register": {
+          "const": true
+        },
+        "rendered_text_verified": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "register_version_id",
+        "proposed_utc",
+        "proposed_by",
+        "checked_against_register",
+        "rendered_text_verified"
+      ],
+      "additionalProperties": false
+    },
+    "certification_support": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "enum": [
+            "two derivations",
+            "external theorem"
+          ]
+        },
+        "certifications": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "package": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "item": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "verdict": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "derivations": {
+                "enum": [
+                  1,
+                  2
+                ]
+              },
+              "comparison": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/repo_path"
+              },
+              "date": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+              }
+            },
+            "required": [
+              "package",
+              "item",
+              "verdict",
+              "derivations",
+              "comparison",
+              "date"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "external_theorem": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        }
+      },
+      "required": [
+        "kind",
+        "certifications",
+        "external_theorem"
+      ],
+      "additionalProperties": false
+    },
+    "exploratory": {
+      "type": "object",
+      "properties": {
+        "is_exploratory": {
+          "type": "boolean"
+        },
+        "label": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        },
+        "qualifies_or_replaces": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+          },
+          "uniqueItems": true
+        },
+        "operator_approval_utc": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+            }
+          ]
+        }
+      },
+      "required": [
+        "is_exploratory",
+        "label",
+        "qualifies_or_replaces",
+        "operator_approval_utc"
+      ],
+      "additionalProperties": false
+    },
+    "check_log_item": {
+      "type": "object",
+      "properties": {
+        "check_id": {
+          "type": "string",
+          "pattern": "^CK-[0-9]{4,}$"
+        },
+        "subject": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "kind": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "outcome": {
+          "enum": [
+            "pass",
+            "fail",
+            "adverse",
+            "pending"
+          ]
+        },
+        "utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "evidence_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        }
+      },
+      "required": [
+        "check_id",
+        "subject",
+        "kind",
+        "outcome",
+        "utc",
+        "evidence_sha256",
+        "by"
+      ],
+      "additionalProperties": false
+    },
+    "evidence_binding": {
+      "type": "object",
+      "properties": {
+        "label": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        }
+      },
+      "required": [
+        "label",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "plain_words": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "covers": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "text",
+        "covers"
+      ],
+      "additionalProperties": false
+    },
+    "chronology": {
+      "type": "object",
+      "properties": {
+        "coherence_review_completed_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc",
+          "const": "2026-12-03T23:11:57Z"
+        },
+        "opening_go_utc": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+            }
+          ]
+        },
+        "disclosure": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        }
+      },
+      "required": [
+        "coherence_review_completed_utc",
+        "opening_go_utc",
+        "disclosure"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
