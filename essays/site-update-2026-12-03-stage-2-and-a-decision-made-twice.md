@@ -137,8 +137,9 @@ The outside review of the 5 October results package is still open. There are no 
 
 ## What comes next
 
-- **The last checks before the stage 2 reading:** σ0² ×0.1's completeness and reading-input check, and the claims
-  ledger's schemas committed.
+- **The last checks before the stage 2 reading are done.** The claims ledger's schemas were committed on 3 December.
+  σ0² ×0.1's completeness and reading-input check passed on 4 December, on its second run, after a fix to the
+  checker itself.
 - **The stage 2 reading:** computed and sealed, its hashes published, and then opened.
 - **Then review,** of the 5 October results and the corrected study together. They will be published once cleared,
   side by side.
