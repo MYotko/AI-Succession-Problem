@@ -1,0 +1,19 @@
+# mutation_check.py, recorded 2026-12-05T02:30:15Z on WS-1, Python 3.14.3, validator_sha256=f362b79d2944a8140e4c250e323390496a766ad6f171770038f79d3fe845d597, against the repository working tree's frozen files, by the repairer
+MUTANT no_class_duplicate_check       run_controls_exit=1 caught_by=class_duplicate
+MUTANT match_not_fullmatch_event_id   run_controls_exit=1 caught_by=event_id_free_text,event_id_trailing_newline
+MUTANT echo_presence_value            run_controls_exit=1 caught_by=presence_free_text
+MUTANT echo_extra_key_name            run_controls_exit=1 caught_by=extra_free_text_field,extra_field_name_carries_text
+MUTANT no_line_present_check          run_controls_exit=1 caught_by=location_past_end
+MUTANT unicode_digits_allowed         run_controls_exit=1 caught_by=event_id_fullwidth_digits
+MUTANT tools_in_source_list           run_controls_exit=1 caught_by=location_tool_file
+MUTANT no_seal_check                  run_controls_exit=1 caught_by=env_freeze_record_tampered
+MUTANT no_canonical_form_check        run_controls_exit=1 caught_by=env_freeze_record_not_canonical
+MUTANT duplicate_keys_allowed         run_controls_exit=1 caught_by=report_duplicate_key
+MUTANT letter_allowed_on_draft_lines  run_controls_exit=1 caught_by=clause_draft_line_with_letter
+MUTANT empty_class_rejected           run_controls_exit=1 caught_by=pass_02_empty_lists
+MUTANT no_spec_hash_check             run_controls_exit=1 caught_by=env_specification_document_changed
+MUTANT no_expected_record_check       run_controls_exit=1 caught_by=env_wrong_record_tampered,env_wrong_record_later_resealed,env_wrong_record_tools_as_sources,env_wrong_record_supplement,env_wrong_expected_sha256
+MUTANT no_expected_sha256_form_check  run_controls_exit=1 caught_by=env_usage_expected_sha256_upper_case,env_usage_expected_sha256_short
+MUTATION_CHECK 15 of 15 mutants caught
+MUTATION_CHECK_PASS
+# exit 0

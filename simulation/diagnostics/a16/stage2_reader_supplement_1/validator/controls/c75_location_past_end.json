@@ -1,0 +1,15 @@
+{
+ "schema": "a10-stage2-diagnosis-1",
+ "event_id": "E20990101-1",
+ "component": "A10",
+ "class": [
+  "a"
+ ],
+ "presence": "some",
+ "fields_involved": [
+  "final_population",
+  "diagnostics.allocation_evaluated"
+ ],
+ "specification_clause": "A6.1",
+ "code_location": "B/gates.py:953"
+}

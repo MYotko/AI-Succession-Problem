@@ -1,0 +1,301 @@
+# run_controls.py, recorded 2026-12-05T02:29:04Z on WS-1 (Windows 11, Python 3.14.3), by the repairer (repair of 2026-12-05, the second check's N4)
+# Run 1: against the repository working tree (read only); the validator checks every specification document and reader source against the freeze record before it judges a report
+RUN_CONTROLS validator_sha256=f362b79d2944a8140e4c250e323390496a766ad6f171770038f79d3fe845d597 expected_json_sha256=9c7708ff0eed5f7d1111d4b27d77ec905722bb2053220f92fc213f00b9116f86 freeze_record_sha256=6d2262fe596538c92b90a58d015e7c5d51064694dd79e1346b764724f467c705 expected_freeze_record_sha256=6d2262fe596538c92b90a58d015e7c5d51064694dd79e1346b764724f467c705
+OK pass_01_typical code=0 outcome=pass
+OK pass_02_empty_lists code=0 outcome=pass
+OK pass_03_every_letter_every_field code=0 outcome=pass
+OK pass_04_last_draft_line_reordered_keys code=0 outcome=pass
+OK pass_05_leap_day code=0 outcome=pass
+OK missing_schema code=15 outcome=field_missing field=schema
+OK missing_event_id code=15 outcome=field_missing field=event_id
+OK missing_component code=15 outcome=field_missing field=component
+OK missing_class code=15 outcome=field_missing field=class
+OK missing_presence code=15 outcome=field_missing field=presence
+OK missing_fields_involved code=15 outcome=field_missing field=fields_involved
+OK missing_specification_clause code=15 outcome=field_missing field=specification_clause
+OK missing_code_location code=15 outcome=field_missing field=code_location
+OK extra_free_text_field code=16 outcome=field_extra
+OK extra_field_name_carries_text code=16 outcome=field_extra
+OK type_schema_number code=17 outcome=field_type field=schema
+OK type_event_id_list code=17 outcome=field_type field=event_id
+OK type_component_null code=17 outcome=field_type field=component
+OK type_class_string code=17 outcome=field_type field=class
+OK type_presence_bool code=17 outcome=field_type field=presence
+OK type_fields_involved_object code=17 outcome=field_type field=fields_involved
+OK type_specification_clause_number code=17 outcome=field_type field=specification_clause
+OK type_code_location_list code=17 outcome=field_type field=code_location
+OK element_class_number code=18 outcome=element_type field=class
+OK element_class_nested_list code=18 outcome=element_type field=class
+OK element_fields_involved_null code=18 outcome=element_type field=fields_involved
+OK report_not_utf8 code=11 outcome=report_not_utf8
+OK report_truncated code=12 outcome=report_not_json
+OK report_trailing_data code=12 outcome=report_not_json
+OK report_nan_literal code=12 outcome=report_not_json
+OK report_byte_order_mark code=12 outcome=report_not_json
+OK report_empty_file code=12 outcome=report_not_json
+OK report_deep_nesting code=12 outcome=report_not_json
+OK report_duplicate_key code=13 outcome=report_duplicate_key
+OK report_top_level_array code=14 outcome=report_not_object
+OK report_unreadable code=10 outcome=report_unreadable
+OK schema_wrong_version code=20 outcome=schema_value
+OK event_id_free_text code=21 outcome=event_id_form
+OK event_id_month_13 code=21 outcome=event_id_form
+OK event_id_february_30 code=21 outcome=event_id_form
+OK event_id_leading_zero code=21 outcome=event_id_form
+OK event_id_fullwidth_digits code=21 outcome=event_id_form
+OK event_id_trailing_newline code=21 outcome=event_id_form
+OK component_lowercase code=22 outcome=component_value
+OK component_trailing_newline code=22 outcome=component_value
+OK class_letter_j code=23 outcome=class_value
+OK class_parenthesized code=23 outcome=class_value
+OK class_uppercase code=23 outcome=class_value
+OK class_duplicate code=24 outcome=class_duplicate
+OK presence_free_text code=25 outcome=presence_value
+OK presence_count code=25 outcome=presence_value
+OK fields_outside_set code=26 outcome=fields_value
+OK fields_prefix_only code=26 outcome=fields_value
+OK fields_canary code=26 outcome=fields_value
+OK fields_duplicate code=27 outcome=fields_duplicate
+OK clause_free_text code=28 outcome=clause_form
+OK clause_lowercase code=28 outcome=clause_form
+OK clause_leading_zero code=28 outcome=clause_form
+OK clause_two_letters code=28 outcome=clause_form
+OK clause_requirements_document code=28 outcome=clause_form
+OK clause_no_such_addendum code=29 outcome=clause_not_found
+OK clause_no_such_section code=29 outcome=clause_not_found
+OK clause_no_such_lettered_section code=29 outcome=clause_not_found
+OK clause_past_draft_end code=29 outcome=clause_not_found
+OK clause_draft_line_with_letter code=29 outcome=clause_not_found
+OK location_free_text code=30 outcome=location_form
+OK location_line_zero code=30 outcome=location_form
+OK location_no_line code=30 outcome=location_form
+OK location_unknown_build code=31 outcome=location_file
+OK location_other_builds_file code=31 outcome=location_file
+OK location_tool_file code=31 outcome=location_file
+OK location_shared_module code=31 outcome=location_file
+OK location_package_folder_as_build code=31 outcome=location_file
+OK location_canary code=31 outcome=location_file
+OK location_past_end code=32 outcome=location_line
+OK env_unchanged_copy code=0 outcome=pass
+OK env_usage_no_arguments code=2 outcome=usage
+OK env_usage_wrong_folder code=2 outcome=usage
+OK env_usage_old_three_arguments code=2 outcome=usage
+OK env_usage_expected_sha256_upper_case code=2 outcome=usage
+OK env_usage_expected_sha256_short code=2 outcome=usage
+OK env_freeze_record_tampered code=3 outcome=freeze_record
+OK env_freeze_record_not_canonical code=3 outcome=freeze_record
+OK env_freeze_record_missing code=3 outcome=freeze_record
+OK env_specification_document_changed code=4 outcome=specification_set
+OK env_specification_document_missing code=4 outcome=specification_set
+OK env_source_file_changed code=5 outcome=sources
+OK env_source_file_missing code=5 outcome=sources
+OK env_wrong_record_tampered code=6 outcome=freeze_record_not_expected
+OK env_wrong_record_later_resealed code=6 outcome=freeze_record_not_expected
+OK env_later_record_named_as_expected code=0 outcome=pass
+OK env_wrong_record_tools_as_sources code=6 outcome=freeze_record_not_expected
+OK env_wrong_record_supplement code=6 outcome=freeze_record_not_expected
+OK env_supplement_named_as_expected code=3 outcome=freeze_record
+OK env_wrong_expected_sha256 code=6 outcome=freeze_record_not_expected
+RUN_CONTROLS 95 of 95 as expected (75 report controls, 20 environment controls); each run twice
+RUN_CONTROLS_PASS
+# exit 0
+# Run 2: against a git archive of 33816e9e (the five folders, 45 files), extracted under supplement_draft/repair/snap_33816e9e/ before this run; the run started 2026-12-05T02:29:31Z
+RUN_CONTROLS validator_sha256=f362b79d2944a8140e4c250e323390496a766ad6f171770038f79d3fe845d597 expected_json_sha256=9c7708ff0eed5f7d1111d4b27d77ec905722bb2053220f92fc213f00b9116f86 freeze_record_sha256=6d2262fe596538c92b90a58d015e7c5d51064694dd79e1346b764724f467c705 expected_freeze_record_sha256=6d2262fe596538c92b90a58d015e7c5d51064694dd79e1346b764724f467c705
+OK pass_01_typical code=0 outcome=pass
+OK pass_02_empty_lists code=0 outcome=pass
+OK pass_03_every_letter_every_field code=0 outcome=pass
+OK pass_04_last_draft_line_reordered_keys code=0 outcome=pass
+OK pass_05_leap_day code=0 outcome=pass
+OK missing_schema code=15 outcome=field_missing field=schema
+OK missing_event_id code=15 outcome=field_missing field=event_id
+OK missing_component code=15 outcome=field_missing field=component
+OK missing_class code=15 outcome=field_missing field=class
+OK missing_presence code=15 outcome=field_missing field=presence
+OK missing_fields_involved code=15 outcome=field_missing field=fields_involved
+OK missing_specification_clause code=15 outcome=field_missing field=specification_clause
+OK missing_code_location code=15 outcome=field_missing field=code_location
+OK extra_free_text_field code=16 outcome=field_extra
+OK extra_field_name_carries_text code=16 outcome=field_extra
+OK type_schema_number code=17 outcome=field_type field=schema
+OK type_event_id_list code=17 outcome=field_type field=event_id
+OK type_component_null code=17 outcome=field_type field=component
+OK type_class_string code=17 outcome=field_type field=class
+OK type_presence_bool code=17 outcome=field_type field=presence
+OK type_fields_involved_object code=17 outcome=field_type field=fields_involved
+OK type_specification_clause_number code=17 outcome=field_type field=specification_clause
+OK type_code_location_list code=17 outcome=field_type field=code_location
+OK element_class_number code=18 outcome=element_type field=class
+OK element_class_nested_list code=18 outcome=element_type field=class
+OK element_fields_involved_null code=18 outcome=element_type field=fields_involved
+OK report_not_utf8 code=11 outcome=report_not_utf8
+OK report_truncated code=12 outcome=report_not_json
+OK report_trailing_data code=12 outcome=report_not_json
+OK report_nan_literal code=12 outcome=report_not_json
+OK report_byte_order_mark code=12 outcome=report_not_json
+OK report_empty_file code=12 outcome=report_not_json
+OK report_deep_nesting code=12 outcome=report_not_json
+OK report_duplicate_key code=13 outcome=report_duplicate_key
+OK report_top_level_array code=14 outcome=report_not_object
+OK report_unreadable code=10 outcome=report_unreadable
+OK schema_wrong_version code=20 outcome=schema_value
+OK event_id_free_text code=21 outcome=event_id_form
+OK event_id_month_13 code=21 outcome=event_id_form
+OK event_id_february_30 code=21 outcome=event_id_form
+OK event_id_leading_zero code=21 outcome=event_id_form
+OK event_id_fullwidth_digits code=21 outcome=event_id_form
+OK event_id_trailing_newline code=21 outcome=event_id_form
+OK component_lowercase code=22 outcome=component_value
+OK component_trailing_newline code=22 outcome=component_value
+OK class_letter_j code=23 outcome=class_value
+OK class_parenthesized code=23 outcome=class_value
+OK class_uppercase code=23 outcome=class_value
+OK class_duplicate code=24 outcome=class_duplicate
+OK presence_free_text code=25 outcome=presence_value
+OK presence_count code=25 outcome=presence_value
+OK fields_outside_set code=26 outcome=fields_value
+OK fields_prefix_only code=26 outcome=fields_value
+OK fields_canary code=26 outcome=fields_value
+OK fields_duplicate code=27 outcome=fields_duplicate
+OK clause_free_text code=28 outcome=clause_form
+OK clause_lowercase code=28 outcome=clause_form
+OK clause_leading_zero code=28 outcome=clause_form
+OK clause_two_letters code=28 outcome=clause_form
+OK clause_requirements_document code=28 outcome=clause_form
+OK clause_no_such_addendum code=29 outcome=clause_not_found
+OK clause_no_such_section code=29 outcome=clause_not_found
+OK clause_no_such_lettered_section code=29 outcome=clause_not_found
+OK clause_past_draft_end code=29 outcome=clause_not_found
+OK clause_draft_line_with_letter code=29 outcome=clause_not_found
+OK location_free_text code=30 outcome=location_form
+OK location_line_zero code=30 outcome=location_form
+OK location_no_line code=30 outcome=location_form
+OK location_unknown_build code=31 outcome=location_file
+OK location_other_builds_file code=31 outcome=location_file
+OK location_tool_file code=31 outcome=location_file
+OK location_shared_module code=31 outcome=location_file
+OK location_package_folder_as_build code=31 outcome=location_file
+OK location_canary code=31 outcome=location_file
+OK location_past_end code=32 outcome=location_line
+OK env_unchanged_copy code=0 outcome=pass
+OK env_usage_no_arguments code=2 outcome=usage
+OK env_usage_wrong_folder code=2 outcome=usage
+OK env_usage_old_three_arguments code=2 outcome=usage
+OK env_usage_expected_sha256_upper_case code=2 outcome=usage
+OK env_usage_expected_sha256_short code=2 outcome=usage
+OK env_freeze_record_tampered code=3 outcome=freeze_record
+OK env_freeze_record_not_canonical code=3 outcome=freeze_record
+OK env_freeze_record_missing code=3 outcome=freeze_record
+OK env_specification_document_changed code=4 outcome=specification_set
+OK env_specification_document_missing code=4 outcome=specification_set
+OK env_source_file_changed code=5 outcome=sources
+OK env_source_file_missing code=5 outcome=sources
+OK env_wrong_record_tampered code=6 outcome=freeze_record_not_expected
+OK env_wrong_record_later_resealed code=6 outcome=freeze_record_not_expected
+OK env_later_record_named_as_expected code=0 outcome=pass
+OK env_wrong_record_tools_as_sources code=6 outcome=freeze_record_not_expected
+OK env_wrong_record_supplement code=6 outcome=freeze_record_not_expected
+OK env_supplement_named_as_expected code=3 outcome=freeze_record
+OK env_wrong_expected_sha256 code=6 outcome=freeze_record_not_expected
+RUN_CONTROLS 95 of 95 as expected (75 report controls, 20 environment controls); each run twice
+RUN_CONTROLS_PASS
+# exit 0
+# Run 3: WSL Ubuntu-20.04 on WS-1, phaseb Python 3.13.12 (the version env.sh pins as S43_PY_VERSION), against the same 33816e9e snapshot; the run started 2026-12-05T02:37:27Z
+RUN_CONTROLS validator_sha256=f362b79d2944a8140e4c250e323390496a766ad6f171770038f79d3fe845d597 expected_json_sha256=9c7708ff0eed5f7d1111d4b27d77ec905722bb2053220f92fc213f00b9116f86 freeze_record_sha256=6d2262fe596538c92b90a58d015e7c5d51064694dd79e1346b764724f467c705 expected_freeze_record_sha256=6d2262fe596538c92b90a58d015e7c5d51064694dd79e1346b764724f467c705
+OK pass_01_typical code=0 outcome=pass
+OK pass_02_empty_lists code=0 outcome=pass
+OK pass_03_every_letter_every_field code=0 outcome=pass
+OK pass_04_last_draft_line_reordered_keys code=0 outcome=pass
+OK pass_05_leap_day code=0 outcome=pass
+OK missing_schema code=15 outcome=field_missing field=schema
+OK missing_event_id code=15 outcome=field_missing field=event_id
+OK missing_component code=15 outcome=field_missing field=component
+OK missing_class code=15 outcome=field_missing field=class
+OK missing_presence code=15 outcome=field_missing field=presence
+OK missing_fields_involved code=15 outcome=field_missing field=fields_involved
+OK missing_specification_clause code=15 outcome=field_missing field=specification_clause
+OK missing_code_location code=15 outcome=field_missing field=code_location
+OK extra_free_text_field code=16 outcome=field_extra
+OK extra_field_name_carries_text code=16 outcome=field_extra
+OK type_schema_number code=17 outcome=field_type field=schema
+OK type_event_id_list code=17 outcome=field_type field=event_id
+OK type_component_null code=17 outcome=field_type field=component
+OK type_class_string code=17 outcome=field_type field=class
+OK type_presence_bool code=17 outcome=field_type field=presence
+OK type_fields_involved_object code=17 outcome=field_type field=fields_involved
+OK type_specification_clause_number code=17 outcome=field_type field=specification_clause
+OK type_code_location_list code=17 outcome=field_type field=code_location
+OK element_class_number code=18 outcome=element_type field=class
+OK element_class_nested_list code=18 outcome=element_type field=class
+OK element_fields_involved_null code=18 outcome=element_type field=fields_involved
+OK report_not_utf8 code=11 outcome=report_not_utf8
+OK report_truncated code=12 outcome=report_not_json
+OK report_trailing_data code=12 outcome=report_not_json
+OK report_nan_literal code=12 outcome=report_not_json
+OK report_byte_order_mark code=12 outcome=report_not_json
+OK report_empty_file code=12 outcome=report_not_json
+OK report_deep_nesting code=12 outcome=report_not_json
+OK report_duplicate_key code=13 outcome=report_duplicate_key
+OK report_top_level_array code=14 outcome=report_not_object
+OK report_unreadable code=10 outcome=report_unreadable
+OK schema_wrong_version code=20 outcome=schema_value
+OK event_id_free_text code=21 outcome=event_id_form
+OK event_id_month_13 code=21 outcome=event_id_form
+OK event_id_february_30 code=21 outcome=event_id_form
+OK event_id_leading_zero code=21 outcome=event_id_form
+OK event_id_fullwidth_digits code=21 outcome=event_id_form
+OK event_id_trailing_newline code=21 outcome=event_id_form
+OK component_lowercase code=22 outcome=component_value
+OK component_trailing_newline code=22 outcome=component_value
+OK class_letter_j code=23 outcome=class_value
+OK class_parenthesized code=23 outcome=class_value
+OK class_uppercase code=23 outcome=class_value
+OK class_duplicate code=24 outcome=class_duplicate
+OK presence_free_text code=25 outcome=presence_value
+OK presence_count code=25 outcome=presence_value
+OK fields_outside_set code=26 outcome=fields_value
+OK fields_prefix_only code=26 outcome=fields_value
+OK fields_canary code=26 outcome=fields_value
+OK fields_duplicate code=27 outcome=fields_duplicate
+OK clause_free_text code=28 outcome=clause_form
+OK clause_lowercase code=28 outcome=clause_form
+OK clause_leading_zero code=28 outcome=clause_form
+OK clause_two_letters code=28 outcome=clause_form
+OK clause_requirements_document code=28 outcome=clause_form
+OK clause_no_such_addendum code=29 outcome=clause_not_found
+OK clause_no_such_section code=29 outcome=clause_not_found
+OK clause_no_such_lettered_section code=29 outcome=clause_not_found
+OK clause_past_draft_end code=29 outcome=clause_not_found
+OK clause_draft_line_with_letter code=29 outcome=clause_not_found
+OK location_free_text code=30 outcome=location_form
+OK location_line_zero code=30 outcome=location_form
+OK location_no_line code=30 outcome=location_form
+OK location_unknown_build code=31 outcome=location_file
+OK location_other_builds_file code=31 outcome=location_file
+OK location_tool_file code=31 outcome=location_file
+OK location_shared_module code=31 outcome=location_file
+OK location_package_folder_as_build code=31 outcome=location_file
+OK location_canary code=31 outcome=location_file
+OK location_past_end code=32 outcome=location_line
+OK env_unchanged_copy code=0 outcome=pass
+OK env_usage_no_arguments code=2 outcome=usage
+OK env_usage_wrong_folder code=2 outcome=usage
+OK env_usage_old_three_arguments code=2 outcome=usage
+OK env_usage_expected_sha256_upper_case code=2 outcome=usage
+OK env_usage_expected_sha256_short code=2 outcome=usage
+OK env_freeze_record_tampered code=3 outcome=freeze_record
+OK env_freeze_record_not_canonical code=3 outcome=freeze_record
+OK env_freeze_record_missing code=3 outcome=freeze_record
+OK env_specification_document_changed code=4 outcome=specification_set
+OK env_specification_document_missing code=4 outcome=specification_set
+OK env_source_file_changed code=5 outcome=sources
+OK env_source_file_missing code=5 outcome=sources
+OK env_wrong_record_tampered code=6 outcome=freeze_record_not_expected
+OK env_wrong_record_later_resealed code=6 outcome=freeze_record_not_expected
+OK env_later_record_named_as_expected code=0 outcome=pass
+OK env_wrong_record_tools_as_sources code=6 outcome=freeze_record_not_expected
+OK env_wrong_record_supplement code=6 outcome=freeze_record_not_expected
+OK env_supplement_named_as_expected code=3 outcome=freeze_record
+OK env_wrong_expected_sha256 code=6 outcome=freeze_record_not_expected
+RUN_CONTROLS 95 of 95 as expected (75 report controls, 20 environment controls); each run twice
+RUN_CONTROLS_PASS
+# exit 0

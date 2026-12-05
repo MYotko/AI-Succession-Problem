@@ -1,0 +1,776 @@
+{
+ "schema": "a10-stage2-diagnosis-validator-controls-1",
+ "written": "2026-12-04",
+ "synthetic": "every control is synthetic; event dates in 2096 and 2099 mark them",
+ "measured_for_these_controls": {
+  "draft_lines": 813,
+  "A/reader.py_lines": 237,
+  "B/gates.py_lines": 952
+ },
+ "controls": [
+  {
+   "name": "pass_01_typical",
+   "expect_code": 0,
+   "expect_outcome": "pass",
+   "expect_field": null,
+   "rule": "a typical report",
+   "canaries": [],
+   "file": "c01_pass_01_typical.json",
+   "file_sha256": "012978ab2f845a76e8c9282b428925379f9a5f81b8d374d776035149cb2462cb"
+  },
+  {
+   "name": "pass_02_empty_lists",
+   "expect_code": 0,
+   "expect_outcome": "pass",
+   "expect_field": null,
+   "rule": "I1: empty lists; the draft's first line; a three-line file's first line",
+   "canaries": [],
+   "file": "c02_pass_02_empty_lists.json",
+   "file_sha256": "2f24ffde27f38455e24ad1063370eb829eef639ba0e032825d5ee0b13f31fff8"
+  },
+  {
+   "name": "pass_03_every_letter_every_field",
+   "expect_code": 0,
+   "expect_outcome": "pass",
+   "expect_field": null,
+   "rule": "all nine letters and all 33 names; a lettered clause; the last line of A/reader.py",
+   "canaries": [],
+   "file": "c03_pass_03_every_letter_every_field.json",
+   "file_sha256": "959c8ad5bcf883f2e220be6448849480f5d31c753cd11f7961e4aead5ab0f148"
+  },
+  {
+   "name": "pass_04_last_draft_line_reordered_keys",
+   "expect_code": 0,
+   "expect_outcome": "pass",
+   "expect_field": null,
+   "rule": "I8: key order and whitespace are not content; the draft's last line; the last line of B/gates.py",
+   "canaries": [],
+   "file": "c04_pass_04_last_draft_line_reordered_keys.json",
+   "file_sha256": "aee172864e0546d781a3b0b0faef99631f2e55c4ecc462f0da0bb6453314e6b2"
+  },
+  {
+   "name": "pass_05_leap_day",
+   "expect_code": 0,
+   "expect_outcome": "pass",
+   "expect_field": null,
+   "rule": "I3: a real leap day; I2: unsorted letters are allowed; an A10 lettered clause",
+   "canaries": [],
+   "file": "c05_pass_05_leap_day.json",
+   "file_sha256": "c6e8f99edfe514f24f53eff8fcbf554abfdcc369dab1720ba2660266e518f267"
+  },
+  {
+   "name": "missing_schema",
+   "expect_code": 15,
+   "expect_outcome": "field_missing",
+   "expect_field": "schema",
+   "rule": "exactly these fields",
+   "canaries": [],
+   "file": "c06_missing_schema.json",
+   "file_sha256": "5a2318ed3be9272bbb0088c83fe1138293aa684cbeb428d9430c3154fb90455d"
+  },
+  {
+   "name": "missing_event_id",
+   "expect_code": 15,
+   "expect_outcome": "field_missing",
+   "expect_field": "event_id",
+   "rule": "exactly these fields",
+   "canaries": [],
+   "file": "c07_missing_event_id.json",
+   "file_sha256": "c96e99c845efc9dc7141ff74673b6241930736a0e4ad9af2682db72bbfc4c976"
+  },
+  {
+   "name": "missing_component",
+   "expect_code": 15,
+   "expect_outcome": "field_missing",
+   "expect_field": "component",
+   "rule": "exactly these fields",
+   "canaries": [],
+   "file": "c08_missing_component.json",
+   "file_sha256": "79bdf1a5ed4cb06f47d8e6fdcf30d5747e7e7f7247bd58c3b0c1c883acbefd6b"
+  },
+  {
+   "name": "missing_class",
+   "expect_code": 15,
+   "expect_outcome": "field_missing",
+   "expect_field": "class",
+   "rule": "exactly these fields",
+   "canaries": [],
+   "file": "c09_missing_class.json",
+   "file_sha256": "64b9650996355e3be34e485cd0b371c6da81f1cf05b63db92520aa1cf92d2933"
+  },
+  {
+   "name": "missing_presence",
+   "expect_code": 15,
+   "expect_outcome": "field_missing",
+   "expect_field": "presence",
+   "rule": "exactly these fields",
+   "canaries": [],
+   "file": "c10_missing_presence.json",
+   "file_sha256": "91be4f977062454a7a5cadb40124755bb03480c6b793d1b45f04b680dcb83968"
+  },
+  {
+   "name": "missing_fields_involved",
+   "expect_code": 15,
+   "expect_outcome": "field_missing",
+   "expect_field": "fields_involved",
+   "rule": "exactly these fields",
+   "canaries": [],
+   "file": "c11_missing_fields_involved.json",
+   "file_sha256": "5985dbdd9c6ea84205caa0bdc8b5b72a5c7b96cf93f57a603af8ae3b9856b927"
+  },
+  {
+   "name": "missing_specification_clause",
+   "expect_code": 15,
+   "expect_outcome": "field_missing",
+   "expect_field": "specification_clause",
+   "rule": "exactly these fields",
+   "canaries": [],
+   "file": "c12_missing_specification_clause.json",
+   "file_sha256": "d66260e2403af8bf9ec7d9062d1e5d2bcf475a29f679f6dba9b9865c8caac1fd"
+  },
+  {
+   "name": "missing_code_location",
+   "expect_code": 15,
+   "expect_outcome": "field_missing",
+   "expect_field": "code_location",
+   "rule": "exactly these fields",
+   "canaries": [],
+   "file": "c13_missing_code_location.json",
+   "file_sha256": "d6fa5c018f8c7150a5606236475c811bbe4ae3b9c58fadc2e8a21a88678385de"
+  },
+  {
+   "name": "extra_free_text_field",
+   "expect_code": 16,
+   "expect_outcome": "field_extra",
+   "expect_field": null,
+   "rule": "no other field and no free text",
+   "canaries": [
+    "ZQXCANARY01",
+    "0.4321"
+   ],
+   "file": "c14_extra_free_text_field.json",
+   "file_sha256": "1f2b8b61663a3a8f416361bdaad6ff51907719c613ef4de627a3530956bb2d23"
+  },
+  {
+   "name": "extra_field_name_carries_text",
+   "expect_code": 16,
+   "expect_outcome": "field_extra",
+   "expect_field": null,
+   "rule": "no other field; the extra key's name is never printed",
+   "canaries": [
+    "ZQXCANARY02"
+   ],
+   "file": "c15_extra_field_name_carries_text.json",
+   "file_sha256": "c1427b4e9c2db8b8fc23cd8227835cdf9e80719bec05d31b4821aab1663dbe7c"
+  },
+  {
+   "name": "type_schema_number",
+   "expect_code": 17,
+   "expect_outcome": "field_type",
+   "expect_field": "schema",
+   "rule": "schema is a string",
+   "canaries": [],
+   "file": "c16_type_schema_number.json",
+   "file_sha256": "3e88f3acae7b032e79015221431965bfef0e1f1c9db34891a9bf994230ba15e3"
+  },
+  {
+   "name": "type_event_id_list",
+   "expect_code": 17,
+   "expect_outcome": "field_type",
+   "expect_field": "event_id",
+   "rule": "event_id is a string",
+   "canaries": [],
+   "file": "c17_type_event_id_list.json",
+   "file_sha256": "679f00487e2512cc21eade20e3e3a4c3c7db385fdce39ef429880ad8ebf0904e"
+  },
+  {
+   "name": "type_component_null",
+   "expect_code": 17,
+   "expect_outcome": "field_type",
+   "expect_field": "component",
+   "rule": "component is a string",
+   "canaries": [],
+   "file": "c18_type_component_null.json",
+   "file_sha256": "8bd16624b25624ef6a506239909318410ad442cbc5ef1e6abc3ea147ea931649"
+  },
+  {
+   "name": "type_class_string",
+   "expect_code": 17,
+   "expect_outcome": "field_type",
+   "expect_field": "class",
+   "rule": "class is a list",
+   "canaries": [],
+   "file": "c19_type_class_string.json",
+   "file_sha256": "6f6d2b6da9707e34a5428141ccb1afd58e9fbc8879154a4aae05b3f84de3990a"
+  },
+  {
+   "name": "type_presence_bool",
+   "expect_code": 17,
+   "expect_outcome": "field_type",
+   "expect_field": "presence",
+   "rule": "presence is a string",
+   "canaries": [],
+   "file": "c20_type_presence_bool.json",
+   "file_sha256": "c22fd0c36cf43441588e0b255984e7997456b88bb146739314c54a359e7ebf5e"
+  },
+  {
+   "name": "type_fields_involved_object",
+   "expect_code": 17,
+   "expect_outcome": "field_type",
+   "expect_field": "fields_involved",
+   "rule": "fields_involved is a list",
+   "canaries": [],
+   "file": "c21_type_fields_involved_object.json",
+   "file_sha256": "98273eb2031daef90adfb786a415130a9dee899c9f34cfc545655bd9cf0920d6"
+  },
+  {
+   "name": "type_specification_clause_number",
+   "expect_code": 17,
+   "expect_outcome": "field_type",
+   "expect_field": "specification_clause",
+   "rule": "specification_clause is a string",
+   "canaries": [],
+   "file": "c22_type_specification_clause_number.json",
+   "file_sha256": "4060041323e4e20e9404034fc150290edecf71080826b3841a8247a1a15486ff"
+  },
+  {
+   "name": "type_code_location_list",
+   "expect_code": 17,
+   "expect_outcome": "field_type",
+   "expect_field": "code_location",
+   "rule": "code_location is a string",
+   "canaries": [],
+   "file": "c23_type_code_location_list.json",
+   "file_sha256": "2c1eb2c26c40d9963dfeb0cd26514a79351b462b8e1e4aa03da4be81fb6a29ac"
+  },
+  {
+   "name": "element_class_number",
+   "expect_code": 18,
+   "expect_outcome": "element_type",
+   "expect_field": "class",
+   "rule": "class's elements are strings",
+   "canaries": [],
+   "file": "c24_element_class_number.json",
+   "file_sha256": "7d2440b4becf5724324c9ea40fb346be5c371592cac49b42f0f32a3d94c92205"
+  },
+  {
+   "name": "element_class_nested_list",
+   "expect_code": 18,
+   "expect_outcome": "element_type",
+   "expect_field": "class",
+   "rule": "class's elements are strings",
+   "canaries": [],
+   "file": "c25_element_class_nested_list.json",
+   "file_sha256": "727c7dbb879c6a6b7d95a72d5bb71fda09e76fb318c52935c0cb35060f1e4c4d"
+  },
+  {
+   "name": "element_fields_involved_null",
+   "expect_code": 18,
+   "expect_outcome": "element_type",
+   "expect_field": "fields_involved",
+   "rule": "fields_involved's elements are strings",
+   "canaries": [],
+   "file": "c26_element_fields_involved_null.json",
+   "file_sha256": "42b776707c5e10c48856862a7cfbacae4321a55693eba9801c92c765e03ccc1a"
+  },
+  {
+   "name": "report_not_utf8",
+   "expect_code": 11,
+   "expect_outcome": "report_not_utf8",
+   "expect_field": null,
+   "rule": "UTF-8",
+   "canaries": [],
+   "file": "c27_report_not_utf8.json",
+   "file_sha256": "21f7d05063feec3c2a37e4b9c5f9485b38e0d0d53f2986525a4a7a75919fd8c8"
+  },
+  {
+   "name": "report_truncated",
+   "expect_code": 12,
+   "expect_outcome": "report_not_json",
+   "expect_field": null,
+   "rule": "one JSON document",
+   "canaries": [],
+   "file": "c28_report_truncated.json",
+   "file_sha256": "a401e64767b18734d53068c4740a96e7f31d4682fe28e45c6374ea61406916af"
+  },
+  {
+   "name": "report_trailing_data",
+   "expect_code": 12,
+   "expect_outcome": "report_not_json",
+   "expect_field": null,
+   "rule": "one JSON document",
+   "canaries": [],
+   "file": "c29_report_trailing_data.json",
+   "file_sha256": "fea35092db694198c1982ae6703539d46b0bc7d77a1224891879619637e302d1"
+  },
+  {
+   "name": "report_nan_literal",
+   "expect_code": 12,
+   "expect_outcome": "report_not_json",
+   "expect_field": null,
+   "rule": "I8: strict JSON",
+   "canaries": [],
+   "file": "c30_report_nan_literal.json",
+   "file_sha256": "d928ec813ba04a3da2892c5cf379c903c638cf82af8451fd578bd09c5eeb8596"
+  },
+  {
+   "name": "report_byte_order_mark",
+   "expect_code": 12,
+   "expect_outcome": "report_not_json",
+   "expect_field": null,
+   "rule": "I8: no byte order mark",
+   "canaries": [],
+   "file": "c31_report_byte_order_mark.json",
+   "file_sha256": "04c951129f4966358ab7c94fa214306423e8407aa114f165b62116f668f46338"
+  },
+  {
+   "name": "report_empty_file",
+   "expect_code": 12,
+   "expect_outcome": "report_not_json",
+   "expect_field": null,
+   "rule": "one JSON document",
+   "canaries": [],
+   "file": "c32_report_empty_file.json",
+   "file_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+   "name": "report_deep_nesting",
+   "expect_code": 12,
+   "expect_outcome": "report_not_json",
+   "expect_field": null,
+   "rule": "a pathological document fails closed",
+   "canaries": [],
+   "file": "c33_report_deep_nesting.json",
+   "file_sha256": "a424233baadccd66f816eefc25b8d44bb91216d9db55b5d20653c5927ac41990"
+  },
+  {
+   "name": "report_duplicate_key",
+   "expect_code": 13,
+   "expect_outcome": "report_duplicate_key",
+   "expect_field": null,
+   "rule": "I8: exact field set; a key may not appear twice",
+   "canaries": [],
+   "file": "c34_report_duplicate_key.json",
+   "file_sha256": "c8871370f44971c0a2d8ae71592628f066e18e7940ca674a550c2faddf5fdbe9"
+  },
+  {
+   "name": "report_top_level_array",
+   "expect_code": 14,
+   "expect_outcome": "report_not_object",
+   "expect_field": null,
+   "rule": "the report is an object",
+   "canaries": [],
+   "file": "c35_report_top_level_array.json",
+   "file_sha256": "4593369af7493cefc03c18ead2c3341c021c3f824fa19d80b943b5329c79ba78"
+  },
+  {
+   "name": "report_unreadable",
+   "expect_code": 10,
+   "expect_outcome": "report_unreadable",
+   "expect_field": null,
+   "rule": "the file must exist and be readable",
+   "canaries": [],
+   "file": "c36_report_unreadable.json",
+   "file_sha256": null,
+   "note": "this file deliberately does not exist"
+  },
+  {
+   "name": "schema_wrong_version",
+   "expect_code": 20,
+   "expect_outcome": "schema_value",
+   "expect_field": null,
+   "rule": "schema: a10-stage2-diagnosis-1",
+   "canaries": [],
+   "file": "c37_schema_wrong_version.json",
+   "file_sha256": "e6db3cec5f7a14e9dbf48314ff524fd8d2447af560078aa1bf2b3ecc37f83c11"
+  },
+  {
+   "name": "event_id_free_text",
+   "expect_code": 21,
+   "expect_outcome": "event_id_form",
+   "expect_field": null,
+   "rule": "event_id: E<yyyymmdd>-<n>",
+   "canaries": [
+    "ZQXCANARY03"
+   ],
+   "file": "c38_event_id_free_text.json",
+   "file_sha256": "b2dff1e5ad7dc439a880d124ed30f253e87144c698b9bff3b26be3a547c95534"
+  },
+  {
+   "name": "event_id_month_13",
+   "expect_code": 21,
+   "expect_outcome": "event_id_form",
+   "expect_field": null,
+   "rule": "I3: a real date",
+   "canaries": [],
+   "file": "c39_event_id_month_13.json",
+   "file_sha256": "cc4629300b5f1ed1377b9a9454285cd725d4c30b9d09b3fa779cad8b6ab40349"
+  },
+  {
+   "name": "event_id_february_30",
+   "expect_code": 21,
+   "expect_outcome": "event_id_form",
+   "expect_field": null,
+   "rule": "I3: a real date",
+   "canaries": [],
+   "file": "c40_event_id_february_30.json",
+   "file_sha256": "8d505cc1f724359ed0f06d740b80401e9d2d17521917bc581a89d468d7e2ecaa"
+  },
+  {
+   "name": "event_id_leading_zero",
+   "expect_code": 21,
+   "expect_outcome": "event_id_form",
+   "expect_field": null,
+   "rule": "I3: canonical n",
+   "canaries": [],
+   "file": "c41_event_id_leading_zero.json",
+   "file_sha256": "35f0c3392bfe0c5cb19ab7424e9932c8b9ab5be9f7709e398ca30882b292b21e"
+  },
+  {
+   "name": "event_id_fullwidth_digits",
+   "expect_code": 21,
+   "expect_outcome": "event_id_form",
+   "expect_field": null,
+   "rule": "I3: ASCII digits",
+   "canaries": [],
+   "file": "c42_event_id_fullwidth_digits.json",
+   "file_sha256": "8c9e1447127f6061564f2c3656dff5358c10a30297cd2169d8374a3b22d72059"
+  },
+  {
+   "name": "event_id_trailing_newline",
+   "expect_code": 21,
+   "expect_outcome": "event_id_form",
+   "expect_field": null,
+   "rule": "the whole value must match",
+   "canaries": [],
+   "file": "c43_event_id_trailing_newline.json",
+   "file_sha256": "a678255a917209221434bad06caebb146c034ca0a95c735fcdf381a2817331d5"
+  },
+  {
+   "name": "component_lowercase",
+   "expect_code": 22,
+   "expect_outcome": "component_value",
+   "expect_field": null,
+   "rule": "component: A10, A6 or both",
+   "canaries": [],
+   "file": "c44_component_lowercase.json",
+   "file_sha256": "0419eac2ee558ea77f65ae22f1b2f1e3ecf6fbd1c53dc3f444e0b50d215a42ec"
+  },
+  {
+   "name": "component_trailing_newline",
+   "expect_code": 22,
+   "expect_outcome": "component_value",
+   "expect_field": null,
+   "rule": "component: A10, A6 or both",
+   "canaries": [],
+   "file": "c45_component_trailing_newline.json",
+   "file_sha256": "5f0abc06bb1795c738e811e19407478195d460d2edf6eb8e5c29e4a27102b5f0"
+  },
+  {
+   "name": "class_letter_j",
+   "expect_code": 23,
+   "expect_outcome": "class_value",
+   "expect_field": null,
+   "rule": "class: A6.4's letters a to i",
+   "canaries": [],
+   "file": "c46_class_letter_j.json",
+   "file_sha256": "a9f7cf73c4d64450902084bd8bd9094a7d98593a66e4228c9c6e598da5291232"
+  },
+  {
+   "name": "class_parenthesized",
+   "expect_code": 23,
+   "expect_outcome": "class_value",
+   "expect_field": null,
+   "rule": "I4: bare letters",
+   "canaries": [],
+   "file": "c47_class_parenthesized.json",
+   "file_sha256": "81f828683440237b408037516649318d5c8da3b7662145d07c60eb38bad245f9"
+  },
+  {
+   "name": "class_uppercase",
+   "expect_code": 23,
+   "expect_outcome": "class_value",
+   "expect_field": null,
+   "rule": "class: letters a to i",
+   "canaries": [],
+   "file": "c48_class_uppercase.json",
+   "file_sha256": "c216ec6695aff120ab97706fb47760423dcf5657bde7bbb29985f1dce83aae97"
+  },
+  {
+   "name": "class_duplicate",
+   "expect_code": 24,
+   "expect_outcome": "class_duplicate",
+   "expect_field": null,
+   "rule": "I2: no repeats",
+   "canaries": [],
+   "file": "c49_class_duplicate.json",
+   "file_sha256": "7b70d666a51144b1f8382b3b137f143ddb77b07c2a7145d06b64eaccdd343ff5"
+  },
+  {
+   "name": "presence_free_text",
+   "expect_code": 25,
+   "expect_outcome": "presence_value",
+   "expect_field": null,
+   "rule": "presence: none, some, all or not_applicable",
+   "canaries": [
+    "ZQXCANARY04"
+   ],
+   "file": "c50_presence_free_text.json",
+   "file_sha256": "7c6024729b30d4082d2ba3f11fc17b6b3c058c2834d4cd5eb982dbb5364db1d4"
+  },
+  {
+   "name": "presence_count",
+   "expect_code": 25,
+   "expect_outcome": "presence_value",
+   "expect_field": null,
+   "rule": "presence is never a number (A6.3)",
+   "canaries": [],
+   "file": "c51_presence_count.json",
+   "file_sha256": "36f20e882e4057604ddaf99c2297e911db446058d1362c5a431acf7e8537420a"
+  },
+  {
+   "name": "fields_outside_set",
+   "expect_code": 26,
+   "expect_outcome": "fields_value",
+   "expect_field": null,
+   "rule": "fields_involved: drawn only from A6.6's set",
+   "canaries": [],
+   "file": "c52_fields_outside_set.json",
+   "file_sha256": "9cbdfec9d23d605b5d1cf3d44c08952031c4713ad3871a0972baa20df5bdb42a"
+  },
+  {
+   "name": "fields_prefix_only",
+   "expect_code": 26,
+   "expect_outcome": "fields_value",
+   "expect_field": null,
+   "rule": "fields_involved: drawn only from A6.6's set",
+   "canaries": [],
+   "file": "c53_fields_prefix_only.json",
+   "file_sha256": "539450e265bef00b4f07c4225d2fabaf355d075ea998c210db1f38d2c40d6682"
+  },
+  {
+   "name": "fields_canary",
+   "expect_code": 26,
+   "expect_outcome": "fields_value",
+   "expect_field": null,
+   "rule": "fields_involved: drawn only from A6.6's set",
+   "canaries": [
+    "ZQXCANARY05"
+   ],
+   "file": "c54_fields_canary.json",
+   "file_sha256": "4f75d50295ce2e0260cf21e7bf9a3152a5c262a9671c3115427fa7adb7ad6cbe"
+  },
+  {
+   "name": "fields_duplicate",
+   "expect_code": 27,
+   "expect_outcome": "fields_duplicate",
+   "expect_field": null,
+   "rule": "I2: no repeats",
+   "canaries": [],
+   "file": "c55_fields_duplicate.json",
+   "file_sha256": "03eb1ae1abfcb46eddd81634070c39cda5cfae42812ebaec4b85b76240932fc3"
+  },
+  {
+   "name": "clause_free_text",
+   "expect_code": 28,
+   "expect_outcome": "clause_form",
+   "expect_field": null,
+   "rule": "specification_clause: D:<n> or A<k>.<n>, optionally one letter",
+   "canaries": [],
+   "file": "c56_clause_free_text.json",
+   "file_sha256": "b7492e0050aeef2fead24ba38b877a38ccee4673dc14b489dd9c265922e769ee"
+  },
+  {
+   "name": "clause_lowercase",
+   "expect_code": 28,
+   "expect_outcome": "clause_form",
+   "expect_field": null,
+   "rule": "specification_clause's form",
+   "canaries": [],
+   "file": "c57_clause_lowercase.json",
+   "file_sha256": "561809fb1c161e2f5ab0ddb1b5b451b5f780b47aa08d46073472b685780f7b9a"
+  },
+  {
+   "name": "clause_leading_zero",
+   "expect_code": 28,
+   "expect_outcome": "clause_form",
+   "expect_field": null,
+   "rule": "I3: canonical n",
+   "canaries": [],
+   "file": "c58_clause_leading_zero.json",
+   "file_sha256": "ee7c546eadb1fdf55b4178b0b0920b675b6d8f1f3b0576cefb6fac6c30087223"
+  },
+  {
+   "name": "clause_two_letters",
+   "expect_code": 28,
+   "expect_outcome": "clause_form",
+   "expect_field": null,
+   "rule": "at most one letter",
+   "canaries": [],
+   "file": "c59_clause_two_letters.json",
+   "file_sha256": "92efa525b8cc80515b7a55a660756f40205c5eb0b7bc1a41397c9187eb738039"
+  },
+  {
+   "name": "clause_requirements_document",
+   "expect_code": 28,
+   "expect_outcome": "clause_form",
+   "expect_field": null,
+   "rule": "REQ is not in the specification set's forms",
+   "canaries": [],
+   "file": "c60_clause_requirements_document.json",
+   "file_sha256": "2c6e4d8c346115c5bea2c536c88d3bd5e897746d83e74e7c5f83d9916d50a96f"
+  },
+  {
+   "name": "clause_no_such_addendum",
+   "expect_code": 29,
+   "expect_outcome": "clause_not_found",
+   "expect_field": null,
+   "rule": "the clause exists in the specification set",
+   "canaries": [],
+   "file": "c61_clause_no_such_addendum.json",
+   "file_sha256": "426a613cb301e7062e20d37850351ed9c562d8765c9e61298eb8ec7abfd40b12"
+  },
+  {
+   "name": "clause_no_such_section",
+   "expect_code": 29,
+   "expect_outcome": "clause_not_found",
+   "expect_field": null,
+   "rule": "the clause exists in the specification set",
+   "canaries": [],
+   "file": "c62_clause_no_such_section.json",
+   "file_sha256": "76d1830c5edca258f5b241234cf21479d1173b422b6170d683884882b1646042"
+  },
+  {
+   "name": "clause_no_such_lettered_section",
+   "expect_code": 29,
+   "expect_outcome": "clause_not_found",
+   "expect_field": null,
+   "rule": "the clause exists in the specification set",
+   "canaries": [],
+   "file": "c63_clause_no_such_lettered_section.json",
+   "file_sha256": "46b3751f70415053c00a0143723d5729b0dbf1331ed3de48797426d231dfed35"
+  },
+  {
+   "name": "clause_past_draft_end",
+   "expect_code": 29,
+   "expect_outcome": "clause_not_found",
+   "expect_field": null,
+   "rule": "D:<n> exists when the draft has line n",
+   "canaries": [],
+   "file": "c64_clause_past_draft_end.json",
+   "file_sha256": "7187e2103192c06e89e5a7815a79a4abf4c1db0b09ae618b8e35dd3a18f57845"
+  },
+  {
+   "name": "clause_draft_line_with_letter",
+   "expect_code": 29,
+   "expect_outcome": "clause_not_found",
+   "expect_field": null,
+   "rule": "I5: the draft has no lettered clauses",
+   "canaries": [],
+   "file": "c65_clause_draft_line_with_letter.json",
+   "file_sha256": "cf7ea7d0019da9cc9d413a3065dc7e2005702f0cf6a03f928b8a9b35e1321b72"
+  },
+  {
+   "name": "location_free_text",
+   "expect_code": 30,
+   "expect_outcome": "location_form",
+   "expect_field": null,
+   "rule": "code_location: <build>/<file>:<line>",
+   "canaries": [],
+   "file": "c66_location_free_text.json",
+   "file_sha256": "2fdb0872c48db161ad1bde162302161eecbfb45f003524b88011fb7aa2967c77"
+  },
+  {
+   "name": "location_line_zero",
+   "expect_code": 30,
+   "expect_outcome": "location_form",
+   "expect_field": null,
+   "rule": "I3: canonical positive line",
+   "canaries": [],
+   "file": "c67_location_line_zero.json",
+   "file_sha256": "889c281ee32cfd1bade8cda39806af85325b238fb9557d16e4146b9038fd80c1"
+  },
+  {
+   "name": "location_no_line",
+   "expect_code": 30,
+   "expect_outcome": "location_form",
+   "expect_field": null,
+   "rule": "code_location: <build>/<file>:<line>",
+   "canaries": [],
+   "file": "c68_location_no_line.json",
+   "file_sha256": "fb66646b40151bca27931298ac1cc8a9aaed09acf15d8f21636c74e06a6774f2"
+  },
+  {
+   "name": "location_unknown_build",
+   "expect_code": 31,
+   "expect_outcome": "location_file",
+   "expect_field": null,
+   "rule": "a file in the freeze record's source list",
+   "canaries": [],
+   "file": "c69_location_unknown_build.json",
+   "file_sha256": "71b44145abcd67879ae13715b92b900de48381eb1484f3a43a4b9da6872b7459"
+  },
+  {
+   "name": "location_other_builds_file",
+   "expect_code": 31,
+   "expect_outcome": "location_file",
+   "expect_field": null,
+   "rule": "a file in that build's source list",
+   "canaries": [],
+   "file": "c70_location_other_builds_file.json",
+   "file_sha256": "b566a09136ba87912b3c469f7f3ede567cf98d1f5e83e97845e8129ccdc1b6bd"
+  },
+  {
+   "name": "location_tool_file",
+   "expect_code": 31,
+   "expect_outcome": "location_file",
+   "expect_field": null,
+   "rule": "I6: tools are not in the source list",
+   "canaries": [],
+   "file": "c71_location_tool_file.json",
+   "file_sha256": "f3ef265b75f8214835d58bac8ae4854d450a07383bb89710fb8bcf631ef26a0e"
+  },
+  {
+   "name": "location_shared_module",
+   "expect_code": 31,
+   "expect_outcome": "location_file",
+   "expect_field": null,
+   "rule": "I6: shared v3 modules are not in the source list",
+   "canaries": [],
+   "file": "c72_location_shared_module.json",
+   "file_sha256": "57d228574486e789738fe8f6b1a6d4ede94ab05f9be9f437158345ba7249b49b"
+  },
+  {
+   "name": "location_package_folder_as_build",
+   "expect_code": 31,
+   "expect_outcome": "location_file",
+   "expect_field": null,
+   "rule": "I6: <build> is A or B",
+   "canaries": [],
+   "file": "c73_location_package_folder_as_build.json",
+   "file_sha256": "c25f3fdc8a13b5d050e2cdae83ed0cf6d47aa65ba0d994bd452284e4b91485a8"
+  },
+  {
+   "name": "location_canary",
+   "expect_code": 31,
+   "expect_outcome": "location_file",
+   "expect_field": null,
+   "rule": "a file in the freeze record's source list",
+   "canaries": [
+    "ZQXCANARY06"
+   ],
+   "file": "c74_location_canary.json",
+   "file_sha256": "887f331c57e0d2e4ff724878efaa2c28382d0e0c0e3912820d2ded17a921053a"
+  },
+  {
+   "name": "location_past_end",
+   "expect_code": 32,
+   "expect_outcome": "location_line",
+   "expect_field": null,
+   "rule": "that line present",
+   "canaries": [],
+   "file": "c75_location_past_end.json",
+   "file_sha256": "0586d457ac10dc28508911ee54a1e945f8ce06eb03862739a4a5c59018e9039c"
+  }
+ ]
+}

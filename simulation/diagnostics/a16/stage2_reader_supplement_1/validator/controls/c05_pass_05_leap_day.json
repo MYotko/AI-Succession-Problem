@@ -1,0 +1,16 @@
+{
+ "schema": "a10-stage2-diagnosis-1",
+ "event_id": "E20960229-7",
+ "component": "A6",
+ "class": [
+  "f",
+  "b"
+ ],
+ "presence": "some",
+ "fields_involved": [
+  "final_population",
+  "diagnostics.allocation_evaluated"
+ ],
+ "specification_clause": "A10.3d",
+ "code_location": "B/labels.py:1"
+}
