@@ -79,3 +79,30 @@ carries DRAFT.
 
 
 **The blind comparison** of the two readers' values, run before anyone opened them, prints and stores counts and key names only, never a value: `blind_compare_stage1.json`, SHA-256 `30070d63200c93435b28a53504bfef3ac73c9c3a84cee51d4f3bdb55ebff651a`. It is published with the reading.
+
+## 3. The stage 2 sealed readings, A10 and A6 (committed before they are opened)
+
+**The seal record:** `SEAL_RECORD_item43.json`, SHA-256 `60d4f622fbb19222dbd7652547de0bb61de9ba3e759d1f2c63fc057f637684e3`, written on 2026-12-06 before any output was opened. It binds the run's go, the reader checkout, both reader identities, the two operator documents, the collected inputs, both verifications, every output file's SHA-256, the comparison verdicts and the hash list below. The record itself is published with the readings.
+
+**The hash list:** `HASHES_final.txt`, SHA-256 `531d0914820feabd20fcac1b2b15d935ede77da5f4aef7d7cfb5910fb5e56756`. It lists every file the run wrote, outputs and logs, by SHA-256 and path, without sizes.
+
+**The readers.** Two readers, built independently from commit `33816e9ea16f17e69747319b540743dd9ab65876` (tree `2030aa0bded3c21b7a23350b397ed6713e4c6585`, code identity `93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da`), each run twice on the same registered inputs. The run was made under the frozen reader record (`FREEZE_RECORD.json` `6d2262fe596538c92b90a58d015e7c5d51064694dd79e1346b764724f467c705`, `FREEZE_RECORD.md` `d8ff0f9fe8ba0cfedafd828b21829417cb2831136c6b86a18afb0c0747603f7d`) and its supplement 1 (`FREEZE_RECORD_SUPPLEMENT_1.json` `cd0930272bc04b663e3ce7aaf4ec1f248cbd233b41afe6005055054b9587112b`), which the go names. Each reader's two runs are byte-identical, so one seal per reader and component is listed.
+
+| Component | Reader A (identity `1c0fca4593af45918d405508cdab9ac01632bec50df97a762ae119f9adffea1d`) | Reader B (identity `2ad63b7a9b07abb43309b656085890de32b752946be66ac5c2a7672f62bc72db`) |
+|---|---|---|
+| A10 | `a0e52f2c2b407e97903b3228b3199b939d515c52fa9bc66910b0685970001e88` | `c81e29c3b285f48b3e5b86e61c3d9028597acb4cb00086ca04a60f226f86e934` |
+| A6 | `70fe287dafdf65fe639d6d338bb3bcb7e5c61d1de81de73c98b676c2c6888fbf` | `3096c11e9b91b215a690f01b107876580712751a8e5c16b73e037aebc98d6ddb` |
+
+Each `SEAL.json` binds its component's output files by SHA-256.
+
+**The comparisons,** all run before anything was opened, print and store verdicts only:
+- each build's first and second runs: identical, both builds, both components;
+- the blind comparison of the two readers' values: identical, both comparison tools, both components;
+- contributing runs, quantities and per-run incidence: identical across builds, both components;
+- the redundant channel: `values.json` SHA-256 equal across builds, both components;
+- the two collections of the inputs: identical;
+- the negative controls: passed before and after.
+
+**The inputs.** The operator's two documents, `inputs.json` `c5330bd38211193df0139c0b0e52948e3d2c816ef5207490134220b82a60899a` and `AUTHORIZED_HASHES_STAGE2.json` `f7d617940947533aab3e1e835ae02e4a02ea95f81d19bbc6332b998c0218cc5d`, and the collection `collection.json` `7cffc9a1d92d74c1558c6b955a15111b6330b469e4e29a524317bbcbfb1941d8`.
+
+**Not listed, and why.** As the stage 2 reader specification sets out (section 5.8), each output file is bound through its `SEAL.json` and the hash list rather than listed one by one, and no sizes are given. A size, or the hash of a short file, could carry an outcome before opening. Everything listed here can be checked against the files when the readings are published.
