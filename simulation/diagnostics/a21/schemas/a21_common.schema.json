@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a21-records:common:1",
+  "title": "A21 records: shared definitions",
+  "description": "Definitions shared by the three A21 records (eligibility ledger, correction log, review queue). Status, reason and phase-state strings are taken by reference from the A20 ledger's committed common.schema.json and are never restated here. A record file holds exactly canonical(envelope) + LF, as LEDGER_DESIGN.md section 3 defines it.",
+  "$defs": {
+    "family": {
+      "enum": [
+        "crowding",
+        "sigma_squared_x10",
+        "sigma_squared_x0.1"
+      ]
+    },
+    "element": {
+      "enum": [
+        "kernel certification",
+        "publication identity",
+        "plan and source identity",
+        "freeze",
+        "probe root",
+        "calibration identity",
+        "calibration chain",
+        "crowding kernel",
+        "cost strata",
+        "prospective seed audit",
+        "standalone range audit"
+      ]
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "reviewer": {
+      "allOf": [
+        {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        {
+          "properties": {
+            "role": {
+              "const": "correction_reviewer"
+            }
+          }
+        }
+      ]
+    },
+    "a20_common_binding": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "const": "simulation/diagnostics/a20/ledger/schemas/common.schema.json"
+        },
+        "sha256": {
+          "const": "d67f80976449904980cd7217f59e4c97fde597cd2d41c8af02ff90cae6e3ba83"
+        }
+      },
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "a21_binding": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "const": "simulation/diagnostics/a21/A21_VARIANT_LABELS.md"
+        },
+        "sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "adoption": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "commit": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/git_object"
+                },
+                "external_adoption_record_sha256": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                }
+              },
+              "required": [
+                "commit",
+                "external_adoption_record_sha256"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "path",
+        "sha256",
+        "adoption"
+      ],
+      "additionalProperties": false
+    },
+    "side_status": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/assessment_status"
+        },
+        "reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/not_assessed_reason"
+            }
+          ]
+        },
+        "phase_state": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/phase_state"
+            }
+          ]
+        }
+      },
+      "required": [
+        "status",
+        "reason",
+        "phase_state"
+      ],
+      "additionalProperties": false
+    },
+    "classification": {
+      "type": "object",
+      "properties": {
+        "stop_class": {
+          "enum": [
+            "resumable interruption",
+            "restoration or repeat before any draw",
+            "terminal integrity failure",
+            "terminal execution failure",
+            "ceiling or projection end",
+            "undetermined"
+          ]
+        },
+        "category": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "enum": [
+                "loss of host",
+                "loss of power",
+                "loss of network",
+                "loss of coordinator",
+                "loss of worker",
+                "operator interruption",
+                "memory wait",
+                "worker killed for memory",
+                "mode change",
+                "failed operational gate repaired under 13.3",
+                "deployed input restored to its exact authenticated bytes",
+                "gate repeated after operational repair",
+                "registered prepare repeated",
+                "verified seed collision",
+                "out-of-range flow, value or bin",
+                "failed plan audit predicate",
+                "failed plan range audit predicate other than a range value",
+                "wrong-family calibration",
+                "calibration loader failure that cannot be restored",
+                "nondeterminism mismatch in the recheck",
+                "plan carries a settings override",
+                "completeness or identity defect at or after the completion gate",
+                "mismatch in the authenticated scientific inputs",
+                "completed label job used unauthenticated bytes",
+                "latched halt, cause outside 13.2",
+                "projection refusal not cured in time",
+                "dispatch stop reached with jobs or rechecks outstanding after the drain"
+              ]
+            }
+          ]
+        },
+        "latched_halt": {
+          "type": "boolean"
+        },
+        "phase_state": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/phase_state"
+            }
+          ]
+        },
+        "evidence_sha256": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "classified_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        }
+      },
+      "required": [
+        "stop_class",
+        "category",
+        "latched_halt",
+        "phase_state",
+        "evidence_sha256",
+        "classified_utc"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

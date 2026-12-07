@@ -1,0 +1,67 @@
+[
+  {
+    "case": "remedied_family_with_unapproved_proposal",
+    "expect": null,
+    "expect_also": null,
+    "expect_kind": "pass",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "excluded_family_with_second_unapproved_proposal",
+    "expect": null,
+    "expect_also": null,
+    "expect_kind": "pass",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "excluded_family_separately_commissioned",
+    "expect": null,
+    "expect_also": null,
+    "expect_kind": "pass",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "exclusion_superseded_before_adoption",
+    "expect": null,
+    "expect_also": null,
+    "expect_kind": "pass",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "excluded_family_whose_preparation_began",
+    "expect": null,
+    "expect_also": null,
+    "expect_kind": "pass",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "review_queue.v0001.json"
+    ]
+  }
+]

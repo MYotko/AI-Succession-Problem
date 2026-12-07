@@ -1,0 +1,285 @@
+{
+  "created_utc": null,
+  "created_by_role": null,
+  "created_by_session": null,
+  "schema_commit": null,
+  "a21_sha256": null,
+  "eligibility_ledger_owner": null,
+  "correction_log_owner": null,
+  "review_queue_owner": null,
+  "eligibility_ledger_families": [
+    {
+      "family": "crowding",
+      "elements": [
+        {
+          "element": "kernel certification",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "publication identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "plan and source identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "freeze",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "probe root",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "calibration identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "calibration chain",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "crowding kernel",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "cost strata",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "prospective seed audit",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "standalone range audit",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        }
+      ],
+      "determination": null,
+      "a20_reason": null,
+      "predicate_elements": [],
+      "exclusions": [],
+      "post_adoption_defects": [],
+      "discretionary_decisions": [],
+      "demotions": [],
+      "closure": null
+    },
+    {
+      "family": "sigma_squared_x10",
+      "elements": [
+        {
+          "element": "kernel certification",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "publication identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "plan and source identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "freeze",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "probe root",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "calibration identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "calibration chain",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "crowding kernel",
+          "result": "not applicable",
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "cost strata",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "prospective seed audit",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "standalone range audit",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        }
+      ],
+      "determination": null,
+      "a20_reason": null,
+      "predicate_elements": [],
+      "exclusions": [],
+      "post_adoption_defects": [],
+      "discretionary_decisions": [],
+      "demotions": [],
+      "closure": null
+    },
+    {
+      "family": "sigma_squared_x0.1",
+      "elements": [
+        {
+          "element": "kernel certification",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "publication identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "plan and source identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "freeze",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "probe root",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "calibration identity",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "calibration chain",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "crowding kernel",
+          "result": "not applicable",
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "cost strata",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "prospective seed audit",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        },
+        {
+          "element": "standalone range audit",
+          "result": null,
+          "evidence_sha256": null,
+          "checked_utc": null,
+          "checked_by": null
+        }
+      ],
+      "determination": null,
+      "a20_reason": null,
+      "predicate_elements": [],
+      "exclusions": [],
+      "post_adoption_defects": [],
+      "discretionary_decisions": [],
+      "demotions": [],
+      "closure": null
+    }
+  ],
+  "correction_log_entries": [],
+  "review_queue_items": [],
+  "eligibility_ledger_external_records": []
+}

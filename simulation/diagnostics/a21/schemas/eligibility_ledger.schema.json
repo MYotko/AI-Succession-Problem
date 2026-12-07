@@ -1,0 +1,496 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a21-records:eligibility-ledger:1",
+  "title": "A21 eligibility ledger (A21 items 2 to 4, 14.3; A20 item 7)",
+  "description": "Every published variant family, covered or not: each element of A21 item 3 with its pass or refusal, evidence hash, date and who ran the check; each proposed exclusion with its review; post-adoption defects of covered families with their item 13 category; cancellation, omission, demotion and breach records (items 13.2, 14.3, 18.1); each family's closure and the campaign's close (Definitions). The evidence hash of the kernel certification element is the seal SHA-256 of one sealed bundle record that names both kernel certification reports (item 4.1). No entry carries a sealed figure: an entry names sealed material by category and binds evidence by hash (item 15.9).",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "element_record": {
+      "type": "object",
+      "properties": {
+        "element": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/element"
+        },
+        "result": {
+          "enum": [
+            null,
+            "pass",
+            "refusal",
+            "not applicable"
+          ]
+        },
+        "evidence_sha256": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+            }
+          ]
+        },
+        "checked_utc": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+            }
+          ]
+        },
+        "checked_by": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+            }
+          ]
+        }
+      },
+      "required": [
+        "element",
+        "result",
+        "evidence_sha256",
+        "checked_utc",
+        "checked_by"
+      ],
+      "additionalProperties": false
+    },
+    "exclusion": {
+      "type": "object",
+      "properties": {
+        "exclusion_id": {
+          "type": "string",
+          "pattern": "^EX-[0-9]{4,}$"
+        },
+        "failed_element": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/element"
+        },
+        "evidence_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        },
+        "dated_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "cause": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "earlier_discretionary_decision": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        },
+        "remedies_available": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+          },
+          "uniqueItems": true
+        },
+        "review": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "reviewer": {
+                  "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/reviewer"
+                },
+                "reviewed_utc": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+                },
+                "justification_review": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                },
+                "remedy_review": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+                },
+                "outcome": {
+                  "enum": [
+                    "approved",
+                    "unresolved"
+                  ]
+                }
+              },
+              "required": [
+                "reviewer",
+                "reviewed_utc",
+                "justification_review",
+                "remedy_review",
+                "outcome"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "exclusion_id",
+        "failed_element",
+        "evidence_sha256",
+        "dated_utc",
+        "cause",
+        "earlier_discretionary_decision",
+        "remedies_available",
+        "review"
+      ],
+      "additionalProperties": false
+    },
+    "defect": {
+      "type": "object",
+      "properties": {
+        "defect_id": {
+          "type": "string",
+          "pattern": "^DF-[0-9]{4,}$"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "summary": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "evidence_sha256": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "correction_log_entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "classification": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/classification"
+            }
+          ]
+        }
+      },
+      "required": [
+        "defect_id",
+        "recorded_utc",
+        "summary",
+        "evidence_sha256",
+        "correction_log_entry_id",
+        "classification"
+      ],
+      "additionalProperties": false
+    },
+    "discretionary_decision": {
+      "type": "object",
+      "properties": {
+        "act": {
+          "enum": [
+            "cancellation",
+            "omission"
+          ]
+        },
+        "decided_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "reason": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "preparation_had_begun": {
+          "type": "boolean"
+        },
+        "resulting_side_status": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/side_status"
+        },
+        "reading_or_assessment_result_accessed": {
+          "type": "boolean"
+        },
+        "decision_id": {
+          "type": "string",
+          "pattern": "^DD-[0-9]{4,}$"
+        },
+        "correction_log_entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        }
+      },
+      "required": [
+        "act",
+        "decided_utc",
+        "reason",
+        "preparation_had_begun",
+        "resulting_side_status",
+        "reading_or_assessment_result_accessed",
+        "decision_id",
+        "correction_log_entry_id"
+      ],
+      "additionalProperties": false
+    },
+    "demotion": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "enum": [
+            "reading or assessment result accessed",
+            "reduced scope opened without completing the cancelled or omitted family"
+          ]
+        },
+        "preparation_had_begun": {
+          "type": "boolean"
+        },
+        "resulting_side_status": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/side_status"
+        },
+        "demotion_id": {
+          "type": "string",
+          "pattern": "^DM-[0-9]{4,}$"
+        },
+        "decision_id": {
+          "type": "string",
+          "pattern": "^DD-[0-9]{4,}$"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "correction_log_entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        }
+      },
+      "required": [
+        "basis",
+        "preparation_had_begun",
+        "resulting_side_status",
+        "demotion_id",
+        "decision_id",
+        "recorded_utc",
+        "correction_log_entry_id"
+      ],
+      "additionalProperties": false
+    },
+    "closure": {
+      "type": "object",
+      "properties": {
+        "disposition": {
+          "enum": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        "closed_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "reviewer_record_sha256": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+        }
+      },
+      "required": [
+        "disposition",
+        "closed_utc",
+        "reviewer_record_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "family_entry": {
+      "type": "object",
+      "properties": {
+        "family": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/family"
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element_record"
+          },
+          "minItems": 11,
+          "maxItems": 11
+        },
+        "determination": {
+          "enum": [
+            null,
+            "eligible",
+            "excluded",
+            "unresolved"
+          ]
+        },
+        "a20_reason": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/not_assessed_reason"
+            }
+          ]
+        },
+        "predicate_elements": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/element"
+          },
+          "uniqueItems": true
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/exclusion"
+          }
+        },
+        "post_adoption_defects": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/defect"
+          }
+        },
+        "discretionary_decisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/discretionary_decision"
+          }
+        },
+        "demotions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/demotion"
+          }
+        },
+        "closure": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/closure"
+            }
+          ]
+        }
+      },
+      "required": [
+        "family",
+        "elements",
+        "determination",
+        "a20_reason",
+        "predicate_elements",
+        "exclusions",
+        "post_adoption_defects",
+        "discretionary_decisions",
+        "demotions",
+        "closure"
+      ],
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "a21-eligibility-ledger-1"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "record_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_version"
+        },
+        "previous_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "created_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "record_owner": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "schema_binding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/schema_binding"
+        },
+        "a20_common": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/a20_common_binding"
+        },
+        "a20": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_binding"
+        },
+        "a21": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/a21_binding"
+        },
+        "external_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+          }
+        },
+        "families": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/family_entry"
+          },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "campaign_close": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "closed_utc": {
+                  "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+                }
+              },
+              "required": [
+                "closed_utc"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "schema",
+        "fixture",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "created_by",
+        "record_owner",
+        "schema_binding",
+        "a20_common",
+        "a20",
+        "a21",
+        "external_records",
+        "families",
+        "campaign_close"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

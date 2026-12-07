@@ -1,0 +1,59 @@
+[
+  {
+    "case": "adopted_over_an_unresolved_family",
+    "expect": "the adoption was made over a ledger that the adoption gate forbids",
+    "expect_also": "recorded as unresolved in a version that names the adoption",
+    "expect_kind": "breach",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "unresolved_review_later_approved",
+    "expect": "an unresolved question is resolved as an exclusion after adoption under item 4.3",
+    "expect_also": "the adoption was made over a ledger that the adoption gate forbids",
+    "expect_kind": "breach",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "unreviewed_exclusion_later_approved",
+    "expect": "an unresolved question is resolved as an exclusion after adoption under item 4.3",
+    "expect_also": "one the reviewer approved under item 4 before the adoption commit",
+    "expect_kind": "breach",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  }
+]

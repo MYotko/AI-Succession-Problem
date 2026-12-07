@@ -1,0 +1,639 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a21-records:correction-log:1",
+  "title": "A21 correction log (A21 items 4.5, 13.3, 14.3, 15.8, 21; A20 item 7)",
+  "description": "Append-only entries: exploratory checks, declined or deferred follow-ups and correction records as A20 item 7 requires, and the entries A21 adds: post-adoption defects, restorations, repeats and retries, discretionary cancellations or omissions, unauthorized access, and the reviewer's reviews. It also holds the item 13 failure classifications and the demotion and breach records of item 14.3, which are kept here and in the eligibility ledger (items 13.2, 14.3, 18.1). No entry carries a sealed figure: an entry names sealed material by category and binds evidence by hash (item 15.9).",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "exploratory_check": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "exploratory check"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "request_or_trigger": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "scope": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "attempts": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+          }
+        },
+        "failures": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "outcome": {
+                "enum": [
+                  "favourable",
+                  "null",
+                  "adverse"
+                ]
+              },
+              "adverse_state": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/adverse_evidence/properties/state"
+                  }
+                ]
+              },
+              "summary_ref": {
+                "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+              },
+              "evidence_sha256": {
+                "oneOf": [
+                  {
+                    "type": "null"
+                  },
+                  {
+                    "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "outcome",
+              "adverse_state",
+              "summary_ref",
+              "evidence_sha256"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "request_or_trigger",
+        "scope",
+        "attempts",
+        "failures",
+        "results"
+      ],
+      "additionalProperties": false
+    },
+    "follow_up": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "declined or deferred follow-up"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "follow_up": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "disposition": {
+          "enum": [
+            "declined",
+            "deferred"
+          ]
+        },
+        "reason": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "follow_up",
+        "disposition",
+        "reason"
+      ],
+      "additionalProperties": false
+    },
+    "correction": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "correction"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "proposition": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "prior_support": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "current_support": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "reason": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "consequence": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "proposition",
+        "prior_support",
+        "current_support",
+        "reason",
+        "consequence"
+      ],
+      "additionalProperties": false
+    },
+    "post_adoption_defect": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "post-adoption defect"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "family": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/family"
+        },
+        "ledger_defect_id": {
+          "type": "string",
+          "pattern": "^DF-[0-9]{4,}$"
+        },
+        "summary": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "evidence_sha256": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "family",
+        "ledger_defect_id",
+        "summary",
+        "evidence_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "failure_classification": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "failure classification"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "family": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/family"
+        },
+        "ledger_defect_id": {
+          "type": "string",
+          "pattern": "^DF-[0-9]{4,}$"
+        },
+        "classification": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/classification"
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "family",
+        "ledger_defect_id",
+        "classification"
+      ],
+      "additionalProperties": false
+    },
+    "restoration_repeat_retry": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "restoration, repeat or retry"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "family": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/family"
+        },
+        "action": {
+          "enum": [
+            "restoration",
+            "repeat",
+            "retry"
+          ]
+        },
+        "subject": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "evidence_sha256": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "family",
+        "action",
+        "subject",
+        "evidence_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "cancellation_or_omission": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "discretionary cancellation or omission"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "family": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/family"
+        },
+        "act": {
+          "enum": [
+            "cancellation",
+            "omission"
+          ]
+        },
+        "decided_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "reason": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "preparation_had_begun": {
+          "type": "boolean"
+        },
+        "resulting_side_status": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/side_status"
+        },
+        "reading_or_assessment_result_accessed": {
+          "type": "boolean"
+        },
+        "ledger_decision_id": {
+          "type": "string",
+          "pattern": "^DD-[0-9]{4,}$"
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "family",
+        "act",
+        "decided_utc",
+        "reason",
+        "preparation_had_begun",
+        "resulting_side_status",
+        "reading_or_assessment_result_accessed",
+        "ledger_decision_id"
+      ],
+      "additionalProperties": false
+    },
+    "demotion_or_breach": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "demotion or breach record"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "family": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/family"
+        },
+        "basis": {
+          "enum": [
+            "reading or assessment result accessed",
+            "reduced scope opened without completing the cancelled or omitted family"
+          ]
+        },
+        "preparation_had_begun": {
+          "type": "boolean"
+        },
+        "resulting_side_status": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/side_status"
+        },
+        "ledger_demotion_id": {
+          "type": "string",
+          "pattern": "^DM-[0-9]{4,}$"
+        },
+        "ledger_decision_id": {
+          "type": "string",
+          "pattern": "^DD-[0-9]{4,}$"
+        },
+        "cancellation_entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "family",
+        "basis",
+        "preparation_had_begun",
+        "resulting_side_status",
+        "ledger_demotion_id",
+        "ledger_decision_id",
+        "cancellation_entry_id"
+      ],
+      "additionalProperties": false
+    },
+    "unauthorized_access": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "unauthorized access"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "occurred_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "party": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "material_category": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "occurred_utc",
+        "party",
+        "material_category"
+      ],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "kind": {
+          "const": "review"
+        },
+        "recorded_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "recorded_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "of_entry_id": {
+          "type": "string",
+          "pattern": "^CL-[0-9]{4,}$"
+        },
+        "reviewer": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/reviewer"
+        },
+        "reviewed_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "finding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "evidence_sha256": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+          },
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "entry_id",
+        "kind",
+        "recorded_utc",
+        "recorded_by",
+        "of_entry_id",
+        "reviewer",
+        "reviewed_utc",
+        "finding",
+        "evidence_sha256"
+      ],
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "a21-correction-log-1"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "record_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_version"
+        },
+        "previous_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "created_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "record_owner": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "schema_binding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/schema_binding"
+        },
+        "a20_common": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/a20_common_binding"
+        },
+        "a20": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_binding"
+        },
+        "a21": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/a21_binding"
+        },
+        "external_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+          }
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "oneOf": [
+              {
+                "$ref": "#/$defs/exploratory_check"
+              },
+              {
+                "$ref": "#/$defs/follow_up"
+              },
+              {
+                "$ref": "#/$defs/correction"
+              },
+              {
+                "$ref": "#/$defs/post_adoption_defect"
+              },
+              {
+                "$ref": "#/$defs/failure_classification"
+              },
+              {
+                "$ref": "#/$defs/restoration_repeat_retry"
+              },
+              {
+                "$ref": "#/$defs/cancellation_or_omission"
+              },
+              {
+                "$ref": "#/$defs/demotion_or_breach"
+              },
+              {
+                "$ref": "#/$defs/unauthorized_access"
+              },
+              {
+                "$ref": "#/$defs/review"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "fixture",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "created_by",
+        "record_owner",
+        "schema_binding",
+        "a20_common",
+        "a20",
+        "a21",
+        "external_records",
+        "entries"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

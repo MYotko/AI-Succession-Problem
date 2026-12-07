@@ -1,0 +1,3704 @@
+[
+  {
+    "case": "seal_tamper",
+    "expect": "seal does not verify",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "not_canonical",
+    "expect": "not in sealed canonical form",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "duplicate_json_key",
+    "expect": "cannot be read as strict JSON",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "envelope_extra_key",
+    "expect": "envelope must hold exactly payload and sha256",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "unknown_payload_key",
+    "expect": "key not allowed: extra",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "unknown_record_type",
+    "expect": "names no A21 record type",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "a20_binding_changed",
+    "expect": "$.payload.a20: differs from the required constant",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "a20_common_pin_changed",
+    "expect": "$.payload.a20_common.sha256: differs from the required constant",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "version_one_with_predecessor",
+    "expect": "record_version 1 exactly when previous_version is null",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "predecessor_not_adjacent",
+    "expect": "previous_version must be the immediately preceding version",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "file_name_wrong_stem",
+    "expect": "file name must be review_queue.vNNNN.json",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "file_name_wrong_version",
+    "expect": "the file name's version differs from record_version",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "correction_log.v0007.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "schema_binding_wrong_path",
+    "expect": "schema_binding.path must name",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "schema_binding_wrong_hash",
+    "expect": "schema_binding.sha256 differs from the schema file",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "adoption_named_in_first_version",
+    "expect": "cannot name the adoption commit or the external",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "adoption_version_binds_another_a21_text",
+    "expect": "binds the same A21 file as the version current at adoption",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "actor_role_outside_a20",
+    "expect": "created_by.role: not one of the allowed values",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "reviewer_role_not_correction_reviewer",
+    "expect": "responsible_reviewer.role: differs from the required constant",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_link_broken",
+    "expect": "previous_version does not bind the preceding version's seal and file",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_file_hash_broken",
+    "expect": "previous_version does not bind the preceding version's seal and file",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "same_version_twice",
+    "expect": "two documents claim the same record version (write-once)",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "alt/eligibility_ledger.v0002.json",
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "created_before_predecessor",
+    "expect": "a later version is not created before its predecessor",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "adoption_binding_changed",
+    "expect": "the adoption binding, once recorded, is kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_gap",
+    "expect": "version gap; chain not checked across it",
+    "expect_also": null,
+    "expect_kind": "unchecked",
+    "at_adoption": false,
+    "files": [
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_start_missing",
+    "expect": "earlier versions not supplied",
+    "expect_also": null,
+    "expect_kind": "unchecked",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "ledger_families_out_of_order",
+    "expect": "the three published variant families, once each",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "ledger_elements_out_of_order",
+    "expect": "the eleven elements of item 3, once each, in item order",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "element_pass_without_evidence",
+    "expect": "a pass or refusal has its evidence hash, its date and who",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "element_unrecorded_with_evidence",
+    "expect": "carries no evidence, date or checker",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "element_not_applicable_misused",
+    "expect": "only the crowding kernel element, on a sigma family",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "crowding_kernel_on_sigma_family",
+    "expect": "the crowding kernel element applies to crowding only",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "element_checked_after_its_version",
+    "expect": "an element's check is dated no later than the version",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "undetermined_family_after_adoption",
+    "expect": "coverage is fixed at adoption: every family",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "eligible_with_a_refusal",
+    "expect": "eligible only if every element of item 3 passed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "all_passed_but_not_eligible",
+    "expect": "a family whose every element passed is eligible",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "excluded_without_approved_exclusion",
+    "expect": "a proposed exclusion that the reviewer approved",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "approved_exclusion_not_excluded",
+    "expect": "an approved exclusion that rests on a refusal makes the family excluded",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "excluded_without_reason",
+    "expect": "one and not both: its not-assessed reason, or for a family whose preparation began",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "excluded_without_predicate",
+    "expect": "one and not both: its not-assessed reason, or for a family whose preparation began",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "excluded_with_a_reason_and_a_bound_status",
+    "expect": "one and not both: its not-assessed reason, or for a family whose preparation began",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "prepared_status_bound_twice",
+    "expect": "a family's A20 status is bound once",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "prepared_status_bound_for_a_covered_family",
+    "expect": "or binds an A20 status here",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "prepared_status_with_a_phase_state_outside_a20",
+    "expect": "labelled as an A20 status binding",
+    "expect_also": "one and not both: its not-assessed reason, or for a family whose preparation began",
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "prepared_status_with_another_status",
+    "expect": "labelled as an A20 status binding",
+    "expect_also": "one and not both: its not-assessed reason, or for a family whose preparation began",
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "prepared_status_of_an_unknown_family",
+    "expect": "labelled as an A20 status binding",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "prepared_status_returned_to_a_reason",
+    "expect": "is not returned to a not-assessed reason",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "prepared_status_reset_after_a_remedy",
+    "expect": "is not returned to a not-assessed reason",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "prepared_status_reset_after_further_versions",
+    "expect": "is not returned to a not-assessed reason",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "eligibility_ledger.v0005.json",
+      "eligibility_ledger.v0006.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "cancellation_says_not_begun_after_a_bound_status",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json"
+    ]
+  },
+  {
+    "case": "closure_dropped_while_the_exclusion_stands",
+    "expect": "a recorded closure is kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "closure_dropped_while_a_second_exclusion_stands",
+    "expect": "a recorded closure is kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "closure_changed_when_the_exclusion_is_remedied",
+    "expect": "a recorded closure is kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "closed_exclusion_remedied_by_an_earlier_check",
+    "expect": "is superseded by a pass of that element dated no earlier than the approval",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "campaign_close_dropped_without_a_superseded_closure",
+    "expect": "the recorded close of the campaign is kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "campaign_close_kept_over_a_superseded_closure",
+    "expect": "recorded exactly when all three families' closures are",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "kernel_reason_without_kernel_predicate",
+    "expect": "the kernel-certification reason is used exactly",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "predicate_names_a_passed_element",
+    "expect": "the predicate names an element that passed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "predicate_differs_from_exclusion",
+    "expect": "predicate is the failed element of its approved exclusion",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "eligible_family_with_reason",
+    "expect": "only an excluded or unresolved family carries an A20 reason",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "exclusion_proposed_after_adoption",
+    "expect": "no new exclusion is proposed after adoption",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "exclusion_outcome_outside_draft_4",
+    "expect": "review.outcome: not one of the allowed values",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "exclusion_reviewed_before_proposed",
+    "expect": "the review follows the proposal",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "approved_exclusion_on_passed_element",
+    "expect": "rests on an element recorded as a refusal",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "approved_exclusion_superseded_by_an_earlier_check",
+    "expect": "is superseded by a pass of that element dated no earlier than the approval",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "superseded_exclusion_still_called_excluded",
+    "expect": "a family whose every element passed is eligible",
+    "expect_also": "a proposed exclusion that the reviewer approved",
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "exclusion_superseded_after_adoption",
+    "expect": "element records are fixed at adoption",
+    "expect_also": "a recorded closure is kept unchanged",
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "ledger_duplicate_identifier",
+    "expect": "duplicate identifier in the ledger",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "defect_before_adoption",
+    "expect": "dated before the version current at adoption was sealed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "defect_in_version_without_adoption",
+    "expect": "a post-adoption defect is recorded only in a version",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "defect_on_uncovered_family",
+    "expect": "post-adoption defects are recorded for covered families",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "classification_before_defect",
+    "expect": "the classification follows the defect's record",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "decision_before_adoption",
+    "expect": "dated before the version current at adoption was sealed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "decision_on_uncovered_family",
+    "expect": "only a covered family can be cancelled or omitted",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "at_adoption_unresolved_family",
+    "expect": "holds no \"unresolved\" entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "at_adoption_exclusion_not_approved",
+    "expect": "one the reviewer approved under item 4 before the adoption commit",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": true,
+    "files": [
+      "correction_log.v0001.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "review_queue.v0001.json"
+    ]
+  },
+  {
+    "case": "exclusion_reviewed_after_its_version",
+    "expect": "a review is dated no later than the version",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_before_the_approval",
+    "expect": "dated no earlier than the reviewer's approval",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "later_approval_backdated",
+    "expect": "a later approval is dated when it occurs and is never backdated",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "late_version_defect_dated_before_adoption_version",
+    "expect": "dated before the version current at adoption was sealed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "late_version_decision_dated_before_adoption_version",
+    "expect": "dated before the version current at adoption was sealed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "late_version_demotion_dated_before_adoption_version",
+    "expect": "dated before the version current at adoption was sealed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "late_version_log_act_dated_before_adoption_version",
+    "expect": "dated before the version current at adoption was sealed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_by_publication_dated_before_adoption_version",
+    "expect": "dated before the version current at adoption was sealed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "preparation_reversed_by_a_later_decision",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "preparation_reversed_in_the_ledger_alone",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json"
+    ]
+  },
+  {
+    "case": "preparation_reversed_in_the_log_alone",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json"
+    ]
+  },
+  {
+    "case": "preparation_reversed_by_a_later_demotion",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "preparation_reversed_by_a_later_demotion_in_the_ledger_alone",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json"
+    ]
+  },
+  {
+    "case": "preparation_reversed_by_a_later_demotion_in_the_log_alone",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json"
+    ]
+  },
+  {
+    "case": "preparation_not_begun_after_a_terminal_failure",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "preparation_not_begun_after_a_terminal_failure_in_the_ledger_alone",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json"
+    ]
+  },
+  {
+    "case": "preparation_not_begun_after_a_terminal_failure_in_the_log_alone",
+    "expect": "preparation, once a record of the family establishes it, is never reversed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json"
+    ]
+  },
+  {
+    "case": "undetermined_with_category",
+    "expect": "carries no category, phase state or latch",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "determined_without_category",
+    "expect": "a determined stop names its item 13 category",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "category_in_wrong_class",
+    "expect": "the category belongs to another item 13 stop class",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "resumable_with_phase_state",
+    "expect": "is not terminal: it carries no phase state",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "execution_failure_not_latched",
+    "expect": "a terminal execution failure is a latched halt",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "ceiling_end_latched",
+    "expect": "a ceiling or projection end is not a latched halt",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "latched_integrity_failure_mapped_to_the_latch",
+    "expect": "not one item 13.2's mapping allows for this category",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "plan_range_audit_other_predicate_as_range_halt",
+    "expect": "not one item 13.2's mapping allows for this category",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "plan_range_audit_other_predicate_as_hash_halt",
+    "expect": "not one item 13.2's mapping allows for this category",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "projection_refusal_as_exceeded_ceiling",
+    "expect": "not one item 13.2's mapping allows for this category",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "phase_state_outside_mapping",
+    "expect": "not one item 13.2's mapping allows for this category",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "phase_state_outside_a20_vocabulary",
+    "expect": "classification.phase_state: not one of the allowed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "log_duplicate_entry",
+    "expect": "duplicate entry_id",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "log_out_of_time_order",
+    "expect": "entries are appended in time order",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "log_entry_after_its_version",
+    "expect": "an entry is recorded no later than the version",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "log_post_adoption_entry_dated_before_adoption_version",
+    "expect": "dated before the version current at adoption was sealed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "log_defect_without_adoption",
+    "expect": "exists only in a version that names the adoption",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "log_adverse_without_state",
+    "expect": "carries A20's adverse evidence state",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "log_adverse_state_outside_a20",
+    "expect": "adverse_state: not one of the allowed values",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cancelled_family_called_exempt",
+    "expect": "the cancelled family's sides follow item 14.3",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cancelled_after_preparation_kept_not_assessed",
+    "expect": "the cancelled family's sides follow item 14.3",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cancellation_state_outside_a20",
+    "expect": "resulting_side_status.phase_state: not one of the allowed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "omission_not_dated_by_its_record",
+    "expect": "an omission has no single act and is dated by its record",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "demotion_basis_contradicts_access",
+    "expect": "the basis of a demotion or breach record agrees",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "breach_record_basis_contradicts_access",
+    "expect": "the basis of a demotion or breach record agrees",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "demotion_wrong_status",
+    "expect": "a demoted family's sides follow item 14.3",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "demotion_names_cancelled_family",
+    "expect": "names another family than the cancelled or",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "demotion_without_cancellation_entry",
+    "expect": "names the earlier cancellation or omission entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "demotion_of_family_in_terminal_failure",
+    "expect": "keeps its recorded failure state and is not demoted",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "classification_entry_without_defect_entry",
+    "expect": "a failure classification names an earlier post-adoption defect entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "classification_entry_dated_after_record",
+    "expect": "the classification is dated no later than its record",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "access_time_after_record",
+    "expect": "recorded with its actual time, which precedes its record",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cancellation_dated_after_record",
+    "expect": "the act is dated no later than its record",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "review_of_unknown_entry",
+    "expect": "a review names an earlier entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "review_of_a_review",
+    "expect": "a review reviews an entry, not another review",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "review_before_entry",
+    "expect": "a review follows the entry it reviews",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "review_dated_after_record",
+    "expect": "the review is dated no later than its record",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "correction_missing_field",
+    "expect": "missing required key consequence",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "defect_entry_without_family",
+    "expect": "entries[3].family: not one of the allowed values",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "queue_duplicate_item",
+    "expect": "duplicate item_id",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "exclusion_review_without_exclusion",
+    "expect": "names the family and the exclusion",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "exclusion_id_on_other_review",
+    "expect": "only a proposed exclusion's review names an exclusion",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "review_without_log_entry",
+    "expect": "this review names the correction-log entry it concerns",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "queue_duplicate_objection",
+    "expect": "duplicate objection_id",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "objection_resolved_without_resolution",
+    "expect": "resolved exactly when its resolution is recorded",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "pending_without_next_date",
+    "expect": "a pending review has its next review date",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "next_date_before_opening",
+    "expect": "the next review date is not before the item was opened",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "next_date_not_a_date",
+    "expect": "next_review_date is not a calendar date",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "pending_with_closing_time",
+    "expect": "a pending review has no closing time",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closed_without_time",
+    "expect": "a closed review has its closing time",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closed_with_next_date",
+    "expect": "a closed review has no next review date",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closed_over_unresolved_objection",
+    "expect": "not closed over an unresolved objection",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_element_changed_after_adoption",
+    "expect": "element records are fixed at adoption",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_result_withdrawn",
+    "expect": "a recorded pass or refusal is never withdrawn to no record",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_coverage_changed_after_adoption",
+    "expect": "only an unresolved question may later be resolved",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_family_made_eligible_after_adoption",
+    "expect": "carries the determinations of the version current at adoption forward unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_elements_first_recorded_after_adoption",
+    "expect": "never an empty initial record",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_exclusion_dropped",
+    "expect": "a proposed exclusion stays in the ledger",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_exclusion_altered",
+    "expect": "a recorded exclusion and its review are kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_defect_dropped",
+    "expect": "a recorded defect is never dropped",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_defect_altered",
+    "expect": "a recorded defect and its determined classification are kept",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_classification_rewritten",
+    "expect": "a recorded defect and its determined classification are kept",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_decision_altered",
+    "expect": "a recorded discretionary decision is kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_approved_review_rewritten",
+    "expect": "only an unresolved question may later be resolved (item 4.3)",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_closure_changed",
+    "expect": "a recorded closure is kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_of_unresolved_family",
+    "expect": "an unresolved eligibility question is not closure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_wrong_disposition_for_excluded",
+    "expect": "an excluded family closes only under disposition (a)",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_a_for_covered_family",
+    "expect": "a covered family closes only under disposition (b) or (c)",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_c_without_terminal_failure",
+    "expect": "disposition (c) needs a terminal failure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_b_after_terminal_failure",
+    "expect": "does not close by publication",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_of_cancelled_family",
+    "expect": "cancelled or omitted in breach of item 14.3 is not closed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_before_adoption_for_covered_family",
+    "expect": "dispositions (b) and (c) are recorded only in a version that names",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "closure_dated_after_its_version",
+    "expect": "a closure is dated no later than the version",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "campaign_close_without_three_closures",
+    "expect": "recorded exactly when all three families' closures are",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "campaign_close_date_differs",
+    "expect": "dated as the third family's closure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json"
+    ]
+  },
+  {
+    "case": "chain_log_entry_rewritten",
+    "expect": "the correction log is append-only",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_log_entry_dropped",
+    "expect": "the correction log is append-only",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_queue_item_dropped",
+    "expect": "a queued review is never dropped",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_queue_subject_changed",
+    "expect": "a queued review keeps its opening date and subject",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_closed_review_changed",
+    "expect": "a closed review is kept unchanged",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "chain_objection_removed",
+    "expect": "an objection is kept; it is resolved on the record, never removed",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_different_a21_text",
+    "expect": "the records bind different A21 texts or adoptions",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_defect_not_in_log",
+    "expect": "the defect has no matching post-adoption defect entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_failure_not_in_ledger",
+    "expect": "a failure recorded here does not appear in the eligibility ledger for the same family (item 4.5)",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_failure_in_ledger_under_another_family",
+    "expect": "a failure recorded here does not appear in the eligibility ledger for the same family (item 4.5)",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_decision_not_in_log",
+    "expect": "the discretionary decision has no matching entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_cancellation_not_in_ledger",
+    "expect": "a cancellation or omission recorded here does not appear in the eligibility ledger",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_cancellation_of_uncovered_family",
+    "expect": "only a covered family can be cancelled or omitted",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_demotion_of_uncovered_family",
+    "expect": "only a covered family is demoted to exploratory",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_demotion_not_in_ledger",
+    "expect": "a demotion or breach record here does not appear in the",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_demotion_not_in_log",
+    "expect": "the demotion or breach record has no matching entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_cancellation_record_differs",
+    "expect": "the discretionary decision has no matching entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_classification_not_in_log",
+    "expect": "kept in both the eligibility ledger and the correction log",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_classification_differs",
+    "expect": "kept in both the eligibility ledger and the correction log",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_classification_not_in_ledger",
+    "expect": "a classification recorded here does not appear in the eligibility",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_closure_over_pending_review",
+    "expect": "a pending review is not closure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_closure_over_pending_review_named_by_its_entry",
+    "expect": "a pending review is not closure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_review_open_at_closure_closed_after_it",
+    "expect": "closes no later than that closure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_review_named_by_its_entry_closed_after_closure",
+    "expect": "closes no later than that closure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_review_opened_at_the_closure_is_pending",
+    "expect": "a pending review is not closure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_review_opened_at_the_closure_closed_after_it",
+    "expect": "closes no later than that closure",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_entry_neither_reviewed_nor_queued",
+    "expect": "the entry is neither reviewed nor in the review queue",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_queue_names_missing_entry",
+    "expect": "the review names no entry of the correction log",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_queue_names_other_family",
+    "expect": "the review names another family than the entry",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_queue_names_missing_exclusion",
+    "expect": "the review names no exclusion of that family",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_pending_exclusion_not_queued",
+    "expect": "an unreviewed proposed exclusion has a pending item",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_unknown_cause_not_queued",
+    "expect": "an unknown or ambiguous cause is pending with the reviewer",
+    "expect_also": null,
+    "expect_kind": "error",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json",
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json",
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_ledger_without_log",
+    "expect": "correction log not supplied; items 4.5, 13.2 and 14.3 not",
+    "expect_also": "review queue not supplied; pending reviews not checked",
+    "expect_kind": "unchecked",
+    "at_adoption": false,
+    "files": [
+      "eligibility_ledger.v0001.json",
+      "eligibility_ledger.v0002.json",
+      "eligibility_ledger.v0003.json",
+      "eligibility_ledger.v0004.json"
+    ]
+  },
+  {
+    "case": "cross_log_without_ledger_or_queue",
+    "expect": "eligibility ledger not supplied; items 4.5, 13.2 and 14.3",
+    "expect_also": "not yet reviewed, and the review queue was not supplied",
+    "expect_kind": "unchecked",
+    "at_adoption": false,
+    "files": [
+      "correction_log.v0001.json",
+      "correction_log.v0002.json",
+      "correction_log.v0003.json"
+    ]
+  },
+  {
+    "case": "cross_queue_alone",
+    "expect": "correction log not supplied; the entry reference is not resolved",
+    "expect_also": "eligibility ledger not supplied; the exclusion reference is not resolved",
+    "expect_kind": "unchecked",
+    "at_adoption": false,
+    "files": [
+      "review_queue.v0001.json",
+      "review_queue.v0002.json",
+      "review_queue.v0003.json"
+    ]
+  }
+]

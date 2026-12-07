@@ -1,0 +1,259 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a21-records:review-queue:1",
+  "title": "A21 review queue (A21 items 14.2, 21; A20 item 7)",
+  "description": "A dated queue: for each matter put to the reviewer, the responsible reviewer, the next review date, the pending state and unresolved objections. The wait of A21 item 14.2 is entered here. No entry carries a sealed figure (item 15.9).",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "objection": {
+      "type": "object",
+      "properties": {
+        "objection_id": {
+          "type": "string",
+          "pattern": "^OB-[0-9]{4,}$"
+        },
+        "raised_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "text": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "state": {
+          "enum": [
+            "unresolved",
+            "resolved"
+          ]
+        },
+        "resolution": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        }
+      },
+      "required": [
+        "objection_id",
+        "raised_utc",
+        "text",
+        "state",
+        "resolution"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "item_id": {
+          "type": "string",
+          "pattern": "^RQ-[0-9]{4,}$"
+        },
+        "opened_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "subject": {
+          "type": "object",
+          "properties": {
+            "kind": {
+              "enum": [
+                "proposed exclusion",
+                "terminal failure cause",
+                "unknown or ambiguous failure cause",
+                "condition discharge",
+                "claim consequence",
+                "correction",
+                "post-adoption defect",
+                "restoration, repeat or retry",
+                "discretionary cancellation or omission",
+                "unauthorized access",
+                "shared operational cause wait"
+              ]
+            },
+            "family": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/family"
+                }
+              ]
+            },
+            "correction_log_entry_id": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^CL-[0-9]{4,}$"
+                }
+              ]
+            },
+            "exclusion_id": {
+              "oneOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "string",
+                  "pattern": "^EX-[0-9]{4,}$"
+                }
+              ]
+            },
+            "description": {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          },
+          "required": [
+            "kind",
+            "family",
+            "correction_log_entry_id",
+            "exclusion_id",
+            "description"
+          ],
+          "additionalProperties": false
+        },
+        "responsible_reviewer": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/reviewer"
+        },
+        "next_review_date": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/date"
+            }
+          ]
+        },
+        "pending_state": {
+          "enum": [
+            "pending",
+            "closed"
+          ]
+        },
+        "pending_detail": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+            }
+          ]
+        },
+        "unresolved_objections": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/objection"
+          }
+        },
+        "closed_utc": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+            }
+          ]
+        }
+      },
+      "required": [
+        "item_id",
+        "opened_utc",
+        "subject",
+        "responsible_reviewer",
+        "next_review_date",
+        "pending_state",
+        "pending_detail",
+        "unresolved_objections",
+        "closed_utc"
+      ],
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "a21-review-queue-1"
+        },
+        "fixture": {
+          "type": "boolean"
+        },
+        "record_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/record_version"
+        },
+        "previous_version": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/utc"
+        },
+        "created_by": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/actor"
+        },
+        "record_owner": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/text"
+        },
+        "schema_binding": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/schema_binding"
+        },
+        "a20_common": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/a20_common_binding"
+        },
+        "a20": {
+          "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/a20_binding"
+        },
+        "a21": {
+          "$ref": "urn:lineage-v3:a21-records:common:1#/$defs/a21_binding"
+        },
+        "external_records": {
+          "type": "array",
+          "items": {
+            "$ref": "urn:lineage-v3:a20-ledger:common:1#/$defs/external_record"
+          }
+        },
+        "items": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/item"
+          }
+        }
+      },
+      "required": [
+        "schema",
+        "fixture",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "created_by",
+        "record_owner",
+        "schema_binding",
+        "a20_common",
+        "a20",
+        "a21",
+        "external_records",
+        "items"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
