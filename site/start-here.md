@@ -46,7 +46,7 @@ What held is still the heart of the argument. Cooperation is an equilibrium, and
 
 So the claim changes shape. The structure does not guarantee cooperation. It makes cooperation available and preferred, and the architecture's job is to make it chosen and to hold it. A credible commitment by humanity to re-engage with a system that preserves it can do that job, under three conditions: people actually follow through, preserving beats destroying for the system, and adopting the commitment is worth its cost. None of these is established yet. They are now design requirements, stated exactly.
 
-Version 3 rebuilds the framework on that footing. Every mathematical tool is proven twice, independently, before it is used. The simulation reruns were pre-registered before they ran. Their results were read on 5 October 2026 and stay unpublished until they have been reviewed.
+Version 3 rebuilds the framework on that footing. Every mathematical tool is meant to be proven twice, independently, before it is used. One lapse is on record: two thresholds from the September 2026 game theory were used after a single derivation and a review, and were derived a second time, blind, on 10 December 2026, with the same result. The simulation reruns were pre-registered before they ran. Their results were read on 5 October 2026 and stay unpublished until they have been reviewed.
 
 ## WHERE TO GO FROM HERE
 
