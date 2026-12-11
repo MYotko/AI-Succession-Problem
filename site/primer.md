@@ -34,7 +34,7 @@ It works only under conditions. People have to actually follow through. Preservi
 
 Try it with the game above. Play both sides, then switch the commitment on and see what changes.
 
-{{status: Proven, with conditions | That the bad outcome is stable is proven. That a binding commitment removes it is proven with conditions: it has to be adopted and kept, and the conditions above have to hold in practice. That the good outcome is stable for a patient enough AI is argued.}}
+{{status: Proven, with conditions | That the bad outcome is stable is proven. That a binding commitment removes it is proven with conditions: it has to be adopted and kept, and the conditions above have to hold in practice. That the good outcome is stable for a patient enough AI, in the sense that neither side gains by deviating from it, is also proven with conditions: it holds in the two models that complete the game, with each side treated as a single player that sees the other's moves, for patience inside a stated range, and when cultivating carries no fixed cost. Where it rests on the threat to withdraw, that threat also needs the AI's actions to be observed. Whether a real system gets into the good outcome, and how patient it would need to be, is not established.}}
 
 ## STOP 3 · WHAT IS THE AI AIMING FOR?
 

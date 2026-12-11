@@ -12,7 +12,8 @@
 > - The drift-containment status stated in the v2.0 paper is superseded. It is uncharacterized, neither
 >   shown contained nor shown uncontained.
 >
-> A summary is in the [instrument validation record](docs/v2_0_instrument_validation_record.md), and the full analyses will be
+> A summary is in the [instrument validation record](docs/v2_0_instrument_validation_record.md). The game-theory analyses behind the first point, on the equilibria, were
+> published on 11 December 2026 (https://doi.org/10.5281/zenodo.25074841); the remaining analyses will be
 > published with v3. The core of the framework is being rebuilt on formally certified
 > foundations in v3: human novelty as a non-redundant input, cooperation as an available and
 > preferred equilibrium, and the need for an architecture that secures it.

@@ -18,6 +18,9 @@ specific places. Its core held. The rebuild, v3, starts now, on proven foundatio
 Its update of 2026-09-25 is the summary of record. The full proofs, audit and numerical
 checks will be published with v3.*
 
+*Note, 11 December 2026: the game-theory proofs, their comparison and numerical checks are
+now published at https://doi.org/10.5281/zenodo.25074841. The audit and the remaining analyses will be published with v3.*
+
 ---
 
 > ### IN BRIEF
