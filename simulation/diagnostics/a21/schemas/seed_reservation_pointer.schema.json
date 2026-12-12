@@ -1,0 +1,190 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a21-records:seed-reservation-pointer:1",
+  "title": "Public seedless pointer to the sealed seed reservation record (A21 item 7; seed audit line 0.44)",
+  "description": "A public record that names an omission of the base stage 2 seed history (it lacks every job seed of the second rerun manifest the construction record names), the manifest by its file sha256, the sealed reservation record that holds those seeds by its file sha256, and the audit's pass record. It holds no seed and no count: every value is a fixed text, a date, a time or a sha256, and the only integer is a record version. A record file holds exactly canonical(envelope) + LF, as LEDGER_DESIGN.md section 3 defines it. The reservation record's sha256 is over a payload that holds 256 secret random bits, so this pointer gives no test of a guessed seed list.",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "format": "utc-seconds"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+    },
+    "previous_version": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "seal": {
+              "$ref": "#/$defs/sha256"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "record_version",
+            "seal",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "v3-A10-stage2-seed-reservation-pointer-1"
+        },
+        "record_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999
+        },
+        "previous_version": {
+          "$ref": "#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "omission": {
+          "type": "object",
+          "properties": {
+            "statement": {
+              "const": "the base seed history lacks every job seed of the second rerun manifest the construction record names; those seeds and the configuration test seeds of its profiles are held in a sealed reservation record"
+            },
+            "base_history_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "found_by": {
+              "type": "object",
+              "properties": {
+                "program_sha256": {
+                  "$ref": "#/$defs/sha256"
+                },
+                "line": {
+                  "const": "0.44"
+                },
+                "run_date": {
+                  "$ref": "#/$defs/date"
+                },
+                "public_lines_sha256": {
+                  "$ref": "#/$defs/sha256"
+                }
+              },
+              "required": [
+                "program_sha256",
+                "line",
+                "run_date",
+                "public_lines_sha256"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "statement",
+            "base_history_sha256",
+            "found_by"
+          ],
+          "additionalProperties": false
+        },
+        "manifest": {
+          "type": "object",
+          "properties": {
+            "construction_record_key": {
+              "const": "rerun_manifest_v3_registered"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "construction_record_key",
+            "sha256"
+          ],
+          "additionalProperties": false
+        },
+        "reservation_record": {
+          "type": "object",
+          "properties": {
+            "schema": {
+              "const": "v3-A10-stage2-seed-reservation-sealed-1"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "held": {
+              "const": "sealed, not published"
+            }
+          },
+          "required": [
+            "schema",
+            "sha256",
+            "held"
+          ],
+          "additionalProperties": false
+        },
+        "audit_pass_record": {
+          "type": "object",
+          "properties": {
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "program_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "run_date": {
+              "$ref": "#/$defs/date"
+            }
+          },
+          "required": [
+            "sha256",
+            "program_sha256",
+            "run_date"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "schema",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "omission",
+        "manifest",
+        "reservation_record",
+        "audit_pass_record"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

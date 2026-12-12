@@ -1,0 +1,311 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:lineage-v3:a21-records:seed-reservation-record:1",
+  "title": "Sealed seed reservation record (\"addendum 14, sealed\"; A21 item 7; seed audit line 0.44)",
+  "description": "The sealed, write-once reservation of the seeds of the second rerun manifest the stage 2 seed registry's construction record names (rerun_manifest_v3_registered): every job seed and every configuration test seed its profiles can form, with the rule and the bounds that extracted them. Written by seed_superset_audit.py (--reservation-out). It is never published and never committed to a public repository. A record file holds exactly canonical(envelope) + LF, as LEDGER_DESIGN.md section 3 defines it. The salt is 256 secret random bits: without it the record's file sha256, which the public pointer names, would let anyone confirm a guessed tables path text. The validator adds what a schema cannot state: strictly increasing seed lists, counts equal to the lists, link keys equal to the latest predecessor, and a salt that is not one repeated character.",
+  "type": "object",
+  "properties": {
+    "payload": {
+      "$ref": "#/$defs/payload"
+    },
+    "sha256": {
+      "$ref": "#/$defs/sha256"
+    }
+  },
+  "required": [
+    "payload",
+    "sha256"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "utc": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$",
+      "format": "utc-seconds"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "seed_list": {
+      "type": "array",
+      "items": {
+        "type": "integer",
+        "minimum": 0
+      }
+    },
+    "previous_version": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "properties": {
+            "record_version": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "seal": {
+              "$ref": "#/$defs/sha256"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "record_version",
+            "seal",
+            "sha256"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "profile_bounds": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "$ref": "#/$defs/text"
+        },
+        "configs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "rounds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "job_counts": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "worker_dependent": {
+          "type": "boolean"
+        },
+        "highest_index": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "kind",
+        "configs",
+        "rounds",
+        "job_counts",
+        "worker_dependent",
+        "highest_index"
+      ],
+      "additionalProperties": false
+    },
+    "payload": {
+      "type": "object",
+      "properties": {
+        "schema": {
+          "const": "v3-A10-stage2-seed-reservation-sealed-1"
+        },
+        "designation": {
+          "const": "addendum 14, sealed"
+        },
+        "sealed": {
+          "const": true
+        },
+        "published": {
+          "const": false
+        },
+        "record_version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999
+        },
+        "previous_version": {
+          "$ref": "#/$defs/previous_version"
+        },
+        "created_utc": {
+          "$ref": "#/$defs/utc"
+        },
+        "manifest": {
+          "type": "object",
+          "properties": {
+            "construction_record_key": {
+              "const": "rerun_manifest_v3_registered"
+            },
+            "construction_record_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "host_path": {
+              "$ref": "#/$defs/text"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "seal": {
+              "$ref": "#/$defs/sha256"
+            }
+          },
+          "required": [
+            "construction_record_key",
+            "construction_record_sha256",
+            "host_path",
+            "sha256",
+            "seal"
+          ],
+          "additionalProperties": false
+        },
+        "extraction_rule": {
+          "type": "object",
+          "properties": {
+            "program": {
+              "const": "seed_superset_audit.py"
+            },
+            "program_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "code_identity": {
+              "$ref": "#/$defs/sha256"
+            },
+            "line": {
+              "const": "0.44"
+            },
+            "code_lines": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "program",
+            "program_sha256",
+            "code_identity",
+            "line",
+            "code_lines"
+          ],
+          "additionalProperties": false
+        },
+        "job_seeds": {
+          "$ref": "#/$defs/seed_list"
+        },
+        "configuration_test_seeds": {
+          "$ref": "#/$defs/seed_list"
+        },
+        "counts": {
+          "type": "object",
+          "properties": {
+            "jobs": {
+              "$ref": "#/$defs/count"
+            },
+            "job_seeds": {
+              "$ref": "#/$defs/count"
+            },
+            "configuration_test_seeds": {
+              "$ref": "#/$defs/count"
+            },
+            "rerun_design": {
+              "$ref": "#/$defs/count"
+            }
+          },
+          "required": [
+            "jobs",
+            "job_seeds",
+            "configuration_test_seeds",
+            "rerun_design"
+          ],
+          "additionalProperties": false
+        },
+        "bounds": {
+          "type": "object",
+          "properties": {
+            "profiles": {
+              "type": "object",
+              "additionalProperties": {
+                "$ref": "#/$defs/profile_bounds"
+              }
+            },
+            "forms": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "runner",
+                  "prototype",
+                  "phase prototype"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "worker_bound": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "profiles",
+            "forms",
+            "worker_bound"
+          ],
+          "additionalProperties": false
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "extends_history_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "registry_sha256_unchanged": {
+              "$ref": "#/$defs/sha256"
+            },
+            "latest_predecessor_addendum": {
+              "type": "integer",
+              "minimum": 13
+            }
+          },
+          "required": [
+            "extends_history_sha256",
+            "registry_sha256_unchanged",
+            "latest_predecessor_addendum"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/sha256"
+          }
+        },
+        "salt": {
+          "$ref": "#/$defs/sha256"
+        }
+      },
+      "required": [
+        "schema",
+        "designation",
+        "sealed",
+        "published",
+        "record_version",
+        "previous_version",
+        "created_utc",
+        "manifest",
+        "extraction_rule",
+        "job_seeds",
+        "configuration_test_seeds",
+        "counts",
+        "bounds",
+        "links",
+        "salt"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
