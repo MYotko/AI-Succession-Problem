@@ -15,6 +15,7 @@ every other change to the project, and live once it is pushed to `main`.
 | Citations | `citations.md` (the page intro; the bibliography is `docs/CITATIONS.md`) | /citations |
 | Results | `data.md`: the page intro and status notice; the dataset browser and the test archive stay in the site builder | /data |
 | Primer (replaces Explore) | `primer.md`: the guided tour's text; the tour itself is built with the live view | /explore |
+| The Book | `book.md`: the book's page; notethicsphysics.com forwards here | /book |
 
 Each file is fetched from `https://raw.githubusercontent.com/MYotko/AI-Succession-Problem/main/site/<file>`.
 
@@ -32,7 +33,7 @@ The site renders a small, fixed subset of Markdown into its own styles:
 - **A line made only of links**, separated by ` · `, is a row of buttons.
 - **`{{name}}`** on its own line marks a component the site builder supplies itself: `{{essays}}`, `{{audio}}`,
   `{{author}}`, `{{contact}}`, `{{form}}`, `{{scenarios}}`, `{{simulation-files}}`, `{{validator-files}}`,
-  `{{datasets}}` and `{{archive}}`.
+  `{{datasets}}`, `{{archive}}` and `{{cover}}` (the book's front cover, an image kept in the site builder).
 - **Primer only:**
   - `{{visual: name}}` places a stop's illustration;
   - `{{game}}` places the interactive game;
