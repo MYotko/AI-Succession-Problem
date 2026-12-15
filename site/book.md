@@ -24,7 +24,7 @@ This book is written for readers who don't want equations. The formal work exist
 
 ## GET THE BOOK
 
-The first edition is published in December 2026.
+The first edition comes out in December 2026, with a free edition to read online or download. Links to every format will be here on release day.
 
 ## EDITIONS AND CORRECTIONS
 
