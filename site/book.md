@@ -6,7 +6,7 @@ subtitle: Engineering a Future for Human-AI Coexistence Rooted in Mathematical N
 
 {{cover}}
 
-By Matthew Yotko. First edition, December 2026.
+By Matthew Yotko. Coming soon.
 
 ## ABOUT THE BOOK
 
@@ -22,13 +22,13 @@ And as it happens, this structure also addresses that first question. Not comple
 
 This book is written for readers who don't want equations. The formal work exists elsewhere, along with the simulations, specifications, gaps, and supporting materials.
 
-## GET THE BOOK
+## COMING SOON
 
-The first edition comes out in December 2026, with a free edition to read online or download. Links to every format will be here on release day.
+A free edition to read online or download will come out with the first edition. Links to every format will be here on release day.
 
 ## EDITIONS AND CORRECTIONS
 
-First edition, December 2026. No corrections have been made.
+The first edition has not been released yet. Any corrections after release will be listed here.
 
 When a correction is made, it is listed here with its date, what the passage said before, what it says now, and why. Every earlier edition stays available.
 

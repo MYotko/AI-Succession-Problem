@@ -44,7 +44,7 @@ The goal here isn't a finished truth handed down. It's something more useful tha
 
 ## THE BOOK
 
-The public-facing version of this work is the book *Not Ethics. Physics.*, by Matthew Yotko, first published in December 2026. It carries the argument without the mathematics and marks where the evidence is still being rebuilt. [Its page](/the-book) carries its editions and corrections, and notethicsphysics.com leads there.
+The public-facing version of this work is the book *Not Ethics. Physics.*, by Matthew Yotko, coming soon. It carries the argument without the mathematics and marks where the evidence is still being rebuilt. [Its page](/the-book) carries its editions and corrections, and notethicsphysics.com leads there.
 
 ## AUTHOR
 
