@@ -42,6 +42,10 @@ Version 3 goes further. Every claim will be labeled proven, argued, conjectured 
 
 The goal here isn't a finished truth handed down. It's something more useful than that: a candidate architecture, precise enough to be wrong in specific ways, and so precise enough to be improved. It's meant to be argued with. Serious engagement, especially the kind that finds a real flaw, is exactly what it's for.
 
+## THE BOOK
+
+The public-facing version of this work is the book *Not Ethics. Physics.*, by Matthew Yotko, first published in December 2026. It carries the argument without the mathematics and marks where the evidence is still being rebuilt. [Its page](/the-book) carries its editions and corrections, and notethicsphysics.com leads there.
+
 ## AUTHOR
 
 {{author}}

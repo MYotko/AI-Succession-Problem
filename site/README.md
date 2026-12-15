@@ -15,7 +15,7 @@ every other change to the project, and live once it is pushed to `main`.
 | Citations | `citations.md` (the page intro; the bibliography is `docs/CITATIONS.md`) | /citations |
 | Results | `data.md`: the page intro and status notice; the dataset browser and the test archive stay in the site builder | /data |
 | Primer (replaces Explore) | `primer.md`: the guided tour's text; the tour itself is built with the live view | /explore |
-| The Book | `book.md`: the book's page; notethicsphysics.com forwards here | /book |
+| The Book | `book.md`: the book's page; notethicsphysics.com forwards here. The reader area keeps /book | /the-book |
 
 Each file is fetched from `https://raw.githubusercontent.com/MYotko/AI-Succession-Problem/main/site/<file>`.
 

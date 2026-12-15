@@ -66,4 +66,8 @@ The simulation suite, the bootstrap gate validator and the reference documents.
 The framework and the work running on it, updated every 10 minutes.
 [See it live](/live)
 
+### 06 The Book
+Not Ethics. Physics. is the argument in ordinary language, for readers who don't want equations. First edition, December 2026.
+[The book](/the-book)
+
 Engage directly with the work on [GitHub](https://github.com/MYotko/AI-Succession-Problem).
