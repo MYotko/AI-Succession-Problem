@@ -24,7 +24,7 @@ This book is written for readers who don't want equations. The formal work exist
 
 ## COMING SOON
 
-A free edition to read online or download will come out with the first edition. Links to every format will be here on release day.
+Links to each format will appear here as it is released, including free digital and audio editions.
 
 ## EDITIONS AND CORRECTIONS
 
