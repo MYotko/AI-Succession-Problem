@@ -32,6 +32,10 @@ The first edition has not been released yet. Any corrections after release will 
 
 When a correction is made, it is listed here with its date, what the passage said before, what it says now, and why. Every earlier edition stays available.
 
+## RIGHTS
+
+The book's text and cover are © 2026 Matthew Yotko, all rights reserved. The CC BY 4.0 licence in the site footer covers the project's materials, not the book.
+
 ## THE PROJECT
 
 The mathematics, the simulations and the open problems behind the book are published on this site by the Lineage Imperative project.
