@@ -29,7 +29,11 @@ This book is written for readers who don't want equations. The formal work exist
 - The free ebook and PDF return on 25 March 2027. Until then the ebook is available only from Amazon, and it is included in Kindle+.
 - Audible edition: Audible requires a human narrator, so I am recording it myself. That takes time. I will post here when it is ready. Until then, the free audiobook on this page is read by an AI-generated voice.
 
+Discuss the book: [r/LineageImperative](https://www.reddit.com/r/LineageImperative/)
+
 ## EDITIONS AND CORRECTIONS
+
+Found an error? [Report it here](/contact).
 
 First edition, released December 2026. No corrections have been made.
 
