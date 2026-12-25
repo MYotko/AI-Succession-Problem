@@ -6,7 +6,7 @@ subtitle: Engineering a Future for Human-AI Coexistence Rooted in Mathematical N
 
 {{cover}}
 
-By Matthew Yotko. Coming soon.
+By Matthew Yotko. First edition, December 2026.
 
 ## ABOUT THE BOOK
 
@@ -22,13 +22,16 @@ And as it happens, this structure also addresses that first question. Not comple
 
 This book is written for readers who don't want equations. The formal work exists elsewhere, along with the simulations, specifications, gaps, and supporting materials.
 
-## COMING SOON
+## GET THE BOOK
 
-Links to each format will appear here as it is released, including free digital and audio editions.
+- Kindle, paperback and hardcover: [Amazon](https://www.amazon.com/dp/B0HTXMFJ69)
+- Free audiobook, 12 hours 51 minutes, narrated by an AI-generated voice (376 MB): [download](/airo-assets/uploads/book-downloads/Not_Ethics_Physics_-_Complete.m4b)
+- The free ebook and PDF return on 25 March 2027. Until then the ebook is available only from Amazon, and it is included in Kindle+.
+- Audible edition: Audible requires a human narrator, so I am recording it myself. That takes time. I will post here when it is ready. Until then, the free audiobook on this page is read by an AI-generated voice.
 
 ## EDITIONS AND CORRECTIONS
 
-The first edition has not been released yet. Any corrections after release will be listed here.
+First edition, released December 2026. No corrections have been made.
 
 When a correction is made, it is listed here with its date, what the passage said before, what it says now, and why. Every earlier edition stays available.
 
