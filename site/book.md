@@ -22,6 +22,8 @@ And as it happens, this structure also addresses that first question. Not comple
 
 This book is written for readers who don't want equations. The formal work exists elsewhere, along with the simulations, specifications, gaps, and supporting materials.
 
+[Watch the 39-second introduction](https://www.youtube.com/shorts/kP6n7zLyNXI)
+
 ## GET THE BOOK
 
 The Kindle edition is free on Amazon through Monday, December 28.
