@@ -2,10 +2,10 @@
   "schema": "lineage-a17-sealed-host-entry-v1",
   "payload": {
     "schema": "lineage-a17-host-payload-v1",
-    "record_date": "2026-12-03",
+    "record_date": "2026-12-27",
     "unit_name": "X2-1",
     "host_class": "X2",
-    "record_status": "Revision 34, approved by the operator, Matt Yotko, 2026-12-03 (\"approved and go on the commit; yes\"); recorded in a19_2026-11-04/DECISIONS_2026-12-03.md section 6. Post-update fixed-code requalification accepted (2026-10-30/31). Launch-identity qualification at 93a453b2: table (revision 8, evidence 8522d594; its crowding kernel path by the supplement of revision 17, evidence 9781b893; its variant calibration path for sigma0^2 x10 by the supplement of revision 23, evidence 0e32c388, and for sigma0^2 x0.1 by the supplement of revision 29, evidence ed1d4591), a4_fit, a4_validate and a4_census (revision 10, evidence d829ff1a; their crowding kernel path by the supplement of revision 19, evidence a76196f3; their variant calibration path for sigma0^2 x10 by the supplement of revision 25, evidence e8abb4fa, and for sigma0^2 x0.1 by the supplement of revision 31, evidence f604cf87), a5_fvplain (revision 12, evidence 25f905dc) and rerun (revision 14, evidence 8d919541; its crowding kernel path by the supplement of revision 21, evidence 04d4bc7f; its total crowding mode and variant calibration path for sigma0^2 x10 by the supplement of revision 27, evidence 60ed572d, and for sigma0^2 x0.1 by the supplement of revision 33, evidence 95b58e73). approved_workload_kinds lists all six. The sqrt original estimation (revision 9), the sqrt original validation (revision 11), the sqrt A5 labels (revision 13), the sqrt runs (revision 16), the crowding original estimation (revision 18), the crowding original validation (revision 20), the crowding runs (revision 22), the sigma0^2 x10 original estimation (revision 24), the sigma0^2 x10 original validation (revision 26), the sigma0^2 x10 runs (revision 28), the sigma0^2 x0.1 original estimation (revision 30), the sigma0^2 x0.1 original validation (revision 32) and the sigma0^2 x0.1 runs (revision 34) completed; their join-time configuration and rate segments are bound in rates.approved_rate_segments. Load sheet version 13 remains bound. dispatch_admissible false: no launch is bound. Service entry and bound host fields as revision 7.",
+    "record_status": "Approved by the operator before the launch go. Admits X2-1 for one launch, the A5 labels of sigma_squared_x10, A10 stage 2, an exploratory run under the label protocol's exploratory route, and binds its specification, plan, binding record and four records by hash. Earlier status and qualifications are referenced by revision 34 and the revisions before it, not republished.",
     "scope": "A17 initial register; option C campaign remains X2-1 only",
     "cpu": {
       "available_cpu_budget": 32,
@@ -6501,8 +6501,8 @@
       "value": null,
       "reason": "No private endpoint mapping is supplied for public staging; resolve privately without changing public unit identity."
     },
-    "dispatch_admissible": false,
-    "admission_reason": "Not admissible: no launch is bound. The revision 33 admission (prior_dispatch_admissions[12]) was for the sigma0^2 x0.1 runs only, and that launch completed at 2026-12-03T15:52:26Z, 10:52 EST on 2026-12-03.",
+    "dispatch_admissible": true,
+    "admission_reason": "Admissible for the one launch bound in dispatch_admission, the A5 labels of sigma_squared_x10, A10 stage 2, on the root its binding record names, and for no other work.",
     "evidence": {
       "preparation_report": {
         "record": "X2-1 requalification preparation report, 2026-10-30",
@@ -7675,15 +7675,39 @@
       }
     },
     "revision": {
-      "number": 34,
-      "supersedes_payload_sha256": "7ea6c2374eed6c54acc724de987fbda810811e3abbab1619083402137c07f4c3",
-      "supersedes_commit": "33dc61b5",
-      "reason": "Approved by the operator on 2026-12-03 (\"approved and go on the commit; yes\"). Binds the join-time configuration and rate segment of the sigma0^2 x0.1 runs (A17 section 2(c), the operator-approved join-time reading; the a6_sigma_squared_x0.1 configuration test at the join, before the first registered job), records that launch's outcome (500 of 500, no drain, no live control, 0.51 X2-equivalent hours charged) and closes its admission (dispatch_admissible false; no launch bound). Under the X01-V telemetry ruling, as extended to item 41, the segment and the outcome carry counts, statuses, hashes, the chosen configuration, the launch record's own fields, the launch wall, the charges and the whole-run memory and temperature extremes; measured job telemetry, the configuration window and every single job's time stay on X2-1, and the trial record is bound by hash (rates.approved_rate_segments[12].telemetry_note). One pointer made explicit in the qualification records: the sigma0^2 x0.1 rerun supplement's evidence note named the machine register approval as a field of the revision 33 admission, which moved; it now reads prior_dispatch_admissions[12].machine_register_approval. No text of the moved admission changed. Qualification evidence, approved_workload_kinds, the load sheet binding, service entry and host fields otherwise unchanged."
+      "number": 35,
+      "supersedes_payload_sha256": "26349f445c805af458d0f7f9903679bedfda1fcc24fa4d079807b277f2dd84a7",
+      "supersedes_commit": "1cfeaa23a0d926ca35cbe6519deb1b14ca51453d",
+      "reason": "admit X2-1 for the A5 labels of sigma_squared_x10, A10 stage 2"
     },
     "approved_workload_kinds_note": "table at code identity 93a453b2 on the launch-identity qualification approved in revision 8 (evidence 8522d594), with its crowding kernel path further qualified by the supplement approved in revision 17 (evidence 9781b893), and its variant calibration path for sigma0^2 x10 by the supplement approved in revision 23 (evidence 0e32c388), and for sigma0^2 x0.1 by the supplement approved in revision 29 (evidence ed1d4591); a4_fit, a4_validate and a4_census at the same identity on the qualification approved in revision 10 (evidence d829ff1a), with their crowding kernel path further qualified by the supplement approved in revision 19 (evidence a76196f3), and their variant calibration path for sigma0^2 x10 by the supplement approved in revision 25 (evidence e8abb4fa), and for sigma0^2 x0.1 by the supplement approved in revision 31 (evidence f604cf87); a5_fvplain at the same identity on the qualification approved in revision 12 (evidence 25f905dc); rerun at the same identity on the qualification approved in revision 14 (evidence 8d919541), with its crowding kernel path further qualified by the supplement approved in revision 21 (evidence 04d4bc7f), and its total crowding mode and variant calibration path for sigma0^2 x10 by the supplement approved in revision 27 (evidence 60ed572d), and for sigma0^2 x0.1 by the supplement approved in revision 33 (evidence 95b58e73). Other kinds are added only by their own launches' qualification records.",
     "dispatch_admission": {
-      "launch": null,
-      "reason": "No launch is bound. The revision 33 admission covered only the sigma0^2 x0.1 runs on root v3/runs/a10_stage2/runs/sigma_squared_x0.1, which completed at 2026-12-03T15:52:26Z, 10:52 EST on 2026-12-03 (prior_dispatch_admissions[12]). A further launch on this unit needs its own dispatch binding, load sheet and go in a later revision."
+      "launch": "A5 labels, sigma_squared_x10, A10 stage 2",
+      "family": "sigma_squared_x10",
+      "transport": "one-host pull dispatch",
+      "code_identity": "93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da",
+      "commit": "1cfeaa23a0d926ca35cbe6519deb1b14ca51453d",
+      "binding_record_sha256": "966428beda93a161cc82463e74896e6eb25c7893c6eff15fece50623f88bb328",
+      "supplement_public_binding_sha256": "f7fbd1d753878933601785d4b825bf27c93a611a04d0ef461333a8226a852682",
+      "spec": {
+        "file_sha256": "380ee3a3b2e266a2d6765c97dd4b32823f1959ca05547cbbc684fd9d098636dd",
+        "payload_sha256": "39897ce4ea642e74ff48c1bd325caec6bb4a99284e2322a8d370fafb19c62d0a",
+        "plan": {
+          "file_sha256": "97655707c352830c8de7306884aa1e3a736f95b2ee644fb9726087eaac140d72",
+          "payload_sha256": "84d26d36f3f3f50f18317662a595cb963e0ff7cd7a0c80c0a40e7bfbe7d973e2"
+        },
+        "registration_pin": {
+          "commit": "3b8d8261c47b436a95fe831bd7192ede08460d1e",
+          "note_sha256": "a99f228c770f01092e6c84978a4f6a73397a746c83df36b3c13de756f2500554"
+        }
+      },
+      "records": {
+        "a_post_update_fixed_code": "the host is admitted after requalification attempt 2 with the comparison of step F2, for A10 stage 2; comparison record e51e74acacedf773203b2db1b0892a0367265e9d6cf19175469d409533c0bc2b",
+        "b_launch_identity_qualification": "qualification evidence 0df452586ce2ab484ef6b3d44c16c6f63b4317cee20202c2a125015e4ad0748d, redacted summary record e5a685c7f7424091a0ab9c4b0ed52c08c0a84cec5a47fe1fcdfe18bc3451fc58",
+        "c_join_time_configuration_and_rates": "pending: recorded in the launch",
+        "d_load_sheet": "redacted load sheet record 2f8f0ea3b25fe1786a4e3954a47772bb4cfd77b9ab8d254329104f3ac9b99720"
+      },
+      "earlier_admissions": "referenced by revision 34 and the revisions before it, not republished"
     },
     "prior_dispatch_admissions": [
       {
@@ -10210,10 +10234,10 @@
   "seal": {
     "algorithm": "sha256",
     "serialization": "UTF-8 JSON, sorted keys, separators comma and colon without whitespace, ensure_ascii=true, no NaN, no trailing newline; hash the payload object only",
-    "payload_sha256": "26349f445c805af458d0f7f9903679bedfda1fcc24fa4d079807b277f2dd84a7"
+    "payload_sha256": "a22ba668c586cb23c6b589ce165174a172bb44b2c951c1b3f2d6199fb7a2ef4d"
   },
   "operator_approval": {
-    "reference": "Lineage v3 records, a19_2026-11-04/DECISIONS_2026-12-03.md section 6: the operator's approval of 2026-12-03 (\"approved and go on the commit; yes\") of this register revision 34 (approved as draft payload 6234fb0557a996b9e9d9bc048f1aee85b5c22c7ed219640bdee7a051fc52c596), payload digest 26349f445c805af458d0f7f9903679bedfda1fcc24fa4d079807b277f2dd84a7: the sigma0^2 x0.1 runs' join-time configuration and rate segment (A17 section 2(c)), the launch outcome and the closed admission. Prior approvals in force: revisions 8 to 33 and the 2026-10-31 fixed-code requalification.",
-    "reason": "A record revision: it closes the completed launch's admission and admits nothing; no launch or resource change."
+    "reference": "the operator's approval, in the interpreter's chat, of this revision's payload digest and its commit text together, before the commit; recorded in the interpreter's decisions log",
+    "reason": "An admitting revision: it binds one launch's dispatch admission and changes no other field."
   }
 }
