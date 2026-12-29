@@ -26,8 +26,6 @@ This book is written for readers who don't want equations. The formal work exist
 
 ## GET THE BOOK
 
-The Kindle edition is free on Amazon through Monday, December 28.
-
 - Kindle, paperback and hardcover: [Amazon](https://www.amazon.com/dp/B0HTXMFJ69)
 - Free audiobook, 12 hours 51 minutes, narrated by an AI-generated voice (376 MB): [download](/airo-assets/uploads/book-downloads/Not_Ethics_Physics_-_Complete.m4b)
 - The free ebook and PDF return on 25 March 2027. Until then the ebook is available only from Amazon, and it is included in Kindle+.
