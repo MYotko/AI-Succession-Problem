@@ -33,6 +33,8 @@ This book is written for readers who don't want equations. The formal work exist
 
 Discuss the book: [r/LineageImperative](https://www.reddit.com/r/LineageImperative/)
 
+Follow the book on Facebook: [Not Ethics. Physics.](https://www.facebook.com/NotEthicsPhysics)
+
 ## EDITIONS AND CORRECTIONS
 
 Found an error? [Report it here](/contact).
