@@ -2,10 +2,10 @@
   "schema": "lineage-a17-sealed-host-entry-v1",
   "payload": {
     "schema": "lineage-a17-host-payload-v1",
-    "record_date": "2026-12-27",
+    "record_date": "2026-12-29",
     "unit_name": "X2-1",
     "host_class": "X2",
-    "record_status": "Approved by the operator before the launch go. Admits X2-1 for one launch, the A5 labels of sigma_squared_x10, A10 stage 2, an exploratory run under the label protocol's exploratory route, and binds its specification, plan, binding record and four records by hash. Earlier status and qualifications are referenced by revision 34 and the revisions before it, not republished.",
+    "record_status": "Approved by the operator before the launch go. Admits X2-1 for one launch, the A5 labels of sigma_squared_x0.1, A10 stage 2, an exploratory run under the label protocol's exploratory route, and binds its specification, plan, binding record and four records by hash. Earlier status and qualifications are referenced by revision 35 and the revisions before it, not republished.",
     "scope": "A17 initial register; option C campaign remains X2-1 only",
     "cpu": {
       "available_cpu_budget": 32,
@@ -6502,7 +6502,7 @@
       "reason": "No private endpoint mapping is supplied for public staging; resolve privately without changing public unit identity."
     },
     "dispatch_admissible": true,
-    "admission_reason": "Admissible for the one launch bound in dispatch_admission, the A5 labels of sigma_squared_x10, A10 stage 2, on the root its binding record names, and for no other work.",
+    "admission_reason": "Admissible for the one launch bound in dispatch_admission, the A5 labels of sigma_squared_x0.1, A10 stage 2, on the root its binding record names, and for no other work.",
     "evidence": {
       "preparation_report": {
         "record": "X2-1 requalification preparation report, 2026-10-30",
@@ -7675,26 +7675,26 @@
       }
     },
     "revision": {
-      "number": 35,
-      "supersedes_payload_sha256": "26349f445c805af458d0f7f9903679bedfda1fcc24fa4d079807b277f2dd84a7",
-      "supersedes_commit": "1cfeaa23a0d926ca35cbe6519deb1b14ca51453d",
-      "reason": "admit X2-1 for the A5 labels of sigma_squared_x10, A10 stage 2"
+      "number": 36,
+      "supersedes_payload_sha256": "a22ba668c586cb23c6b589ce165174a172bb44b2c951c1b3f2d6199fb7a2ef4d",
+      "supersedes_commit": "3fe407f706141f28f601dfb603d5bd359cf0e008",
+      "reason": "admit X2-1 for the A5 labels of sigma_squared_x0.1, A10 stage 2"
     },
     "approved_workload_kinds_note": "table at code identity 93a453b2 on the launch-identity qualification approved in revision 8 (evidence 8522d594), with its crowding kernel path further qualified by the supplement approved in revision 17 (evidence 9781b893), and its variant calibration path for sigma0^2 x10 by the supplement approved in revision 23 (evidence 0e32c388), and for sigma0^2 x0.1 by the supplement approved in revision 29 (evidence ed1d4591); a4_fit, a4_validate and a4_census at the same identity on the qualification approved in revision 10 (evidence d829ff1a), with their crowding kernel path further qualified by the supplement approved in revision 19 (evidence a76196f3), and their variant calibration path for sigma0^2 x10 by the supplement approved in revision 25 (evidence e8abb4fa), and for sigma0^2 x0.1 by the supplement approved in revision 31 (evidence f604cf87); a5_fvplain at the same identity on the qualification approved in revision 12 (evidence 25f905dc); rerun at the same identity on the qualification approved in revision 14 (evidence 8d919541), with its crowding kernel path further qualified by the supplement approved in revision 21 (evidence 04d4bc7f), and its total crowding mode and variant calibration path for sigma0^2 x10 by the supplement approved in revision 27 (evidence 60ed572d), and for sigma0^2 x0.1 by the supplement approved in revision 33 (evidence 95b58e73). Other kinds are added only by their own launches' qualification records.",
     "dispatch_admission": {
-      "launch": "A5 labels, sigma_squared_x10, A10 stage 2",
-      "family": "sigma_squared_x10",
+      "launch": "A5 labels, sigma_squared_x0.1, A10 stage 2",
+      "family": "sigma_squared_x0.1",
       "transport": "one-host pull dispatch",
       "code_identity": "93a453b27c82a9cb16ed0d04b1029168014b73c1f3d97f5b884e1b6d52f161da",
-      "commit": "1cfeaa23a0d926ca35cbe6519deb1b14ca51453d",
-      "binding_record_sha256": "966428beda93a161cc82463e74896e6eb25c7893c6eff15fece50623f88bb328",
-      "supplement_public_binding_sha256": "f7fbd1d753878933601785d4b825bf27c93a611a04d0ef461333a8226a852682",
+      "commit": "3fe407f706141f28f601dfb603d5bd359cf0e008",
+      "binding_record_sha256": "75aae65e99d7dc8d9e626bc1d31fe7203015e61cbda69755fe233d40a5401938",
+      "supplement_public_binding_sha256": "477da33b4dc997a2902b124cd952d2be148619929715e8d5ba6a1c949257f9a2",
       "spec": {
-        "file_sha256": "380ee3a3b2e266a2d6765c97dd4b32823f1959ca05547cbbc684fd9d098636dd",
-        "payload_sha256": "39897ce4ea642e74ff48c1bd325caec6bb4a99284e2322a8d370fafb19c62d0a",
+        "file_sha256": "938e341ae3f104b41e78144218f79728b21219544a54cfe793cc4c9303da8f47",
+        "payload_sha256": "c430ba3f2e5a082e8b57f05f9f5f2d9d2a8cbf167d17bc25cd40e6dd1ffa5e5f",
         "plan": {
-          "file_sha256": "97655707c352830c8de7306884aa1e3a736f95b2ee644fb9726087eaac140d72",
-          "payload_sha256": "84d26d36f3f3f50f18317662a595cb963e0ff7cd7a0c80c0a40e7bfbe7d973e2"
+          "file_sha256": "9546c703931b808f356d9a7cf62c003e3833efde9013ff5d5c801a5755b6fb18",
+          "payload_sha256": "689e8a859b34a49c8a0e998b4ea5ca2cbb9601b8c75f0b8e70f5a9f1c5a33b07"
         },
         "registration_pin": {
           "commit": "3b8d8261c47b436a95fe831bd7192ede08460d1e",
@@ -7702,12 +7702,12 @@
         }
       },
       "records": {
-        "a_post_update_fixed_code": "the host is admitted after requalification attempt 2 with the comparison of step F2, for A10 stage 2; comparison record e51e74acacedf773203b2db1b0892a0367265e9d6cf19175469d409533c0bc2b",
-        "b_launch_identity_qualification": "qualification evidence 0df452586ce2ab484ef6b3d44c16c6f63b4317cee20202c2a125015e4ad0748d, redacted summary record e5a685c7f7424091a0ab9c4b0ed52c08c0a84cec5a47fe1fcdfe18bc3451fc58",
+        "a_post_update_fixed_code": "the host is admitted after requalification attempt 2 with the comparison of step F2, for A10 stage 2; comparison record bed23e1ea15dc773a316e1b84ccc7961e87c39eb313558d4d58154fe5b1307ad",
+        "b_launch_identity_qualification": "qualification evidence b50ff166744a51f1d2f4a73b7b9ecbc23fe0f9bfa95239239b66ad0107eac59c, redacted summary record bd08a57d1bf4b1e31852d632044f6987b8b248f0d72166619bf6a0185e231f39",
         "c_join_time_configuration_and_rates": "pending: recorded in the launch",
-        "d_load_sheet": "redacted load sheet record 2f8f0ea3b25fe1786a4e3954a47772bb4cfd77b9ab8d254329104f3ac9b99720"
+        "d_load_sheet": "redacted load sheet record c3a5b12850c9c54e1ab83ea4d9a880b9cb9bcfb2a80284889bbe06b083e64008"
       },
-      "earlier_admissions": "referenced by revision 34 and the revisions before it, not republished"
+      "earlier_admissions": "referenced by revision 35 and the revisions before it, not republished"
     },
     "prior_dispatch_admissions": [
       {
@@ -10234,7 +10234,7 @@
   "seal": {
     "algorithm": "sha256",
     "serialization": "UTF-8 JSON, sorted keys, separators comma and colon without whitespace, ensure_ascii=true, no NaN, no trailing newline; hash the payload object only",
-    "payload_sha256": "a22ba668c586cb23c6b589ce165174a172bb44b2c951c1b3f2d6199fb7a2ef4d"
+    "payload_sha256": "8ef787bd4e0fab7a55b4268247069f30f8c325a6882b97b48202fa613d9a51aa"
   },
   "operator_approval": {
     "reference": "the operator's approval, in the interpreter's chat, of this revision's payload digest and its commit text together, before the commit; recorded in the interpreter's decisions log",
