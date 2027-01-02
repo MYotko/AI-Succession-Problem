@@ -1,0 +1,568 @@
+{
+ "schema": "lineage-a17-sealed-host-entry-v1",
+ "payload": {
+  "schema": "lineage-a17-host-payload-v1",
+  "record_date": "2027-01-02",
+  "unit_name": "X2-3",
+  "host_class": "X2",
+  "record_status": "post-update fixed-code requalification accepted by the operator on 2027-01-02 on the acceptance replay of 2026-12-31 to 2027-01-01; launch-identity qualification not started; not dispatch admission",
+  "scope": "A17 register; X2-3 is a shared host. Its owner is GUPPI, the operator's assistant system (\"the host owner\" below); Lineage uses it only under a lease the owner grants",
+  "cpu": {
+   "available_cpu_budget": 32,
+   "available_cpu_budget_basis": "operator-stated, in chat 2027-01-01T14:20:49Z (\"Agents yes on 31\"), recorded in the operational decisions log section 559; the repository's operating rules carry it",
+   "logical_cpus_observed": 32,
+   "physical_cores_observed": 16,
+   "sockets_observed": 1,
+   "threads_per_core_observed": 2,
+   "model_observed": "AMD RYZEN AI MAX+ 395 w/ Radeon 8060S",
+   "architecture": "x86_64",
+   "microcode": "0xb700037",
+   "complete_feature_flags": {
+    "value": "fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold avic v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze",
+    "source": "/proc/cpuinfo, flags line of cpu0, boot ae4952a5-bf7b-4463-a056-b49937aaf116, 2027-01-02T00:07:37Z",
+    "flags_line_sha256": "755b3c0c60c8adb219579a79684c2a28f95a7dea2fe5ef0a5e9ab779d5616c7e",
+    "equal_to_x2_1": true,
+    "evidence": "readings_2027-01-02"
+   },
+   "firmware": {
+    "bios_version": "EVO-X2S 1.13",
+    "bios_date": "08/12/2026",
+    "note": "X2-1 runs the same version dated 06/26/2026",
+    "evidence": "stack_match"
+   },
+   "evidence": [
+    "stack_match",
+    "readings_2027-01-02",
+    "readings_2027-01-02b"
+   ]
+  },
+  "memory": {
+   "installed_nominal_gb_approx": {
+    "value": null,
+    "reason": "No nominal memory description was stated for X2-3; MemTotal below is the kernel measurement."
+   },
+   "installed_physical_bytes": {
+    "value": null,
+    "reason": "No installed-DIMM byte inventory was taken; Linux MemTotal is recorded separately."
+   },
+   "kernel_memtotal_bytes": 132565577728,
+   "kernel_memtotal_note": "129,458,572 KiB; 4,224 KiB below X2-1's registered MemTotal",
+   "memavailable_idle_bytes_observed": {
+    "value": 130467614720,
+    "observed": "the wrapper's before line, 2026-12-31T11:58Z; the host owner's idle desktop session present and the idle check passed",
+    "evidence": "run_log"
+   },
+   "current_join_memavailable_bytes": {
+    "value": null,
+    "reason": "No launch join is being performed; read live MemAvailable at each lease in the approved service state."
+   },
+   "evidence": [
+    "acceptance_record",
+    "run_log",
+    "stack_match"
+   ]
+  },
+  "operating_rules": {
+   "mode": "normal",
+   "worker_ceiling": 31,
+   "worker_ceiling_rule": "max(1, n minus 1), further bounded by runnable work, measured configuration, live memory, operator cap and the lease's granted cores",
+   "numerical_threads_per_worker": 1,
+   "workers_times_threads_ceiling": 32,
+   "effective_threads_observed": {
+    "value": 1,
+    "library": "libscipy_openblas64_-32a4b2a6.so",
+    "items": 1049,
+    "evidence": "acceptance_record",
+    "scope": "the requalification replay only; reverify in each launch identity"
+   },
+   "selected_launch_workers": {
+    "value": null,
+    "reason": "No launch configuration has been measured or approved; 31 is a ceiling."
+   },
+   "approved_load_sheet": {
+    "value": null,
+    "reason": "No per-launch load sheet is approved."
+   }
+  },
+  "environment": {
+   "capture": "the acceptance record's attempt_environment, captured by the harness during the attempt (harness window in qualification_records); packages and holds from the readings of 2027-01-02",
+   "system": "Linux",
+   "machine_architecture": "x86_64",
+   "os": "Ubuntu 24.04.5 LTS",
+   "kernel_release": "7.0.0-44-generic",
+   "kernel_version_as_captured": "#44~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Tue Nov 10 20:33:11 UTC 2",
+   "platform": "Linux-7.0.0-44-generic-x86_64-with-glibc2.39",
+   "boot_id": "ae4952a5-bf7b-4463-a056-b49937aaf116",
+   "boot_id_note": "the attempt's boot: the same on every item, at the wrapper's start and at collection, and unchanged at the readings of 2027-01-02",
+   "runtime_packages": {
+    "libc6": "2.39-0ubuntu8.14",
+    "libc-bin": "2.39-0ubuntu8.14",
+    "libgcc-s1": "14.2.0-4ubuntu2~24.04.2",
+    "libstdc++6": "14.2.0-4ubuntu2~24.04.2",
+    "libgomp1": "14.2.0-4ubuntu2~24.04.2"
+   },
+   "libquadmath0": "held, not installed; the phaseb environment carries its own copy",
+   "package_holds": [
+    "libc6",
+    "libc-bin",
+    "libegl-mesa0",
+    "libgbm1",
+    "libgcc-s1",
+    "libgl1-mesa-dri",
+    "libglx-mesa0",
+    "libgomp1",
+    "libquadmath0",
+    "libstdc++6",
+    "libvulkan1",
+    "linux-generic-hwe-24.04",
+    "linux-headers-generic-hwe-24.04",
+    "linux-image-generic-hwe-24.04",
+    "mesa-libgallium",
+    "mesa-vulkan-drivers"
+   ],
+   "package_holds_observed": "2027-01-02T00:07:37Z",
+   "not_held_observed": {
+    "amd64-microcode": "3.20251202.1ubuntu0.24.04.1",
+    "linux-firmware": "20240318.git3b128b60.0ubuntu3.1"
+   },
+   "phaseb_explicit_package_list_sha256": "039a116d09ecad032d50330b7ae2495ebbb3c9d83f736d8c63c66a230ebc9f01",
+   "phaseb_pip_freeze_sha256": "a0c6e7284a89509bc660e8524f192d32d4a390ad57f029afe256488ea8173437",
+   "phaseb_tree_sha256": "edc12716eb5976783edf465c7f6799548d04f43c23407bea8bef5e49453d9977",
+   "phaseb_hashes_equal_to_x2_1": true,
+   "python": "3.13.12",
+   "numpy": "2.4.4",
+   "scipy": {
+    "value": null,
+    "reason": "The attempt environment records null, as X2-1's does."
+   },
+   "distribution_count": 38,
+   "distribution_list_sha256": "e3e911a5f2aa03f8a80275d750a36badcfbf7e795bffb0a13defbdd58a83be93",
+   "int_max_str_digits": 0,
+   "multiprocessing_start_method": {
+    "value": null,
+    "reason": "The captured setting is null/unset."
+   },
+   "numerical_libraries": [
+    {
+     "library": "libgcc_s.so.1",
+     "scope": "phaseb runtime",
+     "sha256": "25dd0774b7b2774e922a56971a2aef67f79b73373b77a06e7c7fa540f90541bc",
+     "equal_to_x2_1_attempt_2": true
+    },
+    {
+     "library": "libstdc++.so.6.0.34",
+     "scope": "phaseb runtime",
+     "sha256": "38e5308c07cbb5f4858fda88461b336ddffc44caa227ee22bd2e0d8a09e51374",
+     "equal_to_x2_1_attempt_2": true
+    },
+    {
+     "library": "libc.so.6",
+     "scope": "system runtime",
+     "sha256": "18840a43bdeaf17ca5ff5d8f05c1faf72eba59697d0f272594fd35aa6d3a8e8a",
+     "equal_to_x2_1_attempt_2": false
+    },
+    {
+     "library": "libm.so.6",
+     "scope": "system runtime",
+     "sha256": "9741a2484ff6349e54c4ad74eae707c59f8e3e8b1cc690154b0100bb04dc0bf4",
+     "equal_to_x2_1_attempt_2": false
+    },
+    {
+     "library": "libpthread.so.0",
+     "scope": "system runtime",
+     "sha256": "675c84b191b4ea58c04d7b2d46a773bc34f14ee21f26a7e13c1c102e7f57c0db",
+     "equal_to_x2_1_attempt_2": false
+    },
+    {
+     "library": "libgfortran-040039e1-0352e75f.so.5.0.0",
+     "scope": "numerical-library basename as captured",
+     "sha256": "c6090048eccc763522c12ef016f81da6b627cb3a044f55cf0479a839c41c0980",
+     "equal_to_x2_1_attempt_2": true
+    },
+    {
+     "library": "libquadmath-96973f99-934c22de.so.0.0.0",
+     "scope": "numerical-library basename as captured",
+     "sha256": "6ed5137f412781ad7863439fb543613f620b43c32b63292a0029246162f5bbc6",
+     "equal_to_x2_1_attempt_2": true
+    },
+    {
+     "library": "libscipy_openblas64_-32a4b2a6.so",
+     "scope": "numerical-library basename as captured",
+     "sha256": "05c9f9eb89ee68a4b9d673184fa91c99587e736392c0c2d49180a8aa5303d080",
+     "equal_to_x2_1_attempt_2": true
+    }
+   ],
+   "differences_from_x2_1_attempt_2": "the host node name and the three system glibc libraries only (the boot id aside)",
+   "private_runtime_locations": {
+    "value": null,
+    "reason": "Node name, executable path and absolute library locations are kept only in the hashed operational record."
+   },
+   "evidence": [
+    "acceptance_record",
+    "preflight_report",
+    "stack_match",
+    "readings_2027-01-02"
+   ],
+   "qualification_claim": "Matching environment metadata is not a bit-identity pass; the pass is the acceptance record."
+  },
+  "power": {
+   "mode": "Balanced",
+   "mode_basis": "identified as Balanced from package power under the pre-lease 32-process all-core burst; the firmware setting itself was not read; the OS profile and governor read performance",
+   "verification_date": "2026-12-31",
+   "measured_all_core_package_power_w": [
+    84.987,
+    84.992
+   ],
+   "measured_note": "the pre-lease burst before lease P (04:19Z) and before lease R (11:54Z, Tctl 76.4 C); X2-1's Performance burst is 115 to 120 W",
+   "evidence": [
+    "prelease_checks",
+    "run_log"
+   ],
+   "live_launch_confirmation": {
+    "value": null,
+    "reason": "Each lease's pre-lease check re-measures the burst; no launch is bound."
+   }
+  },
+  "resident_services": [
+   {
+    "service_name": null,
+    "owner": "the host owner",
+    "role": "the host owner may run its own work (daytime renders) outside a Lineage lease",
+    "lineage_may_stand_down": false,
+    "authority_basis": "operator's lease rule, 2026-12-31: Lineage always works on X2-3 by lease; the host owner holds the standing lease unless Lineage needs the host, and a lease is always in effect",
+    "owner_agreement": "the host owner's grant of each Lineage lease, recorded in the lease entry (lease tool)",
+    "state_during_a_lineage_lease": "the owner's idle desktop session only; the pre-lease check confirms idle before the lease activates",
+    "control_setting": "none",
+    "permitted_actions": [],
+    "control_selection_rule": "Lineage takes no service action on X2-3; it requests a lease and waits for the grant.",
+    "launch_activity_envelope": {
+     "value": null,
+     "reason": "No launch envelope is frozen; each lease records its own request (cores, memory, window)."
+    },
+    "evidence": "lease_tool"
+   }
+  ],
+  "other_material_resident_services": {
+   "value": {
+    "observed_utc": "2027-01-02T00:21:31Z",
+    "owner_session": {
+     "owner": "the host owner",
+     "processes": 11,
+     "rss_kb_total": 96596,
+     "cpu_percent_total": 0,
+     "activity": "desktop session; idle"
+    },
+    "user_scope_services": [
+     {
+      "unit": "machine-agent.service",
+      "owner": "this Lineage session",
+      "description": "pushes this machine's status to the board, every 15 s",
+      "memory_current_bytes": 12951552,
+      "lineage_control": "Lineage-owned; left running"
+     },
+     {
+      "unit": "thermal-log.timer",
+      "owner": "this Lineage session",
+      "description": "runs a read-only temperature, power and load logger once a minute",
+      "lineage_control": "Lineage-owned; left running"
+     }
+    ],
+    "ups_client": "nut-client absent in the recorded package check; other UPS clients not checked"
+   },
+   "evidence": "readings_2027-01-02b",
+   "refresh_rule": "re-inventory at each lease; a new resident service (for example a UPS client) is recorded at the next revision"
+  },
+  "administrative_hold": {
+   "status": null,
+   "reason": "No administrative status has been declared for X2-3; access is governed by the lease rule in resident_services. Independent of package holds.",
+   "does_not_imply_dispatch_admission": true
+  },
+  "requalification_checkout": {
+   "commit": "2ced87ba957fd7bd8aed61fa0e1ab6c95035be9a",
+   "code_identity": "57141a5731dfe3dbf334e4c9374559afe873c12e5c6c354b5869e0ffbdff777e",
+   "role": "harness checkout for the acceptance replay, as for X2-1; not a released stage 2 successor",
+   "status_at_collection": "0 status lines, ignored files included",
+   "evidence": "collection_output"
+  },
+  "qualification_records": {
+   "post_update_fixed_code": {
+    "status": "accepted",
+    "accepted": true,
+    "plan": "REQUALIFICATION_PLAN.public_v2.md section 6, criteria 1 to 5, as X2-1's attempt 2 applied them",
+    "sealed_sample_digest": "e3601ee4d09257d6de8cd25d65378ac324d882beb1c2eadef2d4e6217ab239bb",
+    "sealed_sample_items": 1049,
+    "seal_basis": "the frozen sample of X2-1's revision 2, unchanged; the sample seal binds the producer sources, so no separate source inventory is bound here",
+    "acceptance_record": {
+     "schema": "v3-requalification-acceptance-1",
+     "payload_sha256": "9a863ea51af02fcc8a135525b4f35cc90e3d329d31b4050c94233c13468f4b5b",
+     "file_sha256": "5090f69f35e6629e916cf64bdefc61286871504f0a59d2826a4a463bf01599c1",
+     "location": "operational archive (private)",
+     "wrapper_window_utc": [
+      "2026-12-31T11:58:38Z",
+      "2027-01-01T19:46:27Z"
+     ],
+     "executed": 1049,
+     "item_count": 1049,
+     "passed_items": 1049,
+     "exit_codes_zero": true,
+     "environment_mismatches": 0,
+     "restarts": 0,
+     "resumed": 0,
+     "first_failure": null,
+     "harness_window_utc": [
+      "2026-12-31T11:58:43Z",
+      "2027-01-01T19:46:27Z"
+     ],
+     "comparison": "canonical job plus result bytes, excluded result root fields rescore_seconds, scoring_seconds_by_k_star, seconds, trajectory_seconds; archived output file hash verified against the frozen sample before each comparison"
+    },
+    "against_x2_1_attempt_2": {
+     "reference_file_sha256": "58537b8c1915117526d366f94c2136b5e2784edb3a1fbc1bf54a7a6914f5e537",
+     "reference_payload_sha256": "b78c504c8660b7af4081da91b6ec3635b0f73fb411936297c727863f67b1c5c6",
+     "result": "item for item, every before, after and archived-output hash, and every extension checkpoint hash, equals the reference's",
+     "evidence": "review_output"
+    },
+    "harness": {
+     "commit": "2ced87ba957fd7bd8aed61fa0e1ab6c95035be9a",
+     "sha256": {
+      "__init__.py": "e334c964ac0b8889c2deece42ab9f0cf1eac85b20dd8e4babb655c15f0523637",
+      "harness.py": "328d7a974607df79ce92a4c518dc015b84ed5ad3f1ce2ef89e6b3e6ae46aee2b",
+      "worker.py": "9866557093b07c406dfc1f0b217e052d1ba2d583db5c1baea58cd46226d55387"
+     },
+     "equal_to_x2_1": true,
+     "fixture_tests": "32 passed on 2ced87ba (preflight report)"
+    },
+    "producing_identities": [
+     "174ab6600e0bc3514ee4b0f553a85b5e426aea4203621125debfa3cd12fd5afd",
+     "5df9866f1a59ab9c6c67660c18fbee694a64f97d5eebb65a41c8deaf2d650d1c",
+     "c19b54f5bde7180c78a5eba4721c33527c47b84c4d93d2fae757fd3e31452810"
+    ],
+    "replay_configuration": {
+     "workers": 24,
+     "worker_cap": 31,
+     "threads_per_worker_configured": 1,
+     "threads_verified": {
+      "effective": 1,
+      "library": "libscipy_openblas64_-32a4b2a6.so",
+      "items": 1049
+     },
+     "headroom_bytes": 17179869184,
+     "headroom_reason": "operator go of 2026-12-31 on the preflight load sheet (24 workers, 16 GiB), as for X2-1's attempt 2",
+     "reservations_sha256": "916eedcbb91f77eed3a73db54b2a64629feadc0ef31b8ea2ba1989fb96975346",
+     "admission": "first admissible within the checkout, unbounded wait, barrier between checkouts",
+     "admission_outcomes": {
+      "admitted": 1049,
+      "halted": 0,
+      "refused": 0,
+      "waited": 185,
+      "total_wait_seconds": 68559.0
+     },
+     "configuration_test": "the preflight's configuration test selected 24 workers (preflight report)",
+     "boot_id": "ae4952a5-bf7b-4463-a056-b49937aaf116",
+     "power_mode": "Balanced firmware mode by the pre-lease burst; OS profile and governor performance"
+    },
+    "service_state": {
+     "lease": "Lineage's lease R (L20261231T111449Z-37a4), granted by the host owner 2026-12-31T11:15:14Z, active 11:55:09Z on a passing pre-lease check, released 2027-01-01T20:03:00Z",
+     "owner_processes": "the owner's 11 session processes, the same before and after, at 0.0 CPU",
+     "apt_timers": "inactive at the wrapper's start and at collection (operator's root steps of 2026-12-31)"
+    },
+    "cost": {
+     "window_utc": [
+      "2026-12-31T11:58:38Z",
+      "2027-01-01T19:46:27Z"
+     ],
+     "window_hours": 31.8,
+     "rate": 1.0,
+     "rate_meaning": "X2-equivalent hours charged per wrapper wall hour, for accounting; not a measured participation rate",
+     "certification_charged_hours": 32.5,
+     "certification_budget_hours": 50,
+     "replay_budget_estimate_hours": 39.03,
+     "evidence": "certification_ledger"
+    },
+    "timing_against_archived": {
+     "worker_hours_measured": 324.3,
+     "worker_hours_archived": 308.7,
+     "overall_ratio": 1.051,
+     "worker_hours_basis": "sum of the items' total_seconds, against the archived item times",
+     "x2_1_attempt_2_worker_hours": 284.9,
+     "wall_hours_x2_1_attempt_2": 29.21,
+     "note": "timing is not a pass criterion; per-class figures are kept in the operational record"
+    },
+    "memory": {
+     "items_above_reservation": 0,
+     "swap_in_use_at_readings": 0,
+     "oom_journal_lines": 0,
+     "note": "swap read before, after and at collection, not sampled during the run"
+    },
+    "interpreter_review": {
+     "record": "ACCEPTANCE_REVIEW_X2_3.md revision 2, 2027-01-01",
+     "sha256": "f0aae0ba6b36b78dd776ac40c42c8e019f476e39702cf1f19aabeb4a4f6a6b61",
+     "verdict": "pass; criteria 1 to 4 satisfied and the interpreter half of criterion 5"
+    },
+    "fact_check": {
+     "sha256": "964ed1bb76b538daa764641fbb5ef3212c272c7dab32576d00a9aa90f5a7fc77",
+     "result": "two wrong claims (a time and a citation), neither bearing on the pass; corrected in revision 2"
+    },
+    "operator_acceptance": {
+     "utc": "2027-01-02T00:02:10Z",
+     "words": "X2-3 accepted",
+     "record": "operational decisions log, section 558"
+    },
+    "evidence": [
+     "acceptance_record",
+     "run_log",
+     "collection_output",
+     "review_output",
+     "interpreter_review",
+     "fact_check",
+     "archive",
+     "cleanup_output",
+     "reference_acceptance"
+    ],
+    "scope": "environment requalification of the original producing identities on X2-3's present setup (kernel 7.0.0-44, glibc 2.39-0ubuntu8.14, Balanced); grants no output compatibility, launch-identity qualification, workload kind, rate or dispatch admission"
+   },
+   "launch_identity": {
+    "value": null,
+    "reason": "No launch-identity qualification (A17 2(b)) has been run on X2-3; each launch naming X2-3 needs its own."
+   }
+  },
+  "approved_workload_kinds": [],
+  "rates": {
+   "reference_rate_by_designation": null,
+   "designation_reason": "X2-3 is not the reference host; rates are measured per launch under A17 2(c)",
+   "measured_participation_rate": {
+    "value": null,
+    "reason": "No approved join measurement is bound."
+   },
+   "measured_per_class_rates": {
+    "value": null,
+    "reason": "Not measured for any launch identity."
+   },
+   "approved_rate_segments": []
+  },
+  "per_class_capacities": {
+   "value": null,
+   "reason": "No approved workload kinds or live-memory load sheet."
+  },
+  "private_transport_mapping": {
+   "value": null,
+   "reason": "No private endpoint mapping in the public register; resolved privately without changing the public unit identity."
+  },
+  "dispatch_admissible": false,
+  "admission_reason": "Register inclusion and the accepted requalification are not a workload-kind approval, a rate measurement, a lease or a launch go.",
+  "evidence": {
+   "acceptance_record": {
+    "record": "X2-3 requalification acceptance record acceptance.json, attempt 1, 2027-01-01",
+    "sha256": "5090f69f35e6629e916cf64bdefc61286871504f0a59d2826a4a463bf01599c1",
+    "use": "pass verdict, counts, hashes, configuration, environment and timing metadata only; no scientific values",
+    "payload_sha256": "9a863ea51af02fcc8a135525b4f35cc90e3d329d31b4050c94233c13468f4b5b"
+   },
+   "run_log": {
+    "record": "X2-3 wrapper run log x2_3_attempt_1_run.log, 2026-12-31/2027-01-01",
+    "sha256": "e5cdfa3b48ccab3aabd2fb6931998b8696f3fe32203367cba6df12c7e53f48f9",
+    "use": "lease state, idle and power readings, start and end times, exit code"
+   },
+   "harness_log": {
+    "record": "X2-3 harness log x2_3_attempt_1.log (final summary line)",
+    "sha256": "0d7a71af693c06e80b835abfebc7338ff015d5dcc57b1aba3db49a1d86e66bc9",
+    "use": "summary line, equal to X2-1 attempt 2's"
+   },
+   "collection_output": {
+    "record": "X2-3 read-only collection collect.out, 2027-01-01",
+    "sha256": "4140e6e7a97fa9816cf5470769fc4e8d6b29403d977ea4a93c9fa1d6e351a41f",
+    "use": "host state, file hashes, checkout status, journal and swap readings at collection"
+   },
+   "review_output": {
+    "record": "review_x2_3_attempt.py output review.out, 2027-01-01",
+    "sha256": "03983e200de29e0da7b6ca438dc0d042628d90af14f79f9f1cf8db83049a5537",
+    "use": "criteria checks and the item-for-item comparison with X2-1 attempt 2"
+   },
+   "interpreter_review": {
+    "record": "ACCEPTANCE_REVIEW_X2_3.md, revision 2, 2027-01-01",
+    "sha256": "f0aae0ba6b36b78dd776ac40c42c8e019f476e39702cf1f19aabeb4a4f6a6b61",
+    "use": "criteria 1 to 5 review, findings, charge"
+   },
+   "fact_check": {
+    "record": "blind fact-check REPORT.md of the review's revision 1, 2027-01-01",
+    "sha256": "964ed1bb76b538daa764641fbb5ef3212c272c7dab32576d00a9aa90f5a7fc77",
+    "use": "independent check of the review's stated evidence"
+   },
+   "preflight_report": {
+    "record": "PREFLIGHT_REPORT_X2_3.md, 2026-12-31",
+    "sha256": "d91412757dc836058f166e5c83415a6afb126e4d8412b52dc6b5e70fcd9be56d",
+    "use": "host observation, package holds, phaseb hashes, fingerprint comparison, configuration test"
+   },
+   "stack_match": {
+    "record": "X2-3 stack comparison x2_3_match.out, 2026-12-30",
+    "sha256": "8ecfd4274202b180b1019fa0b9a5d3c25f9f60ccb19ccbee2c8364fe607b00f0",
+    "use": "BIOS, CPU, microcode, memory, kernel, packages, power profile and phaseb hashes against X2-1"
+   },
+   "readings_2027-01-02": {
+    "record": "X2-3 read-only readings, 2027-01-02T00:07:37Z",
+    "sha256": "ec9ae481244c2960535e6a508b859d83dc200d7c9a730371a90b5ab3bd73f742",
+    "use": "boot id, kernel, holds, runtime package versions and the CPU flags line after acceptance"
+   },
+   "archive": {
+    "record": "X2-3 attempt archive x2_3_requal_dirs.tar, 2027-01-01",
+    "sha256": "af2e1aa898cb5ce406c0f68239b6dd733182cffd081f3eadb093c6052eb761cc",
+    "use": "the attempt, configuration-test and log folders before clean-up; 0 manifest mismatches"
+   },
+   "cleanup_output": {
+    "record": "lease R clean-up cleanup.out, 2027-01-01",
+    "sha256": "77a3ff8688d0fe179151ab4fc8064f843f5a5724106470b81f667ed889a6c40d",
+    "use": "guarded removal of staged inputs and scratch at release"
+   },
+   "certification_ledger": {
+    "record": "LEDGER_X2_3_CERTIFICATION.md, 2027-01-01",
+    "sha256": "b3aac1f2204b4bcacb291efa9e3f08ad7e4769f0b529f0ab75ef36941cd91c15",
+    "use": "hours charged against the certification budget"
+   },
+   "reference_acceptance": {
+    "record": "X2-1 requalification acceptance record, attempt 2, 2026-12-15",
+    "sha256": "58537b8c1915117526d366f94c2136b5e2784edb3a1fbc1bf54a7a6914f5e537",
+    "use": "the item-for-item reference",
+    "payload_sha256": "b78c504c8660b7af4081da91b6ec3635b0f73fb411936297c727863f67b1c5c6"
+   },
+   "prelease_checks": {
+    "record": "X2-3 lease pre-lease checks prelease_P_20261231T041948Z.json and prelease_R_20261231T115413Z.json",
+    "sha256": {
+     "prelease_P": "f8dc8ba593acd4eba445a9c130b7169670939d9d424ad123aa24794e1beb3e0f",
+     "prelease_R": "98f507695c3385a82e85c20bba2be7ed2c9381381b69f2a4ce750cebaacde2e1"
+    },
+    "sha256_note": "prelease_P as matched in the preflight report; prelease_R as bound in the run log's lease record",
+    "use": "32-process burst package power (Balanced), Tctl, idle state and stack comparison before each lease"
+   },
+   "lease_tool": {
+    "record": "lease tool x2lease.py",
+    "sha256": "114321a8880b40f1fd7f7e1b473ccac497809feb75a79515215bfc9140d8de23",
+    "use": "the lease protocol that carries the owner's agreement",
+    "hash_read": "readings_2027-01-02b"
+   },
+   "readings_2027-01-02b": {
+    "record": "X2-3 read-only readings, 2027-01-02T00:21:31Z",
+    "sha256": "ffe3cac5a5b7eda913a3195961108be9eb323d5f72f4d188673bc60fe20c3ae1",
+    "use": "CPU topology, the owner session and Lineage user units, the lease tool hash, the nut-client package check"
+   },
+   "decisions_559": {
+    "record": "operational decisions log, section 559 (extract)",
+    "sha256": "6df41d50fc7c61fe0f7ad4d9aca31ef1af568426027665d2c2b6d5d2880ac8d6",
+    "use": "the operator's CPU-budget statement of 2027-01-01 and the register entry's check repairs"
+   }
+  },
+  "revision": {
+   "number": 1,
+   "supersedes_payload_sha256": null,
+   "supersedes_commit": null,
+   "reason": "X2-3's first register entry: the accepted post-update fixed-code requalification of 2027-01-02"
+  }
+ },
+ "seal": {
+  "algorithm": "sha256",
+  "serialization": "UTF-8 JSON, sorted keys, separators comma and colon without whitespace, ensure_ascii=true, no NaN, no trailing newline; hash the payload object only",
+  "payload_sha256": "893eb5c2bf25982d21aeacec87cbdda8ec7743211c5a8d9835434ae7ca1fa727"
+ },
+ "operator_approval": {
+  "reference": "Lineage v3 records, a19_2026-11-04/DECISIONS_2026-12-08.md: section 558, the operator's acceptance of 2027-01-02T00:02:10Z ('X2-3 accepted') of X2-3's post-update fixed-code qualification on the acceptance record payload seal 9a863ea51af02fcc8a135525b4f35cc90e3d329d31b4050c94233c13468f4b5b and the frozen sample seal e3601ee4d09257d6de8cd25d65378ac324d882beb1c2eadef2d4e6217ab239bb; section 560, his go of 2027-01-02T00:38:44Z ('go on X2-3 register') on this register revision and its commit, binding payload digest 893eb5c2bf25982d21aeacec87cbdda8ec7743211c5a8d9835434ae7ca1fa727",
+  "reason": "Approved on the interpreter review ACCEPTANCE_REVIEW_X2_3.md revision 2 (SHA-256 f0aae0ba6b36b78dd776ac40c42c8e019f476e39702cf1f19aabeb4a4f6a6b61) and two blind checks of this entry. The payload is unchanged from the checked envelope, and its seal was re-verified at commit.",
+  "scope": "revision 1: the accepted post-update fixed-code qualification only; not a launch, lease, workload kind, rate, dispatch or launch-identity approval"
+ }
+}
